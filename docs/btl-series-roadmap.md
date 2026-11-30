@@ -38,7 +38,7 @@
 
 | # | slug | 章 | 主題 | 狀態 |
 |---|---|---|---|---|
-| 12 | `btl-12` | Ch16–17 Gaining Organizational Power / Effective Organization of Problem-Solving Teams | 組織的力量;解題團隊怎麼組才有效 | 📝 未寫 |
+| 12 | `btl-12` | Ch16–17 Gaining Organizational Power / Effective Organization of Problem-Solving Teams | 力量的轉換(power conversion):力量是換來的,組織的力量拿去替團隊換資源;四種做決定的形式(各做各的/投票/強勢領導者/共識)與 form follows function。兩張圖:轉換 vs 只累積、四種形式的光譜 | 🚧 草稿(2026-11-30,`draft: true`):**摘要照二手整理起稿,〔待翻書〕處未對原書;反思三節只有題目,等作者口述** |
 | 13 | `btl-13` | Ch18–19 Obstacles to Effective Organizing / Learning to Be an Organizer | 組織的常見障礙;怎麼練成一個組織者 | 📝 未寫 |
 
 ## Part Five — 蛻變(Transformation)
@@ -87,6 +87,11 @@
 | 願景 | vision | Ch9;個人願景 = personal vision |
 | 激勵的兩大障礙 | the first / second great obstacle to motivating others | Ch10–11 |
 | 力量 | power | Ch14 Where Power Comes From;不寫「權力」除非確指職權 |
+| 力量的轉換 | power conversion | Ch16;原書用字(Google Books 常用詞表)。不寫「權力轉換」 |
+| 點數 | points(Collecting points) | Ch16 小節名;「只累積、不轉換」的那條路。內容只有一份二手來源,⚠ 待翻書 |
+| 組織形式 | organizational forms | Ch17;四種固定寫法:各做各的(individual)/ 投票(voting)/ 強勢領導者(the strong leader)/ 共識(consensus)。不寫「獨裁」「民主」 |
+| 混合形式 | mixed organizational forms | Ch17 小節名 |
+| form follows function | form follows function | Ch17 小節名;內文直接寫英文 |
 | 言行一致 | congruence | Ch15;Weinberg/Satir 用語,不譯成「一致性」(那是技術詞) |
 | 力量是一種關係 | power as a relationship | Ch14 小節標題;專業(expertise)是你擁有的,力量取決於關係 |
 | 機械問題 | mechanical problem | Ch15 Ralph 案例:皮革藥水的味道——可解決的物理問題,不是品格問題 |
