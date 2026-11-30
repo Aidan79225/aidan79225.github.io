@@ -1,6 +1,6 @@
 ---
 title: "A Domain Model Is Not a Database Table, and Not a Class Diagram"
-date: 2026-11-28
+date: 2026-11-30
 category: tech
 description: "Should a venue be a string field on the meal, or a concept of its own? That isn't a question about table design — it's domain modelling. One spec from SportRecorder to pull apart three pictures that look almost alike — the domain model, the data model, the software classes — and what each one answers; plus one assumption, that a venue's name is the venue, which thirteen days later sent the bill to the tables, the matching rules and the backup format all at once."
 tags:
@@ -10,7 +10,7 @@ tags:
 series: "OOAD: I Thought I Knew It"
 seriesOrder: 3
 comments: true
-draft: true
+draft: false
 translationOf: ooad-domain-model
 ---
 [[ooad-use-case|The previous post]] used use cases to list which things there are to rule on. A few nouns kept turning up in those sentences: meal, venue, location. This post asks the question before that one: **what is each of those nouns — which are concepts, and which are just a field on something else?**
