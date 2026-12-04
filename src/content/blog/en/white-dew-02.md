@@ -1,6 +1,6 @@
 ---
 title: "White Dew of Fog Harbour — Chapter Two: Firewater"
-date: 2026-11-11
+date: 2026-12-05
 category: fiction
 tags:
   - fiction
@@ -8,7 +8,6 @@ series: "White Dew of Fog Harbour"
 seriesOrder: 2
 comments: true
 translationOf: white-dew-02
-draft: true
 ---
 *31 July*
 
@@ -33,6 +32,8 @@ Young Zhou stood up. “Master He—” Only the two words came out. Qiusheng ha
 The director’s door was shut. He did not knock.
 
 It was seventeen paces along the corridor to the front door. He had walked it for twenty years, and today it was still seventeen. This time the doorman stood up.
+
+![Seen from behind, a man in a pale shirt carries a cardboard box in one hand down a panelled corridor towards a dark doorway at its far end.](/images/white-dew/white-dew-02-1.webp)
 
 “Going, Master He?”
 
@@ -83,6 +84,8 @@ Ah Yue pushed a piece of broken glass over to the rail with his foot. “Black F
 “Firewater, isn’t it.” Ah Yue shrugged. “Everyone drinks it. If they don’t drink this, what do they drink? A bottle of imported liquor costs me more than half a month’s wages.”
 
 Qiusheng held the bottle up to the daylight. The liquid was very clear, clear as water. That was the most dangerous kind, because it looked as though nothing were wrong with it.
+
+![A thin bald man with round glasses and a moustache leans on a red brick wall, a glass bottle held at eye level; cloudy sky, low brick buildings, telegraph poles.](/images/white-dew/white-dew-02-2.webp)
 
 “Forty-one men died on the docks last month,” he said. “What’s in this one bottle is enough to blind three.”
 
@@ -192,6 +195,8 @@ Ah Yue ate the two fish balls and wiped his mouth with the back of his hand. His
 
 Ah Yue did not press. He pushed his bowl aside and propped both elbows on the table. The sun had slanted across the canvas and the shade had moved to the other end of the table. The owner wired up a light bulb and hung it on the canvas pole, not yet lit. Over on the docks the shift changed. The work chant stopped for a while and started up again. A group of men off shift walked past the noodle stall with their singlets over their shoulders and turned into the alley behind the union. Ah Yue watched them go by. His lips moved. He was counting. Halfway through he stopped counting, glanced at the sack by the telegraph pole and turned his face back.
 
+![Under a timber shelter a black-haired young man in a white singlet leans on folded forearms at a table, looking aside; masted boats lie in the harbour behind.](/images/white-dew/white-dew-02-3.webp)
+
 “Teacher,” he said, “what if you made it?”
 
 Qiusheng did not take it up. Ah Yue did not wait for him to.
@@ -279,6 +284,8 @@ Qiusheng looked down at his shoes. The soles had sunk half an inch into the mud.
 ---
 
 The Fair Wind was an old forty-foot fishing boat with barnacles all over her hull. Ah Yue’s uncle had not been to sea since his stroke three years before, and she had been tied up ever since on the mudflats at Saltflat. At low tide she lay tilted in the mud and at high tide she floated again, like an old man who could not sleep well.
+
+![Under a starry sky and a big pale moon an old wooden boat lies heeled over on the mudflats; one small figure stands beside it among shining pools.](/images/white-dew/white-dew-02-4.webp)
 
 They boarded from the low side. The gunwale there was waist-high. Ah Yue swung himself over first, turned to take the hurricane lantern, then pulled Qiusheng up. The deck sloped, and at every step they had to grip the seams between the planks with the soles of their feet. The hatch was amidships, under a board cover.
 
@@ -387,6 +394,8 @@ The driver put the cap back over his face, which did for a yes. Ah Yue turned an
 The baskets in the bed were empty, and full of the smell of fish. The truck passed the Old Town roundabout. That door was shut, and a man lay on the stone step in front of it. The driver sounded his horn once and did not stop. The fish truck put Qiusheng down at the fish-market gate on the docks. He walked up South Slope. It was still dark, a quarter to four. The light on the stairs was out and he felt his way up by the banister. There was light under the door.
 
 Su Qi was still under the lamp. A girls’ school uniform, some other family’s, was spread on her knees with the cuff unpicked. She held two pins in her mouth, points outward, and the needle in her hand went up and down. It was to be collected at seven. Twenty cents. Xiaoman’s door was shut.
+
+![At night a woman in a dark red mandarin-collar blouse sits at a table, head bowed, hands on a pale cloth, by a small bare-bulb lamp; a pale lampshade overhead.](/images/white-dew/white-dew-02-5.webp)
 
 He took off his shoes by the door. The mud on the soles had dried and fell on the floor in pieces. He put the cardboard box down beside the rattan chair. Su Qi glanced at the box, then at the shoes by the door.
 
