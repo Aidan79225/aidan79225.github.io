@@ -15,27 +15,25 @@ The fog in Fog Harbour rolled in from the sea, layer upon layer. First it swallo
 
 He Qiusheng had stood beneath that sign for twenty years.
 
-Twenty years, half past seven. The doorman did not have to look up to know him by his step. The July fog was warm and clung to the skin and would not let go. By the time he reached the door his shirt was stuck to his back. The newsboy was squatting under the sign with a bundle of the Fog Harbour Daily hugged to his chest to keep it from the damp. When he saw Qiusheng he stood up. Qiusheng found a cent and took a paper for it, folded the paper twice and pushed it into his coat pocket. He did not look at it.
+Twenty years, half past seven, and the doorman did not have to look up to know him by his step. The July fog was warm and clung to the skin and would not let go; by the time he reached the door his shirt was stuck to his back. The newsboy was squatting under the sign with a bundle of the Fog Harbour Daily hugged to his chest to keep it from the damp, and when he saw Qiusheng he stood up. Qiusheng found a cent and took a paper for it, folded the paper twice and pushed it into his coat pocket without looking at it.
 
-The coat went on the third peg. The pegs to left and right of it were empty. One had been Old Zhang’s, who had gone last year, and one Old Wu’s, who had gone the year before. Under Old Zhang’s a black cloth umbrella still leaned against the foot of the wall. In a year no one had come for it. The two men’s benches were still there too, piled with the new forms the Prohibition Bureau had sent, bundle on bundle, tied with hemp string. The assay room faced the sea. Three benches in a row, and pinned to the wall a boiling-point table, the paper gone yellow and curling at the corners. The smell of spirit from the spirit lamps had not cleared in twenty years. The drawer slid open, the velvet-lined case opened. The hydrometer had been in use eleven years. Once over with the chamois, and the glass tube held up to the window. A foggy day gave no light. He turned slightly to one side and borrowed a little of the grey-white to see whether there were bubbles in the tube. There were none. He gave it a nod, as he would an old colleague.
+The coat went on the third peg; the pegs to left and right of it were empty, one Old Zhang’s, who had gone last year, and one Old Wu’s, who had gone the year before. Under Old Zhang’s a black cloth umbrella still leaned against the foot of the wall, and in a year no one had come for it. The two men’s benches were still there too, piled with the new forms the Prohibition Bureau had sent, bundle on bundle, tied with hemp string. The assay room faced the sea: three benches in a row, a boiling-point table pinned to the wall, the paper gone yellow and curling at the corners, and the smell of spirit from the spirit lamps, which had not cleared in twenty years. The drawer slid open, the velvet-lined case opened; the hydrometer had been in use eleven years. Once over with the chamois, and the glass tube held up to the window; a foggy day gave no light, and he turned slightly to one side and borrowed a little of the grey-white to see whether there were bubbles in the tube: there were none. He gave it a nod, as he would an old colleague.
 
 ![A thin man with round glasses and a moustache stands side-on by a window, holding a slender glass tube upright in his fist and studying it.](/images/white-dew/white-dew-01-1.webp)
 
 “Morning, Master He.”
 
-Young Zhou was already settled on the high stool beside him, oversleeves pulled up to the elbow, the forms spread on his knees. He was a little over twenty and had been at the Office a year and a half. He wrote more than he spoke. Qiusheng nodded and pulled on his own oversleeves.
-
-Young Zhou handed him one of the forms from his knees. A new one. The paper was whiter than the old, and in the top right corner was printed the Bureau’s emblem, a bottle with a cross struck through it. The headings were the same as the old ones: sample number, place of seizure, specific gravity, boiling range, methanol content. The last column had been a blank line. Now two boxes were printed there, one Pass, one Fail, waiting for a tick.
+Young Zhou was already settled on the high stool beside him, oversleeves pulled up to the elbow, the forms spread on his knees. He was a little over twenty, had been at the Office a year and a half, and wrote more than he spoke. Qiusheng nodded and pulled on his own oversleeves. Young Zhou handed him one of the forms from his knees, a new one, the paper whiter than the old, with the Bureau’s emblem printed in the top right corner, a bottle with a cross struck through it. The headings were the same as the old ones: sample number, place of seizure, specific gravity, boiling range, methanol content. The last column had been a blank line; now two boxes were printed there, one Pass, one Fail, waiting for a tick.
 
 “The old ones ran out yesterday,” said Young Zhou.
 
 Qiusheng glanced at the two boxes and handed the form back.
 
-The first sample of the day was a crate of “medicinal wine” seized on the docks. On the wooden crate was chalked “15 July · No. 3 Wharf”, and the customs seal was torn half across. The bottles were printed in red with the name of some medicine hall or other, and at the bottom of each sat a layer of sediment no one could have put a name to. He tilted a bottle and the sediment slid slowly across. He drew the stopper.
+The first sample of the day was a crate of “medicinal wine” seized on the docks, with “15 July · No. 3 Wharf” chalked on the wooden crate and the customs seal torn half across. The bottles were printed in red with the name of some medicine hall or other, and at the bottom of each sat a layer of sediment no one could have put a name to; he tilted a bottle and the sediment slid slowly across. He drew the stopper.
 
 He did not drink it. An assayer does not drink. That was the first thing he had learned in the trade.
 
-He brought the mouth of the bottle up under his nose and wafted lightly with his palm. The sweetness came up at him, a sharp sweetness, the kind he had watched for twenty years at sixty-four and a half degrees.
+He brought the mouth of the bottle up under his nose and wafted lightly with his palm, and the sweetness came up at him, a sharp sweetness, the kind he had watched for twenty years at sixty-four and a half degrees.
 
 “Methanol,” he said.
 
@@ -43,7 +41,7 @@ Beside him Young Zhou bent his head and wrote. The nib paused. “How much?”
 
 “Over four per cent.” Qiusheng put the bottle back in the crate. “This crate could blind a whole ship’s crew.”
 
-Young Zhou wrote again. At the verdict column his pen stopped. “The director says on the new form we’re to put Pass or Fail.”
+Young Zhou wrote again, and at the verdict column his pen stopped. “The director says on the new form we’re to put Pass or Fail.”
 
 “Write Poisonous.”
 
@@ -51,17 +49,15 @@ Young Zhou wrote again. At the verdict column his pen stopped. “The director s
 
 “Then write it again. Pass or fail is for those above us.” Qiusheng was already lighting the spirit lamp. The flame jumped and went blue. He did not go on.
 
-He took the specific gravity first. He poured the measuring cylinder half full and lowered the hydrometer in. The glass tube bobbed twice on the surface and held. He bent to read the scale and called out a figure, and Young Zhou wrote. Then, by the rules, he drew a sample, heated it, condensed it, caught the distillate drop by drop in a measuring cylinder and watched the mercury in the thermometer climb to sixty-four and a half degrees, stop, and climb again. He liked this part. Whatever a glass of spirit hid, it could not hide it over a flame. What was meant to come over at a given degree came over at that degree, not one degree out.
+He took the specific gravity first: he poured the measuring cylinder half full and lowered the hydrometer in, and the glass tube bobbed twice on the surface and held. He bent to read the scale and called out a figure, and Young Zhou wrote. Then, by the rules, he drew a sample, heated it, condensed it, caught the distillate drop by drop in a measuring cylinder and watched the mercury in the thermometer climb to sixty-four and a half degrees, stop, and climb again. He liked this part: whatever a glass of spirit hid, it could not hide it over a flame, and what was meant to come over at a given degree came over at that degree, not one degree out.
 
 Young Zhou leaned over to look. “Master He, it’s at sixty-four. Do I put it down?”
 
 “No hurry. Put it down when it stops.”
 
-The mercury stopped. On the surface in the measuring cylinder an oily sheen had risen, very thin, plain to see when the lamp caught it. Young Zhou looked once at the oil and bent his head to write. He wrote slowly, stroke by stroke, pressing harder than usual.
+The mercury stopped, and on the surface in the measuring cylinder an oily sheen had risen, very thin, plain to see when the lamp caught it. Young Zhou looked once at the oil and bent his head to write, slowly, stroke by stroke, pressing harder than usual.
 
-Qiusheng coughed once.
-
-Once, no more. He fished a handkerchief out of his trouser pocket and pressed it to his mouth. His other hand still steadied the measuring cylinder and did not let go. Young Zhou looked up. Qiusheng explained nothing. He put the handkerchief away and watched the mercury. When the mercury passed seventy-eight he moved the spirit lamp away.
+Qiusheng coughed once, no more. He fished a handkerchief out of his trouser pocket and pressed it to his mouth, his other hand still steadying the measuring cylinder, not letting go. Young Zhou looked up; Qiusheng explained nothing, put the handkerchief away and watched the mercury. When the mercury passed seventy-eight he moved the spirit lamp away.
 
 “Change bottles.”
 
@@ -71,7 +67,7 @@ Twelve bottles to the crate, every bottle the same. After nine a customs officer
 
 “A freighter up from the south. A false bottom in the hold. The ship’s master says it’s medicine.”
 
-Qiusheng stamped the receipt. The officer pushed the handcart off, its wheels rattling down the corridor all the way to the door.
+Qiusheng stamped the receipt, and the officer pushed the handcart off, its wheels rattling down the corridor all the way to the door.
 
 Young Zhou looked at the two crates, then at the stack of forms on his knees, not yet filled in.
 
@@ -79,9 +75,7 @@ Young Zhou looked at the two crates, then at the stack of forms on his knees, no
 
 “Same or not, it gets assayed.” Qiusheng drew the stopper of the seventh bottle. “The reports get written one by one.”
 
-He held the seventh bottle out. “You smell it.”
-
-Young Zhou took it and put his nose to the mouth of the bottle.
+He held the seventh bottle out. “You smell it.” Young Zhou took it and put his nose to the mouth of the bottle.
 
 “Waft with your hand. Keep your nose back.”
 
@@ -97,13 +91,13 @@ Qiusheng stoppered the bottle in his hand and put it back in the crate, took off
 
 At ten o’clock the director asked him into his office.
 
-The office was at the end of the corridor, behind a glass door with frosted paper pasted over the glass. The director sat behind his desk. On the desk were a teapot, two cups and an official letter. The chief accountant stood by the filing cabinet. He did not sit. He held a book in both hands with a pencil shut in it. Qiusheng sat down. The chair was the one kept for outsiders, a few inches lower than the rest, and the desk top came level with his chest.
+The office was at the end of the corridor, behind a glass door with frosted paper pasted over the glass. The director sat behind his desk, and on the desk were a teapot, two cups and an official letter. The chief accountant stood by the filing cabinet, not sitting, a book held in both hands with a pencil shut in it. Qiusheng sat down; the chair was the one kept for outsiders, a few inches lower than the rest, and the desk top came level with his chest.
 
-The director spoke first. “Old He, sit down.” Qiusheng was already sitting. The director said it all the same. Then he lifted the teapot and poured Qiusheng a cup. It was the teapot the Office had used for ten years and more. A piece was gone from the spout, and it had to be held crooked to pour.
+The director spoke first. “Old He, sit down.” Qiusheng was already sitting; the director said it all the same, then lifted the teapot and poured Qiusheng a cup. It was the teapot the Office had used for ten years and more, with a piece gone from the spout, and it had to be held crooked to pour.
 
 The director was a good man, and when a good man does a bad thing he always pours a cup of tea first. Qiusheng watched the tea leaves slowly open at the bottom of the cup and listened as the director went from the Temperance Act to Parliament, to the budget, to the Prohibition Bureau taking over every assay office in the country, to “the new establishment doesn’t need so many of the old hands”.
 
-The official letter lay under the director’s right hand the whole time. The letterhead was printed in red. His fingers rested on the red, and with each stretch of talk they moved an inch. Part-way through he looked down and read one sentence off it: “Technical staff of the former Customs Assay Office are to be retained on merit.” When he had read it his finger moved to the words “on merit” and stopped there. When he came to “take over” he turned the letter face down.
+The official letter lay under the director’s right hand the whole time; the letterhead was printed in red, his fingers rested on the red, and with each stretch of talk they moved an inch. Part-way through he looked down and read one sentence off it: “Technical staff of the former Customs Assay Office are to be retained on merit.” When he had read it his finger moved to the words “on merit” and stopped there. When he came to “take over” he turned the letter face down.
 
 The chief accountant turned a page of his book. “Old He, the severance pay goes by years of service. It’s not a small sum.” He said that much, shut the book, and did not open his mouth again.
 
@@ -113,7 +107,7 @@ The tea leaves were half open. A few still floated on the water and would not go
 
 Qiusheng looked at the cup.
 
-“I’ve seen the takeover list,” said the director. “On the Bureau’s side, Qiao Zheng is among the inspectors. The one you trained. Promoted only last month, the fastest of the young men.” He paused and waited for Qiusheng to speak. Qiusheng lifted the cup and set it down again. The director had to go on by himself. “With him here, the ways of the Office won’t be lost.”
+“I’ve seen the takeover list,” said the director. “On the Bureau’s side, Qiao Zheng is among the inspectors. The one you trained. Promoted only last month, the fastest of the young men.” He paused and waited for Qiusheng to speak. Qiusheng lifted the cup and set it down again, and the director had to go on by himself: “With him here, the ways of the Office won’t be lost.”
 
 “Mm.”
 
@@ -131,9 +125,9 @@ Qiusheng looked at the tea leaves in the cup. The director waited a while. Nothi
 
 “No need.”
 
-The chief accountant drew a slip out of his book and put it in front of Qiusheng with the pencil laid on it. Qiusheng picked up the pencil and signed his name. The chief accountant put the slip back in the book, pulled open the filing cabinet, put the book in and pushed it shut. The steel door clanged once. The director turned the letter face up again and pushed it to the corner of the desk, and his hand left it. The tea had gone half cold. Qiusheng had not drunk it. He stood up. The director stood up too and held out his hand across the desk. Qiusheng shook it. The hand was dry.
+The chief accountant drew a slip out of his book and put it in front of Qiusheng with the pencil laid on it. Qiusheng picked up the pencil and signed his name. The chief accountant put the slip back in the book, pulled open the filing cabinet, put the book in and pushed it shut, and the steel door clanged once. The director turned the letter face up again and pushed it to the corner of the desk, and his hand left it. The tea had gone half cold; Qiusheng had not drunk it, and he stood up. The director stood up too and held out his hand across the desk. Qiusheng shook it; the hand was dry.
 
-The corridor was long. When he got back to the bench Young Zhou stood up, then sat down again. The hydrometer lay on the chamois with its glass tube towards the window. No one had touched it. Qiusheng looked at it. Outside the window the fog was a layer thinner. The outlines of the cranes showed, their chains hanging still.
+The corridor was long; when he got back to the bench Young Zhou stood up, then sat down again. The hydrometer lay on the chamois with its glass tube towards the window, and no one had touched it; Qiusheng looked at it. Outside the window the fog was a layer thinner, and the outlines of the cranes showed, their chains hanging still.
 
 “Master He, the director sent for you—”
 
@@ -147,7 +141,7 @@ The crate took until eleven. Twelve reports lay stacked on the left. The last on
 
 “Tomorrow.”
 
-In twenty years he had never once left early. Young Zhou opened his mouth and did not ask. The doorman watched him walk out and did not ask either. At the door stood a painter with a tape measure in his hand, head back, measuring the white-painted sign. When he had measured he wrote a figure on his palm.
+In twenty years he had never once left early. Young Zhou opened his mouth and did not ask, and the doorman watched him walk out and did not ask either. At the door stood a painter with a tape measure in his hand, head back, measuring the white-painted sign, and when he had measured he wrote a figure on his palm.
 
 “How old is this one, Master?”
 
@@ -157,23 +151,23 @@ In twenty years he had never once left early. Young Zhou opened his mouth and di
 
 Qiusheng walked past him. The sign was in the fog. The one stroke still floated.
 
-He walked along the railway line by the docks. It was noon and the fog had not lifted. Under the cranes a row of workers sat eating, lunch tins on their knees. One man brought a flat bottle out from inside his shirt, took a mouthful and passed it to the man beside him; that man drank and passed it on. In the few steps it took Qiusheng to go by, the wind blew over from their side. Sweet. He did not stop. The pot at the noodle stall was steaming under its canvas. The owner stirred with long chopsticks and gave him a look. He walked to the corner of Warehouse No. 7 and got on the bus for the South Slope roundabout. The fare was ten cents.
+He walked along the railway line by the docks; it was noon and the fog had not lifted, and under the cranes a row of workers sat eating, lunch tins on their knees. One man brought a flat bottle out from inside his shirt, took a mouthful and passed it to the man beside him; that man drank and passed it on. In the few steps it took Qiusheng to go by, the wind blew over from their side, sweet. He did not stop. The pot at the noodle stall was steaming under its canvas, and the owner, stirring with long chopsticks, gave him a look. He walked to the corner of Warehouse No. 7 and got on the bus for the South Slope roundabout; the fare was ten cents.
 
 ![On a pale, hazy quay, dock workers sit in a row beneath tall cranes; a black-hulled ship lies at the left, a red shed at the right.](/images/white-dew/white-dew-01-2.webp)
 
-The bus was empty. The conductor dozed against the door. Qiusheng sat by the window with his coat on his knees. The bus passed the Customs wall and the union’s red-brick gate, and went over the level crossing at the goods yard—the barrier was up, no train had come. On the climb the bus shook. He pressed his hand to his coat pocket. The newspaper was still there.
+The bus was empty, the conductor dozing against the door. Qiusheng sat by the window with his coat on his knees. The bus passed the Customs wall and the union’s red-brick gate, and went over the level crossing at the goods yard, where the barrier was up and no train had come. On the climb the bus shook, and he pressed his hand to his coat pocket; the newspaper was still there.
 
 ---
 
-He did not go home that afternoon. He went first to Dr Lin’s surgery on South Slope, to collect the X-ray taken the week before.
+He did not go home that afternoon; he went first to Dr Lin’s surgery on South Slope, to collect the X-ray taken the week before.
 
-The bus stopped at the South Slope roundabout. He got down and walked up the slope. Shops lined both sides: a rice shop, the chemist’s, a stationer’s that sold school things, with the badge of the girls’ school hanging at its door. Further up was the wall of the municipal primary school. Lessons were on inside, and the sound of children reciting came over the wall in waves. The girls’ school was at the top of the slope, out of sight. The July sun was behind the fog. The light was white, the flagstones were wet, and ten steps brought out the sweat.
+The bus stopped at the South Slope roundabout, and he got down and walked up the slope. Shops lined both sides: a rice shop, the chemist’s, a stationer’s that sold school things, with the badge of the girls’ school hanging at its door. Further up was the wall of the municipal primary school; lessons were on inside, and the sound of children reciting came over the wall in waves. The girls’ school was at the top of the slope, out of sight. The July sun was behind the fog; the light was white, the flagstones were wet, and ten steps brought out the sweat.
 
-The surgery was halfway up the slope of South Slope, on the first floor. At the turn of the stairs hung a wooden board: Physician · Diseases of the Chest. Three people sat on the waiting bench. An electric fan turned overhead and blew the smell of medicine out to the head of the stairs. Qiusheng took the seat nearest the wall. Next to him was a woman holding a child, and the child was asleep; beyond her an old man who coughed every so often and after each cough bent to look into the spittoon. Qiusheng drew the newspaper out of his pocket and spread it on his knees.
+The surgery was halfway up the slope of South Slope, on the first floor, and at the turn of the stairs hung a wooden board: Physician · Diseases of the Chest. Three people sat on the waiting bench, and an electric fan turning overhead blew the smell of medicine out to the head of the stairs. Qiusheng took the seat nearest the wall, next to a woman holding a child, the child asleep; beyond her an old man who coughed every so often and after each cough bent to look into the spittoon. Qiusheng drew the newspaper out of his pocket and spread it on his knees.
 
-The front page was the provincial capital’s news. At the foot of page two was one column under the headline FORTY-ONE DEAD OF POISONING ON THE DOCKS LAST MONTH: BAD LIQUOR BLAMED, and below it a short paragraph saying the Prohibition Bureau had sent men to investigate, and that most of the dead were dock coolies. He read the column twice and folded the paper back. When his name was called he put the paper back in his pocket.
+The front page was the provincial capital’s news; at the foot of page two was one column under the headline FORTY-ONE DEAD OF POISONING ON THE DOCKS LAST MONTH: BAD LIQUOR BLAMED, and below it a short paragraph saying the Prohibition Bureau had sent men to investigate, and that most of the dead were dock coolies. He read the column twice and folded the paper back. When his name was called he put the paper back in his pocket.
 
-In the consulting room were a desk, a light box and a medicine cabinet along one wall. Dr Lin listened to the chest first. The stethoscope stayed a long time on the right side, moved down, stayed again; the left it only touched. “Breathe in. Again. Cough for me.” Qiusheng coughed for him. Dr Lin hung the stethoscope back round his neck, slid the film onto the light box and with the end of his pencil tapped a blurred patch of white at the top of the right lung. “Infiltration,” he said. “There’s a cavity now. Mr He, how long have you been coughing?”
+In the consulting room were a desk, a light box and a medicine cabinet along one wall. Dr Lin listened to the chest first: the stethoscope stayed a long time on the right side, moved down, stayed again; the left it only touched. “Breathe in. Again. Cough for me.” Qiusheng coughed for him, and Dr Lin hung the stethoscope back round his neck, slid the film onto the light box and with the end of his pencil tapped a blurred patch of white at the top of the right lung. “Infiltration,” he said. “There’s a cavity now. Mr He, how long have you been coughing?”
 
 ![In a consulting room a doctor in a white coat and glasses points a thin rod at a large chest X-ray, white ribs on black.](/images/white-dew/white-dew-01-3.webp)
 
@@ -185,7 +179,7 @@ He put his glasses back on, pulled open a drawer, took out a ledger, opened it, 
 
 “Three hundred dollars. The sanatorium is extra, fifty a month. Every two weeks you come in to have air pumped. It presses the lung on that side down and lets it rest.”
 
-In his head Qiusheng divided the figure by his monthly salary, then by the monthly salary he no longer had. It would not divide.
+In his head Qiusheng divided the figure by his monthly salary, then by the monthly salary he no longer had, and it would not divide.
 
 “Does the pumping hurt?”
 
@@ -199,7 +193,7 @@ In his head Qiusheng divided the figure by his monthly salary, then by the month
 
 “Medicine alone won’t hold it down.” Dr Lin tapped the patch of white again with the end of his pencil. “Mr He, this thing waits for no one. It grows by itself.”
 
-Qiusheng looked at the light box. Under the lamp the patch of white had no edge. It lay sunk in the top corner of the lobe.
+Qiusheng looked at the light box; under the lamp the patch of white had no edge, and lay sunk in the top corner of the lobe.
 
 “We’ll see,” he said.
 
@@ -221,7 +215,7 @@ Qiusheng nodded.
 
 “You must tell them,” said Dr Lin. “This illness is not one person’s affair.”
 
-Qiusheng bent his head and did his shirt buttons up again, all the way to the collar. Dr Lin waited a moment, then reached for the prescription pad. He wrote the name of a medicine, paused at the bottom, and added another line. When he had done he put the pencil back in his pocket, tore the sheet off and held it out.
+Qiusheng bent his head and did his shirt buttons up again, all the way to the collar. Dr Lin waited a moment, then reached for the prescription pad, wrote the name of a medicine, paused at the bottom, and added another line. When he had done he put the pencil back in his pocket, tore the sheet off and held it out.
 
 “The top line is for the lung. Have it made up at the chemist’s. The bottom line is for the cough. It’s cheap. If the coughing keeps you awake at night, take one.” He opened the ledger again, made an entry, and shut it. “The fee is as before. Nothing for the cough line.”
 
@@ -237,13 +231,13 @@ Xiaoman meant to sit for the normal school. Next term’s fees were one sum; the
 
 The schoolgirls went by. At the roadside only a carrying-pole stand was left, two big copper kettles with cloth wrapped round their spouts. Qiusheng stood halfway up the slope for a long time, so long that an old man selling herbal tea asked him whether he wanted a bowl.
 
-Only then did he feel that sweat had soaked the whole back of his shirt. It stuck to his back and went cold whenever he moved. He nodded. The old man poured a bowl, dark brown, with a little bitterness rising off it. He drank it in one go and handed the bowl back. The old man wiped it with a cloth and set it upside down on the edge of the stand.
+Only then did he feel that sweat had soaked the whole back of his shirt, which stuck to his back and went cold whenever he moved. He nodded, and the old man poured a bowl, dark brown, with a little bitterness rising off it. He drank it in one go and handed the bowl back, and the old man wiped it with a cloth and set it upside down on the edge of the stand.
 
 “You’re early today, sir,” said the old man. “Most days it’s past six before you come up the slope. Your colour’s poor. Herbal tea takes the heat down. Another bowl?”
 
 Qiusheng shook his head, found some copper coins and put them on the stand, and walked on down the slope.
 
-He came down as far as the wall of the municipal primary school. Below the wall was the South Slope market, and the sounds of packing up carried to him, boards being stacked one on another. Su Qi’s stall was at the very back of the market. He did not cut through the market. He went round by the outside road.
+He came down as far as the wall of the municipal primary school; below the wall was the South Slope market, and the sounds of packing up carried to him, boards being stacked one on another. Su Qi’s stall was at the very back of the market; he did not cut through the market but went round by the outside road.
 
 The chemist’s was at the foot of the slope, a few steps from the roundabout, with a small sign at the door: Liquor Sold on Prescription. Behind the counter stood a row of brown bottles with prescription tags hung round their necks. The chemist took the prescription and looked at the top line, then at the bottom line.
 
@@ -257,7 +251,7 @@ Outside the chemist’s he looked back up the slope. No one was coming down from
 
 ---
 
-He was home a little after four. The flat was on the second floor. Mrs Chen’s wireless downstairs sounded through the floorboards, playing opera from the provincial capital. There was no one in. The windows were all open, and the washing on the balcony had dried and hung stiff. He hung up his coat and left the newspaper in the pocket with the prescription. He sat down in the rattan chair and did not turn on the lamp.
+He was home a little after four; the flat was on the second floor, and Mrs Chen’s wireless downstairs sounded through the floorboards, playing opera from the provincial capital. There was no one in, the windows were all open, and the washing on the balcony had dried and hung stiff. He hung up his coat, left the newspaper in the pocket with the prescription, sat down in the rattan chair and did not turn on the lamp.
 
 At half past five Xiaoman came in and slung her satchel onto a chair. She saw him and stopped.
 
@@ -269,7 +263,7 @@ At half past five Xiaoman came in and slung her satchel onto a chair. She saw hi
 
 “Not back yet.”
 
-The wireless downstairs gave six o’clock and went on to the news. When it came to the word “docks” Mrs Chen turned the sound down, and the rest could not be made out.
+The wireless downstairs gave six o’clock and went on to the news; when it came to the word “docks” Mrs Chen turned the sound down, and the rest could not be made out.
 
 Xiaoman pushed the balcony door open a little and said it was stuffy indoors. She wiped the table and laid three sets of bowls and chopsticks. At her own place her hand stopped. She drew a sheet of paper out of her satchel, looked at it, folded it, tucked it under her bowl, and set the bowl straight.
 
@@ -281,15 +275,15 @@ At six Su Qi came home, a vegetable basket in one hand, the cloth bundle from th
 
 “Mm.”
 
-The tap began to run. Xiaoman followed her into the kitchen saying she would help, was sent out again, and sat back down at the table with both hands pressed on her bowl.
+The tap began to run, and Xiaoman followed her into the kitchen saying she would help, was sent out again, and sat back down at the table with both hands pressed on her bowl.
 
 ---
 
 At supper he said nothing.
 
-The table stood against the balcony door, three people on three sides. Xiaoman had her back to the front door and a bowl of rice in front of her; Qiusheng sat on the side that faced the balcony door, which was open, and over towards the docks all was grey-white; Su Qi sat by the kitchen door, where she could get up for more food without going round the table. On the table were a steamed fish, a plate of fried water spinach and a bowl of loofah soup. Su Qi had a palm-leaf fan in one hand, and fanned as she turned the fish and picked out its bones.
+The table stood against the balcony door, three people on three sides. Xiaoman had her back to the front door and a bowl of rice in front of her; Qiusheng sat on the side that faced the balcony door, which was open, and over towards the docks all was grey-white; Su Qi sat by the kitchen door, where she could get up for more food without going round the table. On the table were a steamed fish, a plate of fried water spinach and a bowl of loofah soup, and Su Qi, a palm-leaf fan in one hand, fanned as she turned the fish and picked out its bones.
 
-Xiaoman spoke first. She began the moment she sat down, before she had her chopsticks properly in hand.
+Xiaoman spoke first, beginning the moment she sat down, before she had her chopsticks properly in hand.
 
 “Papa, today our Chinese teacher’s glasses fell in the goldfish bowl. He was halfway through reading out the lesson and he looked down at the book and they just slid off. Plop. All the goldfish shot to the bottom. Nobody in the class dared laugh, and then he laughed first himself, and he put his hand in to fish them out and got his sleeve wet to the elbow.”
 
@@ -303,7 +297,7 @@ Su Qi turned the fish over. “The girls’ school is changing to summer skirts.
 
 “I’ll let it down when you’ve finished growing.”
 
-Xiaoman lifted her rice bowl and shifted it towards the edge of the table. A corner of the paper underneath showed, printed with the name of the girls’ school. She did not look at the paper. She went on about which street the coaching class was in and which of the teachers came from the provincial capital.
+Xiaoman lifted her rice bowl and shifted it towards the edge of the table, and a corner of the paper underneath showed, printed with the name of the girls’ school. She did not look at the paper, and went on about which street the coaching class was in and which of the teachers came from the provincial capital.
 
 Su Qi finished boning the fish, laid the fan in her lap, turned her chopsticks round and with the blunt ends drew the paper out from under the bowl. Printed on it was “Tuition and sundry fees, next term: thirty-two dollars”, with a red stamp below. She looked at it once, folded it in half, folded it again and put it in her apron pocket. She said nothing. She turned the chopsticks back and put a piece of the fish’s belly into Xiaoman’s bowl.
 
@@ -325,9 +319,7 @@ Xiaoman raised her head and lowered it again. “What about the deposit for the 
 
 “That’s next year,” said Su Qi. “Eat.”
 
-Qiusheng did not take it up. He pushed the bowl of loofah soup a little way towards Xiaoman.
-
-Halfway through the soup Su Qi looked at him.
+Qiusheng did not take it up; he pushed the bowl of loofah soup a little way towards Xiaoman. Halfway through the soup Su Qi looked at him.
 
 “The cough today?”
 
@@ -377,15 +369,15 @@ Su Qi put in the last pin, bit off the thread and smoothed the cloth flat with h
 
 “Bed,” she said. “You have extra lessons tomorrow.”
 
-Xiaoman went off to her room hugging the dictionary. Two lamps went out. The one by the balcony door was left. Su Qi folded the uniform and put it in the cloth bundle, and put the bundle on the chair by the door to take to the stall tomorrow. The sewing box she did not put away. It stayed on the corner of the table.
+Xiaoman went off to her room hugging the dictionary, and two lamps went out, leaving the one by the balcony door. Su Qi folded the uniform and put it in the cloth bundle, and put the bundle on the chair by the door to take to the stall tomorrow. The sewing box she did not put away; it stayed on the corner of the table.
 
-Qiusheng got up and went into the kitchen for a drink of water. On the rack the three sets of bowls and chopsticks were drying together. He looked at them and did not touch them. Back in the bedroom he coughed twice on the edge of the bed.
+Qiusheng got up and went into the kitchen for a drink of water, and on the rack the three sets of bowls and chopsticks were drying together; he looked at them and did not touch them. Back in the bedroom he coughed twice on the edge of the bed.
 
 “The chemist’s has a cough mixture,” Su Qi said in the dark. “Buy a bottle tomorrow.”
 
 “Mm.”
 
-The coat hung behind the door. The packet of tablets in the pocket he did not go and fetch.
+The coat hung behind the door; the packet of tablets in the pocket he did not go and fetch.
 
 ---
 
@@ -393,7 +385,7 @@ That night the coughing woke him. Afraid of disturbing Su Qi, he went out onto t
 
 The July night was not cold, and he wore only a singlet. The lamps of South Slope had gone out one by one. Only over at the docks were they still lit, and the fog blurred the lamplight into dim yellow balls of fluff. Cicadas shrilled in the trees below the slope; further off the crane chains sounded in the night, slack, then taut. Someone was unloading a night ship.
 
-The foghorn on the breakwater gave its low roar once a minute. He counted the blasts and waited for the coughing to stop. One, two, and the cough bent him double with a hand on the rail; four, five, and the thing in his throat loosened a little; at the seventh the coughing stopped. He straightened up and pressed his palm to the right side of his chest. Through the singlet that side was hotter than the other. Indoors Su Qi turned over. The bed boards creaked once and were quiet.
+The foghorn on the breakwater gave its low roar once a minute; he counted the blasts and waited for the coughing to stop. One, two, and the cough bent him double with a hand on the rail; four, five, and the thing in his throat loosened a little; at the seventh the coughing stopped. He straightened up and pressed his palm to the right side of his chest; through the singlet that side was hotter than the other. Indoors Su Qi turned over, and the bed boards creaked once and were quiet.
 
 ![On a balcony at night a thin man in a singlet leans on the railing, head lowered; a line of distant lights hangs in the dark.](/images/white-dew/white-dew-01-5.webp)
 
