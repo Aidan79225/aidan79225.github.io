@@ -10,7 +10,7 @@ tags:
 series: "OOAD 我以為我懂"
 seriesOrder: 4
 comments: true
-draft: true
+draft: false
 ---
 [[ooad-use-case|第二篇]]用 use case 列出每一種「萬一」,[[ooad-domain-model|上一篇]]問了問題裡有哪些概念。這篇夾在兩者中間:**使用者做完一步之後,系統得保證什麼是真的?**
 

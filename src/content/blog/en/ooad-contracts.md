@@ -10,7 +10,7 @@ tags:
 series: "OOAD: I Thought I Knew It"
 seriesOrder: 4
 comments: true
-draft: true
+draft: false
 translationOf: ooad-contracts
 ---
 [[ooad-use-case|The second post]] used use cases to list every "what if", and [[ooad-domain-model|the previous one]] asked which concepts are in the problem. This post sits between the two: **once the user has taken a step, what does the system have to guarantee is true?**
