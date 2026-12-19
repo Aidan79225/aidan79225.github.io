@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>我拿 Claude 做了什麼 · Aidan's Blog</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #1f2330;
+  --surface: #262b3a;
+  --ink: #e6e6e6;
+  --muted: #9aa4b2;
+  --grid: #3a4154;
+  --border: #3a4154;
+  --accent: #4f6df5;
+  --on-accent: #ffffff;
+  --link: #8ea3fa;
+  --pressed: #3f5be0;
+  --highlight: #4f6df5;
+  --empty: #2c3244;
+  --hue-blue: #4f6df5;
+  --hue-orange: #e0733a;
+  --hue-teal: #26a69a;
+  --hue-amber: #d6a45c;
+  --hue-pink: #e05a7d;
+  --hue-green: #54b890;
+  --hue-purple: #9b6ff0;
+  --hue-red: #dc4c3f;
+  --hue-grey: #9aa4b2;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #eff2f8;
+  --ink: #1b1f2a;
+  --muted: #59647a;
+  --grid: #d3dae8;
+  --border: #d3dae8;
+  --accent: #3550cc;
+  --link: #3550cc;
+  --pressed: #3550cc;
+  --highlight: #3550cc;
+  --empty: #dfe4ef;
+  --hue-blue: #3550cc;
+  --hue-orange: #b95214;
+  --hue-teal: #14827a;
+  --hue-amber: #9c6a15;
+  --hue-pink: #bf3058;
+  --hue-green: #2c8a64;
+  --hue-purple: #7040d0;
+  --hue-red: #b93527;
+  --hue-grey: #59647a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+main { max-width: 768px; margin: 0 auto; padding: 32px 16px; }
+.site-nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+.site-nav div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 768px; margin: 0 auto; padding: 12px 16px; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover { color: var(--link); }
+.site-nav button { margin-left: auto; }
+h1 { margin: 0; font-size: clamp(22px, 4.5vw, 30px); line-height: 1.4; }
+h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; }
+h3 { margin: 24px 0 8px; font-size: 16px; }
+section { margin-top: 24px; min-width: 0; }
+a { color: var(--link); overflow-wrap: anywhere; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.hero { padding: 8px 0 24px; }
+.eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.arrow { color: var(--muted); }
+.phrase { display: inline-block; }
+.hero-value { display: inline-block; }
+.hero-multiple { margin: 8px 0 0; font-size: 30px; line-height: 36px; font-weight: 700; }
+.badge {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  vertical-align: middle;
+}
+.note { margin: 4px 0 12px; color: var(--muted); font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 24px 0 0; }
+.stats div, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.stats div { display: flex; flex-direction: column-reverse; padding: 12px; }
+.stats dt { color: var(--muted); font-size: 12px; }
+.stats dd { margin: 0; font-size: 24px; font-weight: 600; }
+.card { padding: 16px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.filter { position: sticky; top: 0; z-index: 5; padding: 10px 0 2px; background: var(--page); }
+.filter .note { margin: 6px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+button { transition: border-color 150ms; }
+@media (hover: hover) { button:hover { border-color: var(--accent); } }
+button[aria-pressed="true"] { border-color: var(--pressed); background: var(--pressed); color: var(--on-accent); font-weight: 700; }
+button[aria-pressed="true"] .swatch { box-shadow: 0 0 0 1px var(--on-accent); }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; }
+canvas { display: block; width: 100%; touch-action: pan-y; }
+.scroll { overflow-x: auto; }
+.calendar {
+  --cell: 14px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: 18px repeat(7, var(--cell));
+  grid-auto-columns: var(--cell);
+  gap: 3px;
+  width: max-content;
+  margin: 0 auto;
+}
+.calendar .label { color: var(--muted); font-size: 11px; line-height: var(--cell); white-space: nowrap; }
+.calendar .label:nth-child(8n + 1) { line-height: 18px; }
+.scale { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.scale .cell { width: 12px; height: 12px; }
+.axis { display: flex; gap: 2px; height: 20px; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.axis.dense { gap: 0; }
+.tick { flex: 1 1 0; min-width: 0; max-width: 48px; white-space: nowrap; }
+.hours { display: grid; grid-template-columns: 34px repeat(24, minmax(10px, 1fr)); gap: 2px; min-width: 420px; }
+.hours span { color: var(--muted); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.cell { border-radius: 3px; background: var(--empty); }
+.hours .cell { aspect-ratio: 1; }
+.cell.level-1 { background: color-mix(in srgb, var(--accent) 30%, var(--empty)); }
+.cell.level-2 { background: color-mix(in srgb, var(--accent) 55%, var(--empty)); }
+.cell.level-3 { background: color-mix(in srgb, var(--accent) 80%, var(--empty)); }
+.cell.level-4 { background: var(--accent); }
+.cell.level-5 { background: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+.columns { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid var(--grid); }
+.columns.tall { height: 200px; }
+.columns.dense { gap: 0; }
+@media (max-width: 600px) { .columns, .axis { gap: 1px; } .columns.dense, .axis.dense { gap: 0; } }
+.column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column-reverse;
+  gap: 2px;
+  min-width: 0;
+  max-width: 48px;
+  height: 100%;
+  overflow: hidden;
+}
+.columns.tall .column, #weekly-axis .tick { max-width: 96px; }
+.segment { flex: 0 0 auto; min-height: 1px; }
+.column .segment:last-child { border-radius: 4px 4px 0 0; }
+.segment.dimmed { opacity: 0.2; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.grid .card { min-width: 0; margin: 0; }
+.grid h3 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.figures { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+.figures strong { display: block; font-size: 18px; white-space: nowrap; }
+.figures span { color: var(--muted); font-size: 12px; }
+.bar { display: flex; gap: 2px; height: 14px; overflow: hidden; border-radius: 4px; }
+.big { display: block; font-size: 32px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; }
+tr.selected { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+summary { margin-top: 8px; color: var(--muted); cursor: pointer; font-size: 13px; }
+.roles { display: grid; gap: 10px; }
+.share { text-align: center; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="部落格">
+  <div>
+    <a href="https://blog.aidan.tw/">Home</a>
+    <a href="https://blog.aidan.tw/start/">Start Here</a>
+    <a href="https://blog.aidan.tw/graph/">Map</a>
+    <a href="https://blog.aidan.tw/about/">About</a>
+    <a href="https://blog.aidan.tw/tech/">Tech</a>
+    <a href="https://blog.aidan.tw/fiction/">Fiction</a>
+    <a href="https://blog.aidan.tw/guides/">Guides</a>
+    <a href="https://blog.aidan.tw/tools/">Tools</a>
+    <button id="theme-toggle" type="button" aria-label="切換深色/淺色主題">☾</button>
+  </div>
+</nav>
+<main>
+  <header class="hero">
+    <p class="eyebrow">我拿 Claude 做了什麼</p>
+    <h1><span id="hero-fee"></span> <span class="arrow">→</span> <span class="phrase">約 <span id="hero-value" class="hero-value"></span></span> <span class="phrase">的 API 用量</span></h1>
+    <p class="hero-multiple"><span id="hero-multiple"></span> 倍<span class="badge">估算</span></p>
+    <p id="hero-note" class="note"></p>
+    <dl id="hero-stats" class="stats"></dl>
+  </header>
+
+  <nav class="filter" aria-label="模型篩選">
+    <div id="model-filter" class="chips"></div>
+    <p class="note">篩選影響天際線、熱圖、趨勢與價值數字；commit、行數、PR、子代理時間軸與成就無法歸到單一模型，不受影響。</p>
+  </nav>
+
+  <p id="empty-notice" class="card empty" hidden>這段期間還沒有任何資料。</p>
+
+  <section class="card">
+    <h2>3D 天際線</h2>
+    <p class="note">每根柱子是一天，高度是 token 數；「全部」時依模型分色堆疊。滑過或點一下看當天。</p>
+    <canvas id="skyline" role="img" aria-label="每日 token 用量的 3D 柱狀圖"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>每日熱圖</h2>
+      <div id="heatmap-toggle" class="chips"></div>
+    </div>
+    <p id="heatmap-note" class="note"></p>
+    <div class="scroll"><div id="daily-heatmap" class="calendar"></div></div>
+    <div id="heatmap-scale" class="scale"></div>
+  </section>
+
+  <section class="card">
+    <h2>每日趨勢</h2>
+    <p class="note">每天的 token 數。</p>
+    <div id="trend-legend" class="legend"></div>
+    <p id="trend-peak" class="note"></p>
+    <div id="trend" class="columns"></div>
+    <div id="trend-axis" class="axis"></div>
+    <details><summary>資料表</summary><div class="scroll"><table id="trend-table"></table></div></details>
+  </section>
+
+  <section class="card">
+    <h2>星期 × 小時</h2>
+    <p class="note">哪些時段最常在跑（token 數）。</p>
+    <div class="scroll"><div id="hourly-heatmap" class="hours"></div></div>
+    <div id="hourly-scale" class="scale"></div>
+  </section>
+
+  <section>
+    <h2>成果</h2>
+    <p class="note">只計有 Claude 共同作者或作者的 commit；不受模型篩選影響。</p>
+    <div id="projects" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>模型</h2>
+    <div class="scroll"><table id="model-table"></table></div>
+    <p id="estimated-note" class="note"></p>
+    <h3>每週的模型組成</h3>
+    <div id="weekly-legend" class="legend"></div>
+    <p class="note">每根柱子是一週（標示週一日期），高度固定 100%，顏色為各模型占比。</p>
+    <div id="weekly" class="columns tall"></div>
+    <div id="weekly-axis" class="axis"></div>
+    <details><summary>資料表</summary><div class="scroll"><table id="weekly-table"></table></div></details>
+    <h3>主代理與子代理各用什麼模型</h3>
+    <div id="roles" class="roles"></div>
+  </section>
+
+  <section class="card">
+    <h2>子代理時間軸</h2>
+    <p class="note">每天同時最多幾個代理在跑；不受模型篩選影響。</p>
+    <p id="swarm-peak" class="note"></p>
+    <div id="swarm" class="columns"></div>
+    <div id="swarm-axis" class="axis"></div>
+  </section>
+
+  <section>
+    <h2>成就</h2>
+    <div id="achievements" class="grid"></div>
+  </section>
+
+  <section class="card share">
+    <h2>分享</h2>
+    <p class="note">把重點數字畫成一張 PNG。</p>
+    <button id="download-card" type="button">下載圖卡</button>
+  </section>
+
+  <section id="local-section" class="card" hidden>
+    <h2>本機完整版</h2>
+    <h3>所有專案</h3>
+    <div class="scroll"><table id="local-projects"></table></div>
+    <h3>每月價值倍數</h3>
+    <div class="scroll"><table id="local-months"></table></div>
+  </section>
+
+  <footer>
+    <p id="footer-period"></p>
+    <p>估算方式：各模型的 token 數乘上 API 牌價；快取寫入分 5 分鐘與 1 小時兩種價格（預設為輸入價的 1.25 倍與 2 倍，可在設定檔調整）。訂閱費依涵蓋天數折算月費。照 API 付費的人通常會用得更省，所以這是等值估算，不是實際省下的錢。</p>
+    <p>不含 claude.ai 網頁版用量。</p>
+    <p id="footer-anonymous"></p>
+    <p>© 2026 Aidan's Blog</p>
+  </footer>
+</main>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script type="application/json" id="report-data">{"variant":"public","generatedOn":"2026-12-19","firstDay":"2026-09-06","lastDay":"2026-12-19","monthlyFee":200.0,"periodFee":690.7894736842105,"dailyUsage":[{"day":"2026-09-06","model":"claude-opus-5","role":"main","tokens":{"inputTokens":28,"cacheWriteShortTokens":0,"cacheWriteLongTokens":57695,"cacheReadTokens":884807,"outputTokens":10495},"calls":14,"value":1.2818684999999999},{"day":"2026-09-07","model":"claude-haiku-4-5-20251001","role":"subagent","tokens":{"inputTokens":278,"cacheWriteShortTokens":139793,"cacheWriteLongTokens":0,"cacheReadTokens":1354463,"outputTokens":2279},"calls":34,"value":0.32186055},{"day":"2026-09-07","model":"claude-opus-5","role":"main","tokens":{"inputTokens":898,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2890623,"cacheReadTokens":209428534,"outputTokens":531484},"calls":449,"value":146.91208699999993},{"day":"2026-09-07","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":202,"cacheWriteShortTokens":499645,"cacheWriteLongTokens":0,"cacheReadTokens":8906820,"outputTokens":27961},"calls":101,"value":8.276226250000002},{"day":"2026-09-07","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":1376,"cacheWriteShortTokens":2269941,"cacheWriteLongTokens":0,"cacheReadTokens":48852828,"outputTokens":122125},"calls":688,"value":16.6694201},{"day":"2026-09-08","model":"claude-opus-5","role":"main","tokens":{"inputTokens":74,"cacheWriteShortTokens":0,"cacheWriteLongTokens":181885,"cacheReadTokens":6708671,"outputTokens":38523},"calls":37,"value":6.1366305},{"day":"2026-09-09","model":"claude-opus-5","role":"main","tokens":{"inputTokens":68,"cacheWriteShortTokens":0,"cacheWriteLongTokens":264882,"cacheReadTokens":8615799,"outputTokens":48750},"calls":34,"value":8.1758095},{"day":"2026-09-10","model":"claude-haiku-4-5-20251001","role":"subagent","tokens":{"inputTokens":98,"cacheWriteShortTokens":46010,"cacheWriteLongTokens":0,"cacheReadTokens":416637,"outputTokens":5770},"calls":12,"value":0.12812420000000002},{"day":"2026-09-10","model":"claude-opus-5","role":"main","tokens":{"inputTokens":168,"cacheWriteShortTokens":0,"cacheWriteLongTokens":456606,"cacheReadTokens":33841171,"outputTokens":104907},"calls":84,"value":24.110160500000006},{"day":"2026-09-10","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":62,"cacheWriteShortTokens":110863,"cacheWriteLongTokens":0,"cacheReadTokens":2278216,"outputTokens":12223},"calls":31,"value":2.13788675},{"day":"2026-09-10","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":278,"cacheWriteShortTokens":474936,"cacheWriteLongTokens":0,"cacheReadTokens":9054346,"outputTokens":65875},"calls":139,"value":3.6575152},{"day":"2026-09-12","model":"claude-haiku-4-5-20251001","role":"subagent","tokens":{"inputTokens":236,"cacheWriteShortTokens":109065,"cacheWriteLongTokens":0,"cacheReadTokens":1190711,"outputTokens":5245},"calls":29,"value":0.2818633499999999},{"day":"2026-09-12","model":"claude-opus-5","role":"main","tokens":{"inputTokens":1016,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2848830,"cacheReadTokens":237957438,"outputTokens":634187},"calls":498,"value":163.32677400000006},{"day":"2026-09-12","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":278,"cacheWriteShortTokens":760289,"cacheWriteLongTokens":0,"cacheReadTokens":13559274,"outputTokens":97323},"calls":139,"value":13.965908249999996},{"day":"2026-09-12","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":2510,"cacheWriteShortTokens":3850348,"cacheWriteLongTokens":0,"cacheReadTokens":210123576,"outputTokens":256225},"calls":1255,"value":54.21785520000005},{"day":"2026-09-13","model":"claude-opus-5","role":"main","tokens":{"inputTokens":1290,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2420382,"cacheReadTokens":330332490,"outputTokens":581187},"calls":645,"value":203.9061900000002},{"day":"2026-09-13","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":8672,"cacheWriteShortTokens":6860792,"cacheWriteLongTokens":0,"cacheReadTokens":1108746322,"outputTokens":1010088},"calls":4336,"value":622.5486710000006},{"day":"2026-09-13","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":2568,"cacheWriteShortTokens":4140559,"cacheWriteLongTokens":0,"cacheReadTokens":190737013,"outputTokens":423998},"calls":1284,"value":52.74391610000004},{"day":"2026-09-14","model":"claude-opus-5","role":"main","tokens":{"inputTokens":336,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2069695,"cacheReadTokens":143292124,"outputTokens":114829},"calls":168,"value":95.215417},{"day":"2026-09-14","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":806,"cacheWriteShortTokens":979993,"cacheWriteLongTokens":0,"cacheReadTokens":62977467,"outputTokens":152813},"calls":403,"value":41.438044749999996},{"day":"2026-09-15","model":"claude-opus-5","role":"main","tokens":{"inputTokens":5422,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3705018,"cacheReadTokens":116054728,"outputTokens":514278},"calls":291,"value":107.961604},{"day":"2026-09-15","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":26616,"cacheWriteShortTokens":12232273,"cacheWriteLongTokens":0,"cacheReadTokens":252344976,"outputTokens":2818367},"calls":1004,"value":273.2164492499997},{"day":"2026-09-16","model":"claude-opus-5","role":"main","tokens":{"inputTokens":496,"cacheWriteShortTokens":0,"cacheWriteLongTokens":977807,"cacheReadTokens":18653345,"outputTokens":33691},"calls":23,"value":19.949497500000003},{"day":"2026-09-17","model":"claude-opus-5","role":"main","tokens":{"inputTokens":244,"cacheWriteShortTokens":0,"cacheWriteLongTokens":291484,"cacheReadTokens":16289994,"outputTokens":85231},"calls":122,"value":13.191832000000002},{"day":"2026-09-18","model":"claude-opus-5","role":"main","tokens":{"inputTokens":246,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1328032,"cacheReadTokens":36783702,"outputTokens":121659},"calls":121,"value":34.71487600000001},{"day":"2026-09-18","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":686,"cacheWriteShortTokens":1059923,"cacheWriteLongTokens":0,"cacheReadTokens":38501184,"outputTokens":312598},"calls":343,"value":33.693490749999995},{"day":"2026-09-19","model":"claude-haiku-4-5-20251001","role":"subagent","tokens":{"inputTokens":1754,"cacheWriteShortTokens":328775,"cacheWriteLongTokens":0,"cacheReadTokens":9755395,"outputTokens":105770},"calls":216,"value":1.9171122499999993},{"day":"2026-09-19","model":"claude-opus-5","role":"main","tokens":{"inputTokens":1970,"cacheWriteShortTokens":0,"cacheWriteLongTokens":4458821,"cacheReadTokens":476370247,"outputTokens":1395423},"calls":944,"value":317.66875850000025},{"day":"2026-09-19","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":15756,"cacheWriteShortTokens":28163282,"cacheWriteLongTokens":0,"cacheReadTokens":868745148,"outputTokens":6538532},"calls":7878,"value":773.9351665000023},{"day":"2026-09-19","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":1384,"cacheWriteShortTokens":2468712,"cacheWriteLongTokens":0,"cacheReadTokens":59770707,"outputTokens":554994},"calls":692,"value":23.67862939999997},{"day":"2026-09-20","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":1138,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3951046,"cacheReadTokens":269760792,"outputTokens":499616},"calls":484,"value":171.45329800000007},{"day":"2026-09-20","model":"claude-fable-5-1","role":"subagent","tokens":{"inputTokens":6034,"cacheWriteShortTokens":13613452,"cacheWriteLongTokens":0,"cacheReadTokens":347534490,"outputTokens":2272058},"calls":3013,"value":370.71501250000046},{"day":"2026-09-20","model":"claude-opus-5","role":"main","tokens":{"inputTokens":782,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2498101,"cacheReadTokens":167132991,"outputTokens":357640},"calls":387,"value":117.49241549999998},{"day":"2026-09-20","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":1136,"cacheWriteShortTokens":2510020,"cacheWriteLongTokens":0,"cacheReadTokens":74145535,"outputTokens":497192},"calls":567,"value":65.19587250000002},{"day":"2026-09-21","model":"claude-opus-5","role":"main","tokens":{"inputTokens":6,"cacheWriteShortTokens":0,"cacheWriteLongTokens":609819,"cacheReadTokens":1307204,"outputTokens":1791},"calls":3,"value":6.796597},{"day":"2026-09-22","model":"claude-opus-5","role":"main","tokens":{"inputTokens":20,"cacheWriteShortTokens":0,"cacheWriteLongTokens":30251,"cacheReadTokens":653519,"outputTokens":3280},"calls":10,"value":0.7113695},{"day":"2026-09-23","model":"claude-opus-5","role":"main","tokens":{"inputTokens":222,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3814582,"cacheReadTokens":81655680,"outputTokens":127519},"calls":111,"value":82.16274500000004},{"day":"2026-09-23","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":1520,"cacheWriteShortTokens":2271825,"cacheWriteLongTokens":0,"cacheReadTokens":114246571,"outputTokens":530033},"calls":760,"value":84.58061674999992},{"day":"2026-09-25","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":1494,"cacheWriteShortTokens":0,"cacheWriteLongTokens":807825,"cacheReadTokens":43812982,"outputTokens":65848},"calls":56,"value":30.417085500000013},{"day":"2026-09-25","model":"claude-opus-5","role":"main","tokens":{"inputTokens":448,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1351717,"cacheReadTokens":84745353,"outputTokens":223718},"calls":224,"value":61.48503649999995},{"day":"2026-09-25","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":1658,"cacheWriteShortTokens":2526641,"cacheWriteLongTokens":0,"cacheReadTokens":113736447,"outputTokens":607576},"calls":829,"value":87.85741974999993},{"day":"2026-09-27","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":3826,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2154247,"cacheReadTokens":81070004,"outputTokens":288760},"calls":188,"value":77.828701},{"day":"2026-09-27","model":"claude-opus-5","role":"main","tokens":{"inputTokens":186,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2568172,"cacheReadTokens":49099348,"outputTokens":147971},"calls":93,"value":53.93159900000001},{"day":"2026-09-27","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":1818,"cacheWriteShortTokens":2535451,"cacheWriteLongTokens":0,"cacheReadTokens":137214679,"outputTokens":27779},"calls":909,"value":85.15747324999992},{"day":"2026-09-27","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":220,"cacheWriteShortTokens":815546,"cacheWriteLongTokens":0,"cacheReadTokens":10754303,"outputTokens":44123},"calls":110,"value":7.111930599999996},{"day":"2026-09-27","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":1284,"cacheWriteShortTokens":2546513,"cacheWriteLongTokens":0,"cacheReadTokens":62529132,"outputTokens":99655},"calls":642,"value":19.871226900000003},{"day":"2026-09-28","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":8816,"cacheWriteShortTokens":0,"cacheWriteLongTokens":4676558,"cacheReadTokens":177671227,"outputTokens":566035},"calls":365,"value":166.33887675},{"day":"2026-09-28","model":"claude-opus-5","role":"main","tokens":{"inputTokens":108,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1519382,"cacheReadTokens":37659142,"outputTokens":69096},"calls":54,"value":35.751331},{"day":"2026-09-28","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":106,"cacheWriteShortTokens":140808,"cacheWriteLongTokens":0,"cacheReadTokens":5347954,"outputTokens":825},"calls":53,"value":3.5751819999999994},{"day":"2026-09-28","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":34,"cacheWriteShortTokens":0,"cacheWriteLongTokens":519914,"cacheReadTokens":8680529,"outputTokens":11453},"calls":17,"value":6.124613800000001},{"day":"2026-09-28","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":658,"cacheWriteShortTokens":1587265,"cacheWriteLongTokens":0,"cacheReadTokens":33104627,"outputTokens":45559},"calls":328,"value":15.471062399999987},{"day":"2026-09-28","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":1426,"cacheWriteShortTokens":2733036,"cacheWriteLongTokens":0,"cacheReadTokens":77831165,"outputTokens":96809},"calls":713,"value":23.36976499999999},{"day":"2026-09-29","model":"claude-opus-5","role":"main","tokens":{"inputTokens":22,"cacheWriteShortTokens":0,"cacheWriteLongTokens":768449,"cacheReadTokens":7945052,"outputTokens":8978},"calls":11,"value":11.881575999999999},{"day":"2026-09-29","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":592,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1670201,"cacheReadTokens":173125559,"outputTokens":425233},"calls":285,"value":56.49374780000001},{"day":"2026-09-29","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":5820,"cacheWriteShortTokens":9675316,"cacheWriteLongTokens":0,"cacheReadTokens":298732766,"outputTokens":418191},"calls":2910,"value":116.51023319999997},{"day":"2026-09-30","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":136,"cacheWriteShortTokens":0,"cacheWriteLongTokens":433713,"cacheReadTokens":9749950,"outputTokens":85262},"calls":68,"value":7.125477999999999},{"day":"2026-10-01","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":3834,"cacheWriteShortTokens":0,"cacheWriteLongTokens":5980014,"cacheReadTokens":918542920,"outputTokens":1720726},"calls":1867,"value":265.97855200000026},{"day":"2026-10-01","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":3077,"cacheWriteShortTokens":6883563,"cacheWriteLongTokens":0,"cacheReadTokens":188598945,"outputTokens":195148},"calls":1522,"value":76.05287200000014},{"day":"2026-10-02","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":1366,"cacheWriteShortTokens":0,"cacheWriteLongTokens":834423,"cacheReadTokens":300009927,"outputTokens":441988},"calls":596,"value":75.5225934000001},{"day":"2026-10-02","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":3686,"cacheWriteShortTokens":6062931,"cacheWriteLongTokens":0,"cacheReadTokens":218738483,"outputTokens":90762},"calls":1842,"value":75.8923356000001},{"day":"2026-10-03","model":"claude-opus-5","role":"main","tokens":{"inputTokens":194,"cacheWriteShortTokens":0,"cacheWriteLongTokens":195658,"cacheReadTokens":17592817,"outputTokens":73277},"calls":97,"value":12.585883499999994},{"day":"2026-10-03","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":2202,"cacheWriteShortTokens":0,"cacheWriteLongTokens":6989777,"cacheReadTokens":550555082,"outputTokens":1115376},"calls":1045,"value":188.3455604000002},{"day":"2026-10-03","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":6706,"cacheWriteShortTokens":12363642,"cacheWriteLongTokens":0,"cacheReadTokens":595057300,"outputTokens":259107},"calls":3353,"value":186.03863399999963},{"day":"2026-10-04","model":"claude-opus-5","role":"main","tokens":{"inputTokens":344,"cacheWriteShortTokens":0,"cacheWriteLongTokens":237037,"cacheReadTokens":64828037,"outputTokens":136869},"calls":172,"value":38.20783350000002},{"day":"2026-10-04","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":832,"cacheWriteShortTokens":0,"cacheWriteLongTokens":5553835,"cacheReadTokens":215260747,"outputTokens":360351},"calls":404,"value":94.69317740000001},{"day":"2026-10-04","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":196,"cacheWriteShortTokens":641387,"cacheWriteLongTokens":0,"cacheReadTokens":7748746,"outputTokens":10809},"calls":98,"value":4.973648200000004},{"day":"2026-10-05","model":"claude-haiku-4-5-20251001","role":"subagent","tokens":{"inputTokens":358,"cacheWriteShortTokens":162595,"cacheWriteLongTokens":0,"cacheReadTokens":2153692,"outputTokens":17024},"calls":43,"value":0.50409095},{"day":"2026-10-05","model":"claude-opus-5","role":"main","tokens":{"inputTokens":456,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3037371,"cacheReadTokens":147466784,"outputTokens":210525},"calls":228,"value":109.37250699999998},{"day":"2026-10-05","model":"claude-opus-5","role":"subagent","tokens":{"inputTokens":34,"cacheWriteShortTokens":175557,"cacheWriteLongTokens":0,"cacheReadTokens":2089612,"outputTokens":392},"calls":17,"value":2.1520072500000005},{"day":"2026-10-05","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":1314,"cacheWriteShortTokens":0,"cacheWriteLongTokens":5103942,"cacheReadTokens":347254571,"outputTokens":816177},"calls":645,"value":126.61124620000004},{"day":"2026-10-05","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":1562,"cacheWriteShortTokens":2775002,"cacheWriteLongTokens":0,"cacheReadTokens":94101208,"outputTokens":34072},"calls":781,"value":33.38293960000005},{"day":"2026-10-05","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":668,"cacheWriteShortTokens":1591512,"cacheWriteLongTokens":0,"cacheReadTokens":34036329,"outputTokens":68810},"calls":323,"value":11.475481800000004},{"day":"2026-10-06","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":156,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2115524,"cacheReadTokens":51853735,"outputTokens":92667},"calls":78,"value":29.148903000000004},{"day":"2026-10-07","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":582,"cacheWriteShortTokens":0,"cacheWriteLongTokens":5004089,"cacheReadTokens":157548619,"outputTokens":319162},"calls":288,"value":77.92800379999996},{"day":"2026-10-07","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":228,"cacheWriteShortTokens":384879,"cacheWriteLongTokens":0,"cacheReadTokens":14895561,"outputTokens":2334},"calls":114,"value":4.951099200000001},{"day":"2026-10-09","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":166,"cacheWriteShortTokens":0,"cacheWriteLongTokens":50522,"cacheReadTokens":644411,"outputTokens":8615},"calls":8,"value":1.60395275},{"day":"2026-10-09","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":172,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3001821,"cacheReadTokens":35343614,"outputTokens":70422},"calls":86,"value":32.49241880000001},{"day":"2026-10-10","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":10,"cacheWriteShortTokens":0,"cacheWriteLongTokens":873201,"cacheReadTokens":3675073,"outputTokens":9729},"calls":5,"value":7.915242599999999},{"day":"2026-10-13","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":196,"cacheWriteShortTokens":0,"cacheWriteLongTokens":41519,"cacheReadTokens":595726,"outputTokens":6102},"calls":8,"value":1.2863715},{"day":"2026-10-17","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":8064,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2097830,"cacheReadTokens":107119116,"outputTokens":326361},"calls":288,"value":85.13506900000004},{"day":"2026-10-17","model":"claude-fable-5-1","role":"subagent","tokens":{"inputTokens":482,"cacheWriteShortTokens":154118,"cacheWriteLongTokens":0,"cacheReadTokens":1616889,"outputTokens":248},"calls":16,"value":2.34791725},{"day":"2026-10-17","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":196,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1490265,"cacheReadTokens":27396921,"outputTokens":91975},"calls":94,"value":19.241788200000006},{"day":"2026-10-17","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":402,"cacheWriteShortTokens":803476,"cacheWriteLongTokens":0,"cacheReadTokens":23396580,"outputTokens":68205},"calls":198,"value":10.062404000000003},{"day":"2026-10-17","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":164,"cacheWriteShortTokens":508810,"cacheWriteLongTokens":0,"cacheReadTokens":5828326,"outputTokens":18421},"calls":80,"value":2.622228200000001},{"day":"2026-10-18","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":5344,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2064587,"cacheReadTokens":122506606,"outputTokens":229571},"calls":196,"value":83.45038149999998},{"day":"2026-10-18","model":"claude-fable-5-1","role":"subagent","tokens":{"inputTokens":5230,"cacheWriteShortTokens":4217639,"cacheWriteLongTokens":0,"cacheReadTokens":24222817,"outputTokens":786937},"calls":185,"value":98.17534175},{"day":"2026-10-18","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":1460,"cacheWriteShortTokens":0,"cacheWriteLongTokens":4077250,"cacheReadTokens":275543608,"outputTokens":749641},"calls":699,"value":102.72538159999992},{"day":"2026-10-18","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":66234,"cacheWriteShortTokens":140059986,"cacheWriteLongTokens":0,"cacheReadTokens":3267661995,"outputTokens":9206297},"calls":33116,"value":1538.2232049999961},{"day":"2026-10-18","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":184,"cacheWriteShortTokens":582535,"cacheWriteLongTokens":0,"cacheReadTokens":6537868,"outputTokens":18552},"calls":90,"value":2.949799100000001},{"day":"2026-10-19","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":1580,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1655722,"cacheReadTokens":44364279,"outputTokens":128011},"calls":55,"value":50.62185975000002},{"day":"2026-10-19","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":168,"cacheWriteShortTokens":0,"cacheWriteLongTokens":386697,"cacheReadTokens":27476437,"outputTokens":93387},"calls":82,"value":10.457275400000004},{"day":"2026-10-19","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":282,"cacheWriteShortTokens":661476,"cacheWriteLongTokens":0,"cacheReadTokens":11155483,"outputTokens":40165},"calls":141,"value":6.342904599999998},{"day":"2026-10-20","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":3880,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2859513,"cacheReadTokens":42475867,"outputTokens":416449},"calls":154,"value":88.67047674999998},{"day":"2026-10-20","model":"claude-fable-5-1","role":"subagent","tokens":{"inputTokens":47488,"cacheWriteShortTokens":12724589,"cacheWriteLongTokens":0,"cacheReadTokens":144668979,"outputTokens":1835390},"calls":1649,"value":287.46898724999966},{"day":"2026-10-20","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":94,"cacheWriteShortTokens":0,"cacheWriteLongTokens":117657,"cacheReadTokens":20485482,"outputTokens":47739},"calls":46,"value":5.9935084},{"day":"2026-10-20","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":204,"cacheWriteShortTokens":450989,"cacheWriteLongTokens":0,"cacheReadTokens":8015471,"outputTokens":14705},"calls":102,"value":4.1529552},{"day":"2026-10-21","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":1066,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2003549,"cacheReadTokens":224655664,"outputTokens":678121},"calls":527,"value":74.5262088},{"day":"2026-10-21","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":10408,"cacheWriteShortTokens":24246987,"cacheWriteLongTokens":0,"cacheReadTokens":696087530,"outputTokens":1282311},"calls":5204,"value":286.14029299999964},{"day":"2026-10-22","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":130,"cacheWriteShortTokens":0,"cacheWriteLongTokens":379397,"cacheReadTokens":1730493,"outputTokens":5245},"calls":5,"value":8.284113249999999},{"day":"2026-10-22","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":664,"cacheWriteShortTokens":0,"cacheWriteLongTokens":6381091,"cacheReadTokens":187378075,"outputTokens":419099},"calls":316,"value":96.90897900000013},{"day":"2026-10-22","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":25808,"cacheWriteShortTokens":47721534,"cacheWriteLongTokens":0,"cacheReadTokens":2094416665,"outputTokens":2323182},"calls":12904,"value":704.0578749999972},{"day":"2026-10-23","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":114,"cacheWriteShortTokens":0,"cacheWriteLongTokens":878601,"cacheReadTokens":45633795,"outputTokens":111749},"calls":55,"value":18.391002999999998},{"day":"2026-10-23","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":180,"cacheWriteShortTokens":452868,"cacheWriteLongTokens":0,"cacheReadTokens":15323285,"outputTokens":114281},"calls":90,"value":7.6153369999999985},{"day":"2026-10-24","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":74,"cacheWriteShortTokens":0,"cacheWriteLongTokens":549267,"cacheReadTokens":19583462,"outputTokens":40311},"calls":37,"value":9.117344399999999},{"day":"2026-10-26","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":134,"cacheWriteShortTokens":0,"cacheWriteLongTokens":262556,"cacheReadTokens":673020,"outputTokens":11676},"calls":7,"value":6.004515},{"day":"2026-10-26","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":76,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2772432,"cacheReadTokens":23837705,"outputTokens":32380},"calls":37,"value":27.594900999999993},{"day":"2026-10-26","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":1202,"cacheWriteShortTokens":3180951,"cacheWriteLongTokens":0,"cacheReadTokens":68181219,"outputTokens":601053},"calls":601,"value":41.5668668},{"day":"2026-10-27","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":134,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1048507,"cacheReadTokens":4892392,"outputTokens":5467},"calls":7,"value":22.467928},{"day":"2026-10-27","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":1652,"cacheWriteShortTokens":0,"cacheWriteLongTokens":5669147,"cacheReadTokens":253688924,"outputTokens":1010484},"calls":811,"value":116.30724879999993},{"day":"2026-10-27","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":30012,"cacheWriteShortTokens":58172346,"cacheWriteLongTokens":0,"cacheReadTokens":2036078909,"outputTokens":12512507},"calls":15002,"value":948.4476998000063},{"day":"2026-10-28","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":68,"cacheWriteShortTokens":0,"cacheWriteLongTokens":136092,"cacheReadTokens":587051,"outputTokens":6105},"calls":4,"value":3.17453275},{"day":"2026-10-28","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":984,"cacheWriteShortTokens":0,"cacheWriteLongTokens":7616852,"cacheReadTokens":270280413,"outputTokens":532418},"calls":454,"value":125.64319460000002},{"day":"2026-10-28","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":23012,"cacheWriteShortTokens":45750959,"cacheWriteLongTokens":0,"cacheReadTokens":1477231313,"outputTokens":10473696},"calls":11400,"value":733.7670255999985},{"day":"2026-10-29","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":52,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2180082,"cacheReadTokens":17328026,"outputTokens":19546},"calls":23,"value":21.297389199999998},{"day":"2026-10-29","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":1630,"cacheWriteShortTokens":3054970,"cacheWriteLongTokens":0,"cacheReadTokens":119012792,"outputTokens":722613},"calls":808,"value":53.536188400000015},{"day":"2026-10-30","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":86,"cacheWriteShortTokens":0,"cacheWriteLongTokens":914876,"cacheReadTokens":36997843,"outputTokens":49191},"calls":41,"value":15.702740600000002},{"day":"2026-10-30","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":788,"cacheWriteShortTokens":1978424,"cacheWriteLongTokens":0,"cacheReadTokens":62334165,"outputTokens":581533},"calls":390,"value":33.992765},{"day":"2026-10-31","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":286,"cacheWriteShortTokens":0,"cacheWriteLongTokens":821767,"cacheReadTokens":46111946,"outputTokens":197836},"calls":138,"value":19.75438920000001},{"day":"2026-10-31","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":1876,"cacheWriteShortTokens":4608012,"cacheWriteLongTokens":0,"cacheReadTokens":100045900,"outputTokens":1137322},"calls":937,"value":65.80318399999997},{"day":"2026-10-31","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":60,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1362191,"cacheReadTokens":13907529,"outputTokens":118077},"calls":26,"value":9.4111598},{"day":"2026-10-31","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":3332,"cacheWriteShortTokens":7171859,"cacheWriteLongTokens":0,"cacheReadTokens":457231275,"outputTokens":3269072},"calls":1662,"value":142.07328649999982},{"day":"2026-11-05","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":4,"cacheWriteShortTokens":0,"cacheWriteLongTokens":480181,"cacheReadTokens":576494,"outputTokens":615},"calls":2,"value":3.9690628},{"day":"2026-11-07","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":1148,"cacheWriteShortTokens":2729282,"cacheWriteLongTokens":0,"cacheReadTokens":50904039,"outputTokens":362912},"calls":565,"value":31.0900498},{"day":"2026-11-07","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":93284,"cacheWriteShortTokens":0,"cacheWriteLongTokens":5643196,"cacheReadTokens":215721350,"outputTokens":1113677},"calls":521,"value":77.04039200000001},{"day":"2026-11-07","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":24972,"cacheWriteShortTokens":40895146,"cacheWriteLongTokens":0,"cacheReadTokens":2357270896,"outputTokens":19051942},"calls":12467,"value":764.2614081999983},{"day":"2026-11-10","model":"claude-fable-5-1","role":"main","tokens":{"inputTokens":98,"cacheWriteShortTokens":0,"cacheWriteLongTokens":195398,"cacheReadTokens":574122,"outputTokens":6701},"calls":4,"value":4.3875205},{"day":"2026-11-10","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":180,"cacheWriteShortTokens":0,"cacheWriteLongTokens":579796,"cacheReadTokens":36729786,"outputTokens":341367},"calls":84,"value":37.8485165},{"day":"2026-11-10","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":262,"cacheWriteShortTokens":488939,"cacheWriteLongTokens":0,"cacheReadTokens":12633405,"outputTokens":74731},"calls":131,"value":6.467044},{"day":"2026-11-10","model":"claude-sonnet-5","role":"subagent","tokens":{"inputTokens":10,"cacheWriteShortTokens":191941,"cacheWriteLongTokens":0,"cacheReadTokens":403774,"outputTokens":21890},"calls":5,"value":0.7795273},{"day":"2026-11-10","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":3256,"cacheWriteShortTokens":0,"cacheWriteLongTokens":6837308,"cacheReadTokens":362599534,"outputTokens":2643791},"calls":1560,"value":126.31356079999972},{"day":"2026-11-10","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":52708,"cacheWriteShortTokens":133032215,"cacheWriteLongTokens":0,"cacheReadTokens":4307157739,"outputTokens":53998911},"calls":26276,"value":1734.106611300001},{"day":"2026-11-11","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":236,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2520465,"cacheReadTokens":78026928,"outputTokens":241957},"calls":114,"value":82.01624199999998},{"day":"2026-11-11","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":24,"cacheWriteShortTokens":93148,"cacheWriteLongTokens":0,"cacheReadTokens":834542,"outputTokens":10896},"calls":12,"value":0.8506644},{"day":"2026-11-11","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":2450,"cacheWriteShortTokens":0,"cacheWriteLongTokens":6138087,"cacheReadTokens":286595928,"outputTokens":2487266},"calls":1191,"value":106.74909359999988},{"day":"2026-11-11","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":16572,"cacheWriteShortTokens":40174304,"cacheWriteLongTokens":0,"cacheReadTokens":1366256166,"outputTokens":20176522},"calls":8240,"value":575.4853571999978},{"day":"2026-11-12","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":16,"cacheWriteShortTokens":0,"cacheWriteLongTokens":374572,"cacheReadTokens":1499865,"outputTokens":31909},"calls":8,"value":2.1173830000000002},{"day":"2026-11-13","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":140,"cacheWriteShortTokens":0,"cacheWriteLongTokens":580958,"cacheReadTokens":13565472,"outputTokens":301572},"calls":60,"value":8.052926399999999},{"day":"2026-11-13","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":1572,"cacheWriteShortTokens":2913849,"cacheWriteLongTokens":0,"cacheReadTokens":176515765,"outputTokens":1320836},"calls":785,"value":55.79927950000002},{"day":"2026-11-14","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":2520,"cacheWriteShortTokens":0,"cacheWriteLongTokens":6208219,"cacheReadTokens":288614786,"outputTokens":2241254},"calls":1234,"value":104.97341319999991},{"day":"2026-11-14","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":2410,"cacheWriteShortTokens":6241387,"cacheWriteLongTokens":0,"cacheReadTokens":207744307,"outputTokens":1919951},"calls":1204,"value":76.3566589000001},{"day":"2026-11-15","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":10,"cacheWriteShortTokens":0,"cacheWriteLongTokens":304230,"cacheReadTokens":485797,"outputTokens":3347},"calls":4,"value":2.5979794},{"day":"2026-11-15","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":980,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3080442,"cacheReadTokens":115479928,"outputTokens":950378},"calls":475,"value":44.92349360000003},{"day":"2026-11-15","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":1428,"cacheWriteShortTokens":3345676,"cacheWriteLongTokens":0,"cacheReadTokens":134540331,"outputTokens":857471},"calls":713,"value":43.84982220000001},{"day":"2026-11-16","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":554,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3300598,"cacheReadTokens":60592702,"outputTokens":770487},"calls":265,"value":33.0269104},{"day":"2026-11-16","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":6488,"cacheWriteShortTokens":17009165,"cacheWriteLongTokens":0,"cacheReadTokens":595198395,"outputTokens":6374955},"calls":3236,"value":225.32511750000023},{"day":"2026-11-17","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":440,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1018934,"cacheReadTokens":70759474,"outputTokens":411388},"calls":214,"value":58.64234850000004},{"day":"2026-11-17","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":246,"cacheWriteShortTokens":1735421,"cacheWriteLongTokens":0,"cacheReadTokens":8402586,"outputTokens":168315},"calls":123,"value":32.211619},{"day":"2026-11-17","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":6,"cacheWriteShortTokens":0,"cacheWriteLongTokens":157873,"cacheReadTokens":451993,"outputTokens":3066},"calls":3,"value":1.4147265999999998},{"day":"2026-11-17","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":1664,"cacheWriteShortTokens":0,"cacheWriteLongTokens":4071076,"cacheReadTokens":199838090,"outputTokens":1502291},"calls":804,"value":71.27815999999999},{"day":"2026-11-17","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":12826,"cacheWriteShortTokens":27712745,"cacheWriteLongTokens":0,"cacheReadTokens":1102451462,"outputTokens":13558411},"calls":6389,"value":425.3819168999989},{"day":"2026-11-18","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":552,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2776656,"cacheReadTokens":144494262,"outputTokens":485523},"calls":259,"value":115.93835550000009},{"day":"2026-11-18","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":1986,"cacheWriteShortTokens":7701919,"cacheWriteLongTokens":0,"cacheReadTokens":160346115,"outputTokens":2550945},"calls":986,"value":263.9276262500003},{"day":"2026-11-18","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":264,"cacheWriteShortTokens":613619,"cacheWriteLongTokens":0,"cacheReadTokens":13389291,"outputTokens":106037},"calls":132,"value":7.867749200000002},{"day":"2026-11-18","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":2646,"cacheWriteShortTokens":0,"cacheWriteLongTokens":6187973,"cacheReadTokens":308261591,"outputTokens":2275520},"calls":1303,"value":109.16470220000004},{"day":"2026-11-18","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":13456,"cacheWriteShortTokens":31924395,"cacheWriteLongTokens":0,"cacheReadTokens":943169424,"outputTokens":12637058},"calls":6699,"value":394.84236430000044},{"day":"2026-11-24","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":356,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2665604,"cacheReadTokens":93036315,"outputTokens":326409},"calls":166,"value":92.89516874999997},{"day":"2026-11-24","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":4364,"cacheWriteShortTokens":19666560,"cacheWriteLongTokens":0,"cacheReadTokens":413130299,"outputTokens":4454270},"calls":2178,"value":571.8717147499998},{"day":"2026-11-24","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":194,"cacheWriteShortTokens":0,"cacheWriteLongTokens":954619,"cacheReadTokens":20981813,"outputTokens":86923},"calls":95,"value":8.884456600000002},{"day":"2026-11-24","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":222,"cacheWriteShortTokens":774248,"cacheWriteLongTokens":0,"cacheReadTokens":8119641,"outputTokens":79330},"calls":110,"value":4.353292199999998},{"day":"2026-11-25","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":374,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1491127,"cacheReadTokens":39776705,"outputTokens":124225},"calls":169,"value":15.162847000000001},{"day":"2026-11-26","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":2,"cacheWriteShortTokens":0,"cacheWriteLongTokens":224104,"cacheReadTokens":44566,"outputTokens":1413},"calls":1,"value":4.5638915},{"day":"2026-11-26","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":16,"cacheWriteShortTokens":0,"cacheWriteLongTokens":101562,"cacheReadTokens":776983,"outputTokens":2790},"calls":8,"value":1.0237566},{"day":"2026-11-26","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":308,"cacheWriteShortTokens":0,"cacheWriteLongTokens":861359,"cacheReadTokens":25477689,"outputTokens":130130},"calls":148,"value":9.8428898},{"day":"2026-11-26","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":144,"cacheWriteShortTokens":301042,"cacheWriteLongTokens":0,"cacheReadTokens":7261652,"outputTokens":67990},"calls":72,"value":2.8851234000000003},{"day":"2026-11-27","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":526,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1530765,"cacheReadTokens":43686979,"outputTokens":149228},"calls":213,"value":16.353787800000003},{"day":"2026-11-27","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":8272,"cacheWriteShortTokens":18456270,"cacheWriteLongTokens":0,"cacheReadTokens":636800474,"outputTokens":3898320},"calls":4130,"value":212.50051380000042},{"day":"2026-11-28","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":130,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1667544,"cacheReadTokens":10327873,"outputTokens":49424},"calls":50,"value":9.230250599999998},{"day":"2026-11-28","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":6702,"cacheWriteShortTokens":16364483,"cacheWriteLongTokens":0,"cacheReadTokens":497947497,"outputTokens":2363537},"calls":3341,"value":164.14948090000016},{"day":"2026-11-29","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":6,"cacheWriteShortTokens":0,"cacheWriteLongTokens":166121,"cacheReadTokens":466966,"outputTokens":3752},"calls":3,"value":1.4974252},{"day":"2026-11-29","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":244,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1080393,"cacheReadTokens":19229304,"outputTokens":55115},"calls":96,"value":8.719070800000003},{"day":"2026-11-29","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":2806,"cacheWriteShortTokens":7555871,"cacheWriteLongTokens":0,"cacheReadTokens":232131910,"outputTokens":1230156},"calls":1388,"value":77.62323149999985},{"day":"2026-12-02","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":36,"cacheWriteShortTokens":0,"cacheWriteLongTokens":87867,"cacheReadTokens":830069,"outputTokens":11263},"calls":10,"value":2.5283672500000005},{"day":"2026-12-02","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":6,"cacheWriteShortTokens":0,"cacheWriteLongTokens":37346,"cacheReadTokens":216385,"outputTokens":789},"calls":3,"value":0.200563},{"day":"2026-12-05","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":474,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2104250,"cacheReadTokens":78804639,"outputTokens":243471},"calls":214,"value":73.96444975000003},{"day":"2026-12-05","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":2030,"cacheWriteShortTokens":6618588,"cacheWriteLongTokens":0,"cacheReadTokens":106271356,"outputTokens":1350713},"calls":1014,"value":176.8561390000002},{"day":"2026-12-05","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":702,"cacheWriteShortTokens":0,"cacheWriteLongTokens":768993,"cacheReadTokens":61123935,"outputTokens":128150},"calls":276,"value":16.583663000000005},{"day":"2026-12-05","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":6330,"cacheWriteShortTokens":16901572,"cacheWriteLongTokens":0,"cacheReadTokens":332988262,"outputTokens":1950360},"calls":3159,"value":128.36784239999992},{"day":"2026-12-06","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":606,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1182928,"cacheReadTokens":58611467,"outputTokens":304726},"calls":278,"value":53.55378675},{"day":"2026-12-06","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":2268,"cacheWriteShortTokens":13556530,"cacheWriteLongTokens":0,"cacheReadTokens":130536863,"outputTokens":2169761},"calls":1134,"value":310.60157074999955},{"day":"2026-12-06","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":26,"cacheWriteShortTokens":0,"cacheWriteLongTokens":523011,"cacheReadTokens":2481430,"outputTokens":26026},"calls":11,"value":5.2009979999999985},{"day":"2026-12-06","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":348,"cacheWriteShortTokens":811948,"cacheWriteLongTokens":0,"cacheReadTokens":18195151,"outputTokens":125862},"calls":174,"value":10.217402199999999},{"day":"2026-12-06","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":1120,"cacheWriteShortTokens":0,"cacheWriteLongTokens":913103,"cacheReadTokens":108570898,"outputTokens":226453},"calls":456,"value":27.63336159999999},{"day":"2026-12-06","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":11820,"cacheWriteShortTokens":29314726,"cacheWriteLongTokens":0,"cacheReadTokens":830098243,"outputTokens":4037930},"calls":5893,"value":279.70940359999935},{"day":"2026-12-07","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":2,"cacheWriteShortTokens":0,"cacheWriteLongTokens":412,"cacheReadTokens":135301,"outputTokens":710},"calls":1,"value":0.07758525},{"day":"2026-12-07","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":194,"cacheWriteShortTokens":1309432,"cacheWriteLongTokens":0,"cacheReadTokens":21006366,"outputTokens":161543},"calls":97,"value":29.6985815},{"day":"2026-12-07","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":1078,"cacheWriteShortTokens":0,"cacheWriteLongTokens":2765154,"cacheReadTokens":103676908,"outputTokens":276454},"calls":471,"value":48.39000560000003},{"day":"2026-12-07","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":13258,"cacheWriteShortTokens":47868552,"cacheWriteLongTokens":0,"cacheReadTokens":827107469,"outputTokens":4985637},"calls":6558,"value":504.53002580000094},{"day":"2026-12-08","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":2652,"cacheWriteShortTokens":0,"cacheWriteLongTokens":3398715,"cacheReadTokens":288310476,"outputTokens":1088058},"calls":1261,"value":106.62358320000011},{"day":"2026-12-08","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":2580,"cacheWriteShortTokens":7259147,"cacheWriteLongTokens":0,"cacheReadTokens":102230387,"outputTokens":1089526},"calls":1289,"value":78.5426524000001},{"day":"2026-12-09","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":270,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1366871,"cacheReadTokens":19466007,"outputTokens":152585},"calls":115,"value":39.835871750000024},{"day":"2026-12-09","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":2670,"cacheWriteShortTokens":6929226,"cacheWriteLongTokens":0,"cacheReadTokens":200432464,"outputTokens":1629431},"calls":1315,"value":218.22169099999962},{"day":"2026-12-09","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":74,"cacheWriteShortTokens":0,"cacheWriteLongTokens":19762,"cacheReadTokens":6212762,"outputTokens":16358},"calls":31,"value":1.7281043999999999},{"day":"2026-12-10","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":174,"cacheWriteShortTokens":0,"cacheWriteLongTokens":249724,"cacheReadTokens":14310674,"outputTokens":81540},"calls":72,"value":12.6508885},{"day":"2026-12-10","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":616,"cacheWriteShortTokens":2282958,"cacheWriteLongTokens":0,"cacheReadTokens":34487231,"outputTokens":544485},"calls":308,"value":64.38919275000005},{"day":"2026-12-11","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":256,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1269845,"cacheReadTokens":27799020,"outputTokens":107405},"calls":111,"value":37.719464999999985},{"day":"2026-12-11","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":3600,"cacheWriteShortTokens":11653463,"cacheWriteLongTokens":0,"cacheReadTokens":336540498,"outputTokens":2319852},"calls":1799,"value":345.83201200000025},{"day":"2026-12-11","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":100,"cacheWriteShortTokens":0,"cacheWriteLongTokens":839160,"cacheReadTokens":9005050,"outputTokens":29489},"calls":44,"value":9.10447},{"day":"2026-12-11","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":3250,"cacheWriteShortTokens":6074385,"cacheWriteLongTokens":0,"cacheReadTokens":229752625,"outputTokens":1291388},"calls":1600,"value":102.16320999999996},{"day":"2026-12-12","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":316,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1642347,"cacheReadTokens":29456671,"outputTokens":132221},"calls":128,"value":21.675794200000006},{"day":"2026-12-12","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":6448,"cacheWriteShortTokens":45992719,"cacheWriteLongTokens":0,"cacheReadTokens":399252117,"outputTokens":4849625},"calls":2975,"value":406.8323104000003},{"day":"2026-12-13","model":"claude-haiku-5-5","role":"subagent","tokens":{"inputTokens":10,"cacheWriteShortTokens":87362,"cacheWriteLongTokens":0,"cacheReadTokens":209346,"outputTokens":4983},"calls":5,"value":0.01550621},{"day":"2026-12-13","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":120,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1186734,"cacheReadTokens":8080496,"outputTokens":52883},"calls":46,"value":12.168111199999995},{"day":"2026-12-13","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":3764,"cacheWriteShortTokens":40612650,"cacheWriteLongTokens":0,"cacheReadTokens":288024056,"outputTokens":2574133},"calls":1719,"value":312.16577720000055},{"day":"2026-12-13","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":112,"cacheWriteShortTokens":0,"cacheWriteLongTokens":355570,"cacheReadTokens":12580135,"outputTokens":57367},"calls":45,"value":4.512201000000001},{"day":"2026-12-13","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":248,"cacheWriteShortTokens":1119697,"cacheWriteLongTokens":0,"cacheReadTokens":11571015,"outputTokens":325348},"calls":117,"value":8.3674215},{"day":"2026-12-15","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":68,"cacheWriteShortTokens":0,"cacheWriteLongTokens":955716,"cacheReadTokens":3592189,"outputTokens":15090},"calls":26,"value":20.76754725},{"day":"2026-12-15","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":1070,"cacheWriteShortTokens":5051760,"cacheWriteLongTokens":0,"cacheReadTokens":87038987,"outputTokens":658222},"calls":524,"value":117.82854675},{"day":"2026-12-15","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":570,"cacheWriteShortTokens":3373541,"cacheWriteLongTokens":0,"cacheReadTokens":31161269,"outputTokens":175196},"calls":279,"value":26.6061588},{"day":"2026-12-16","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":188,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1333976,"cacheReadTokens":10659671,"outputTokens":61428},"calls":72,"value":32.417717749999994},{"day":"2026-12-16","model":"claude-fable-5-2","role":"subagent","tokens":{"inputTokens":4622,"cacheWriteShortTokens":13845671,"cacheWriteLongTokens":0,"cacheReadTokens":407882873,"outputTokens":3421856},"calls":2243,"value":446.1806257499991},{"day":"2026-12-17","model":"claude-fable-5-2","role":"main","tokens":{"inputTokens":4,"cacheWriteShortTokens":0,"cacheWriteLongTokens":190832,"cacheReadTokens":185364,"outputTokens":2185},"calls":2,"value":3.972271},{"day":"2026-12-17","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":14,"cacheWriteShortTokens":0,"cacheWriteLongTokens":213780,"cacheReadTokens":823696,"outputTokens":8675},"calls":5,"value":2.0485352},{"day":"2026-12-17","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":204,"cacheWriteShortTokens":917794,"cacheWriteLongTokens":0,"cacheReadTokens":20570096,"outputTokens":140068},"calls":102,"value":11.505165200000004},{"day":"2026-12-18","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":498,"cacheWriteShortTokens":0,"cacheWriteLongTokens":1355282,"cacheReadTokens":41774098,"outputTokens":137812},"calls":193,"value":21.955307600000022},{"day":"2026-12-18","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":8204,"cacheWriteShortTokens":34027016,"cacheWriteLongTokens":0,"cacheReadTokens":460042012,"outputTokens":3517382},"calls":4034,"value":332.52393840000076},{"day":"2026-12-19","model":"claude-opus-5-5","role":"main","tokens":{"inputTokens":296,"cacheWriteShortTokens":0,"cacheWriteLongTokens":767746,"cacheReadTokens":21369931,"outputTokens":91932},"calls":120,"value":12.255778200000002},{"day":"2026-12-19","model":"claude-opus-5-5","role":"subagent","tokens":{"inputTokens":1800,"cacheWriteShortTokens":12691994,"cacheWriteLongTokens":0,"cacheReadTokens":127902959,"outputTokens":848122},"calls":894,"value":106.01020179999999},{"day":"2026-12-19","model":"claude-sonnet-5-5","role":"main","tokens":{"inputTokens":96,"cacheWriteShortTokens":0,"cacheWriteLongTokens":665920,"cacheReadTokens":7653085,"outputTokens":29849},"calls":40,"value":4.492979000000001},{"day":"2026-12-19","model":"claude-sonnet-5-5","role":"subagent","tokens":{"inputTokens":30,"cacheWriteShortTokens":159335,"cacheWriteLongTokens":0,"cacheReadTokens":1104231,"outputTokens":9917},"calls":15,"value":0.7184137}],"hourlyUsage":[{"weekday":0,"hour":0,"model":"claude-fable-5-1","tokens":16749774,"calls":30},{"weekday":0,"hour":0,"model":"claude-fable-5-2","tokens":22613960,"calls":98},{"weekday":0,"hour":0,"model":"claude-opus-5-5","tokens":100104479,"calls":473},{"weekday":0,"hour":1,"model":"claude-fable-5-1","tokens":17929036,"calls":24},{"weekday":0,"hour":1,"model":"claude-opus-5","tokens":16682882,"calls":34},{"weekday":0,"hour":1,"model":"claude-opus-5-5","tokens":163484109,"calls":1043},{"weekday":0,"hour":1,"model":"claude-sonnet-5-5","tokens":4509943,"calls":35},{"weekday":0,"hour":2,"model":"claude-fable-5-1","tokens":26884891,"calls":80},{"weekday":0,"hour":2,"model":"claude-opus-5-5","tokens":211508738,"calls":1059},{"weekday":0,"hour":2,"model":"claude-sonnet-5","tokens":19465341,"calls":217},{"weekday":0,"hour":2,"model":"claude-sonnet-5-5","tokens":30745423,"calls":194},{"weekday":0,"hour":3,"model":"claude-fable-5-1","tokens":12945098,"calls":19},{"weekday":0,"hour":3,"model":"claude-opus-5-5","tokens":129004722,"calls":579},{"weekday":0,"hour":3,"model":"claude-sonnet-5","tokens":9396291,"calls":105},{"weekday":0,"hour":3,"model":"claude-sonnet-5-5","tokens":21932625,"calls":100},{"weekday":0,"hour":4,"model":"claude-fable-5-1","tokens":701389,"calls":1},{"weekday":0,"hour":4,"model":"claude-opus-5-5","tokens":37540773,"calls":155},{"weekday":0,"hour":4,"model":"claude-sonnet-5-5","tokens":53019035,"calls":207},{"weekday":0,"hour":5,"model":"claude-opus-5-5","tokens":7762551,"calls":30},{"weekday":0,"hour":5,"model":"claude-sonnet-5-5","tokens":44095597,"calls":227},{"weekday":0,"hour":6,"model":"claude-opus-5-5","tokens":36936535,"calls":289},{"weekday":0,"hour":6,"model":"claude-sonnet-5-5","tokens":34435554,"calls":167},{"weekday":0,"hour":7,"model":"claude-opus-5-5","tokens":70741475,"calls":867},{"weekday":0,"hour":7,"model":"claude-sonnet-5-5","tokens":32758668,"calls":196},{"weekday":0,"hour":8,"model":"claude-opus-5","tokens":3573882,"calls":7},{"weekday":0,"hour":8,"model":"claude-opus-5-5","tokens":26025138,"calls":273},{"weekday":0,"hour":8,"model":"claude-sonnet-5-5","tokens":59602849,"calls":325},{"weekday":0,"hour":9,"model":"claude-opus-5","tokens":9645686,"calls":18},{"weekday":0,"hour":9,"model":"claude-opus-5-5","tokens":66263458,"calls":484},{"weekday":0,"hour":9,"model":"claude-sonnet-5-5","tokens":128929530,"calls":755},{"weekday":0,"hour":10,"model":"claude-fable-5-1","tokens":16803405,"calls":41},{"weekday":0,"hour":10,"model":"claude-opus-5","tokens":556036,"calls":1},{"weekday":0,"hour":10,"model":"claude-opus-5-5","tokens":71759076,"calls":584},{"weekday":0,"hour":10,"model":"claude-sonnet-5-5","tokens":102365257,"calls":498},{"weekday":0,"hour":11,"model":"claude-fable-5-1","tokens":10512290,"calls":23},{"weekday":0,"hour":11,"model":"claude-opus-5-5","tokens":2749957,"calls":20},{"weekday":0,"hour":11,"model":"claude-sonnet-5-5","tokens":78433261,"calls":385},{"weekday":0,"hour":12,"model":"claude-fable-5-1","tokens":1443773,"calls":3},{"weekday":0,"hour":12,"model":"claude-opus-5-5","tokens":12348648,"calls":80},{"weekday":0,"hour":12,"model":"claude-sonnet-5-5","tokens":64953305,"calls":318},{"weekday":0,"hour":13,"model":"claude-fable-5-1","tokens":29386770,"calls":42},{"weekday":0,"hour":13,"model":"claude-opus-5-5","tokens":131179510,"calls":702},{"weekday":0,"hour":13,"model":"claude-sonnet-5-5","tokens":25780026,"calls":88},{"weekday":0,"hour":14,"model":"claude-fable-5-1","tokens":16562178,"calls":20},{"weekday":0,"hour":14,"model":"claude-opus-5","tokens":3364074,"calls":6},{"weekday":0,"hour":14,"model":"claude-opus-5-5","tokens":40412082,"calls":314},{"weekday":0,"hour":14,"model":"claude-sonnet-5","tokens":12297957,"calls":87},{"weekday":0,"hour":14,"model":"claude-sonnet-5-5","tokens":1692271,"calls":6},{"weekday":0,"hour":15,"model":"claude-fable-5-1","tokens":17855246,"calls":20},{"weekday":0,"hour":15,"model":"claude-opus-5-5","tokens":51986551,"calls":487},{"weekday":0,"hour":15,"model":"claude-sonnet-5","tokens":24400616,"calls":183},{"weekday":0,"hour":16,"model":"claude-fable-5-1","tokens":6638750,"calls":15},{"weekday":0,"hour":16,"model":"claude-opus-5","tokens":7053709,"calls":12},{"weekday":0,"hour":16,"model":"claude-opus-5-5","tokens":59612198,"calls":314},{"weekday":0,"hour":16,"model":"claude-sonnet-5","tokens":15102231,"calls":121},{"weekday":0,"hour":17,"model":"claude-fable-5-1","tokens":11019410,"calls":25},{"weekday":0,"hour":17,"model":"claude-haiku-4-5-20251001","tokens":2333669,"calls":43},{"weekday":0,"hour":17,"model":"claude-opus-5","tokens":47051055,"calls":70},{"weekday":0,"hour":17,"model":"claude-opus-5-5","tokens":44763286,"calls":155},{"weekday":0,"hour":17,"model":"claude-sonnet-5-5","tokens":14217302,"calls":131},{"weekday":0,"hour":18,"model":"claude-fable-5-1","tokens":8676303,"calls":16},{"weekday":0,"hour":18,"model":"claude-opus-5","tokens":46127164,"calls":74},{"weekday":0,"hour":18,"model":"claude-opus-5-5","tokens":14452462,"calls":38},{"weekday":0,"hour":18,"model":"claude-sonnet-5-5","tokens":21480017,"calls":192},{"weekday":0,"hour":19,"model":"claude-fable-5-1","tokens":6353959,"calls":11},{"weekday":0,"hour":19,"model":"claude-opus-5","tokens":1621583,"calls":2},{"weekday":0,"hour":19,"model":"claude-opus-5-5","tokens":18940274,"calls":40},{"weekday":0,"hour":20,"model":"claude-fable-5-1","tokens":2418965,"calls":20},{"weekday":0,"hour":20,"model":"claude-opus-5-5","tokens":78862607,"calls":441},{"weekday":0,"hour":21,"model":"claude-opus-5","tokens":8191532,"calls":10},{"weekday":0,"hour":21,"model":"claude-opus-5-5","tokens":40938143,"calls":233},{"weekday":0,"hour":22,"model":"claude-opus-5","tokens":9113128,"calls":11},{"weekday":0,"hour":22,"model":"claude-opus-5-5","tokens":4446358,"calls":15},{"weekday":0,"hour":23,"model":"claude-fable-5-1","tokens":26190991,"calls":30},{"weekday":0,"hour":23,"model":"claude-opus-5-5","tokens":66850635,"calls":341},{"weekday":1,"hour":0,"model":"claude-fable-5-1","tokens":5770565,"calls":6},{"weekday":1,"hour":0,"model":"claude-opus-5-5","tokens":197560953,"calls":1429},{"weekday":1,"hour":0,"model":"claude-sonnet-5-5","tokens":8389169,"calls":28},{"weekday":1,"hour":1,"model":"claude-opus-5","tokens":687070,"calls":10},{"weekday":1,"hour":1,"model":"claude-opus-5-5","tokens":199854151,"calls":1228},{"weekday":1,"hour":2,"model":"claude-opus-5-5","tokens":132148352,"calls":915},{"weekday":1,"hour":9,"model":"claude-fable-5-1","tokens":7227973,"calls":26},{"weekday":1,"hour":9,"model":"claude-sonnet-5-5","tokens":26308871,"calls":188},{"weekday":1,"hour":10,"model":"claude-fable-5-1","tokens":30667583,"calls":234},{"weekday":1,"hour":10,"model":"claude-fable-5-2","tokens":472181,"calls":3},{"weekday":1,"hour":10,"model":"claude-opus-5","tokens":3211480,"calls":36},{"weekday":1,"hour":10,"model":"claude-opus-5-5","tokens":447095564,"calls":2450},{"weekday":1,"hour":10,"model":"claude-sonnet-5-5","tokens":227648366,"calls":978},{"weekday":1,"hour":11,"model":"claude-fable-5-1","tokens":85103005,"calls":888},{"weekday":1,"hour":11,"model":"claude-fable-5-2","tokens":8442812,"calls":30},{"weekday":1,"hour":11,"model":"claude-opus-5-5","tokens":341710181,"calls":1717},{"weekday":1,"hour":11,"model":"claude-sonnet-5-5","tokens":278299559,"calls":1374},{"weekday":1,"hour":12,"model":"claude-fable-5-1","tokens":25496171,"calls":219},{"weekday":1,"hour":12,"model":"claude-fable-5-2","tokens":100750628,"calls":352},{"weekday":1,"hour":12,"model":"claude-opus-5-5","tokens":278985849,"calls":1670},{"weekday":1,"hour":12,"model":"claude-sonnet-5-5","tokens":478303909,"calls":2484},{"weekday":1,"hour":13,"model":"claude-fable-5-2","tokens":113581502,"calls":522},{"weekday":1,"hour":13,"model":"claude-opus-5","tokens":560374,"calls":4},{"weekday":1,"hour":13,"model":"claude-opus-5-5","tokens":211031598,"calls":1286},{"weekday":1,"hour":13,"model":"claude-sonnet-5-5","tokens":823695527,"calls":4690},{"weekday":1,"hour":14,"model":"claude-fable-5-1","tokens":28879747,"calls":261},{"weekday":1,"hour":14,"model":"claude-fable-5-2","tokens":97393955,"calls":542},{"weekday":1,"hour":14,"model":"claude-opus-5-5","tokens":158408428,"calls":720},{"weekday":1,"hour":14,"model":"claude-sonnet-5-5","tokens":954053165,"calls":6044},{"weekday":1,"hour":15,"model":"claude-fable-5-1","tokens":11552052,"calls":99},{"weekday":1,"hour":15,"model":"claude-fable-5-2","tokens":99790628,"calls":412},{"weekday":1,"hour":15,"model":"claude-opus-5-5","tokens":126357616,"calls":723},{"weekday":1,"hour":15,"model":"claude-sonnet-5-5","tokens":739602953,"calls":4212},{"weekday":1,"hour":16,"model":"claude-fable-5-1","tokens":4794528,"calls":11},{"weekday":1,"hour":16,"model":"claude-fable-5-2","tokens":58302134,"calls":358},{"weekday":1,"hour":16,"model":"claude-opus-5-5","tokens":45391765,"calls":287},{"weekday":1,"hour":16,"model":"claude-sonnet-5-5","tokens":655287476,"calls":3395},{"weekday":1,"hour":17,"model":"claude-fable-5-2","tokens":124156386,"calls":562},{"weekday":1,"hour":17,"model":"claude-opus-5-5","tokens":80966590,"calls":498},{"weekday":1,"hour":17,"model":"claude-sonnet-5","tokens":617615,"calls":5},{"weekday":1,"hour":17,"model":"claude-sonnet-5-5","tokens":687508270,"calls":4444},{"weekday":1,"hour":18,"model":"claude-fable-5-2","tokens":118253321,"calls":388},{"weekday":1,"hour":18,"model":"claude-opus-5-5","tokens":129829957,"calls":703},{"weekday":1,"hour":18,"model":"claude-sonnet-5-5","tokens":387085548,"calls":1932},{"weekday":1,"hour":19,"model":"claude-fable-5-2","tokens":8169202,"calls":61},{"weekday":1,"hour":19,"model":"claude-opus-5-5","tokens":128138793,"calls":865},{"weekday":1,"hour":19,"model":"claude-sonnet-5-5","tokens":185735238,"calls":772},{"weekday":1,"hour":20,"model":"claude-fable-5-2","tokens":1425155,"calls":12},{"weekday":1,"hour":20,"model":"claude-opus-5-5","tokens":99605676,"calls":449},{"weekday":1,"hour":20,"model":"claude-sonnet-5-5","tokens":194777922,"calls":1028},{"weekday":1,"hour":21,"model":"claude-fable-5-1","tokens":10295407,"calls":69},{"weekday":1,"hour":21,"model":"claude-opus-5-5","tokens":34799423,"calls":190},{"weekday":1,"hour":21,"model":"claude-sonnet-5-5","tokens":118560564,"calls":590},{"weekday":1,"hour":22,"model":"claude-fable-5-1","tokens":1659232,"calls":4},{"weekday":1,"hour":22,"model":"claude-fable-5-2","tokens":10646083,"calls":47},{"weekday":1,"hour":22,"model":"claude-opus-5-5","tokens":26625125,"calls":214},{"weekday":1,"hour":22,"model":"claude-sonnet-5-5","tokens":201577346,"calls":1178},{"weekday":1,"hour":23,"model":"claude-fable-5-2","tokens":9361225,"calls":26},{"weekday":1,"hour":23,"model":"claude-opus-5-5","tokens":664397019,"calls":6620},{"weekday":1,"hour":23,"model":"claude-sonnet-5-5","tokens":279637134,"calls":1897},{"weekday":2,"hour":0,"model":"claude-fable-5-2","tokens":170464541,"calls":931},{"weekday":2,"hour":0,"model":"claude-opus-5-5","tokens":324731302,"calls":2562},{"weekday":2,"hour":0,"model":"claude-sonnet-5-5","tokens":315088108,"calls":1792},{"weekday":2,"hour":1,"model":"claude-fable-5-2","tokens":104757513,"calls":488},{"weekday":2,"hour":1,"model":"claude-opus-5-5","tokens":171097464,"calls":915},{"weekday":2,"hour":1,"model":"claude-sonnet-5-5","tokens":200932505,"calls":1293},{"weekday":2,"hour":2,"model":"claude-fable-5-2","tokens":98806486,"calls":477},{"weekday":2,"hour":2,"model":"claude-opus-5-5","tokens":203598477,"calls":1182},{"weekday":2,"hour":2,"model":"claude-sonnet-5-5","tokens":394233596,"calls":2496},{"weekday":2,"hour":3,"model":"claude-fable-5-2","tokens":64893179,"calls":303},{"weekday":2,"hour":3,"model":"claude-opus-5-5","tokens":130843778,"calls":726},{"weekday":2,"hour":3,"model":"claude-sonnet-5-5","tokens":161028262,"calls":794},{"weekday":2,"hour":4,"model":"claude-fable-5-2","tokens":59258492,"calls":477},{"weekday":2,"hour":4,"model":"claude-opus-5-5","tokens":19252779,"calls":86},{"weekday":2,"hour":4,"model":"claude-sonnet-5-5","tokens":54647746,"calls":422},{"weekday":2,"hour":5,"model":"claude-fable-5-2","tokens":21993139,"calls":132},{"weekday":2,"hour":7,"model":"claude-fable-5-2","tokens":467126,"calls":3},{"weekday":2,"hour":8,"model":"claude-fable-5-2","tokens":27406253,"calls":141},{"weekday":2,"hour":9,"model":"claude-fable-5-2","tokens":78200201,"calls":282},{"weekday":2,"hour":9,"model":"claude-sonnet-5-5","tokens":111321598,"calls":705},{"weekday":2,"hour":10,"model":"claude-fable-5-2","tokens":77488038,"calls":280},{"weekday":2,"hour":10,"model":"claude-opus-5-5","tokens":99513858,"calls":469},{"weekday":2,"hour":10,"model":"claude-sonnet-5-5","tokens":160564781,"calls":938},{"weekday":2,"hour":11,"model":"claude-fable-5-2","tokens":40059442,"calls":175},{"weekday":2,"hour":11,"model":"claude-opus-5-5","tokens":163898354,"calls":1002},{"weekday":2,"hour":11,"model":"claude-sonnet-5-5","tokens":80540000,"calls":366},{"weekday":2,"hour":12,"model":"claude-fable-5-2","tokens":39699815,"calls":247},{"weekday":2,"hour":12,"model":"claude-opus-5-5","tokens":183672322,"calls":940},{"weekday":2,"hour":12,"model":"claude-sonnet-5-5","tokens":50963313,"calls":261},{"weekday":2,"hour":13,"model":"claude-fable-5-2","tokens":54073470,"calls":238},{"weekday":2,"hour":13,"model":"claude-opus-5-5","tokens":143938782,"calls":1073},{"weekday":2,"hour":13,"model":"claude-sonnet-5-5","tokens":172977991,"calls":762},{"weekday":2,"hour":14,"model":"claude-fable-5-2","tokens":9200424,"calls":65},{"weekday":2,"hour":14,"model":"claude-opus-5-5","tokens":73346688,"calls":406},{"weekday":2,"hour":14,"model":"claude-sonnet-5-5","tokens":307705675,"calls":1999},{"weekday":2,"hour":15,"model":"claude-opus-5-5","tokens":104098046,"calls":739},{"weekday":2,"hour":15,"model":"claude-sonnet-5-5","tokens":104713384,"calls":546},{"weekday":2,"hour":16,"model":"claude-fable-5-2","tokens":24733506,"calls":107},{"weekday":2,"hour":16,"model":"claude-opus-5-5","tokens":42340177,"calls":388},{"weekday":2,"hour":16,"model":"claude-sonnet-5-5","tokens":81657290,"calls":369},{"weekday":2,"hour":17,"model":"claude-fable-5-2","tokens":50144173,"calls":136},{"weekday":2,"hour":17,"model":"claude-opus-5-5","tokens":84828067,"calls":601},{"weekday":2,"hour":17,"model":"claude-sonnet-5-5","tokens":240172440,"calls":1410},{"weekday":2,"hour":18,"model":"claude-fable-5-2","tokens":44950867,"calls":179},{"weekday":2,"hour":18,"model":"claude-opus-5-5","tokens":136581650,"calls":954},{"weekday":2,"hour":18,"model":"claude-sonnet-5-5","tokens":122439338,"calls":597},{"weekday":2,"hour":19,"model":"claude-fable-5-2","tokens":28274954,"calls":120},{"weekday":2,"hour":19,"model":"claude-opus-5-5","tokens":160183375,"calls":1178},{"weekday":2,"hour":19,"model":"claude-sonnet-5-5","tokens":108316018,"calls":597},{"weekday":2,"hour":20,"model":"claude-fable-5-2","tokens":32680258,"calls":175},{"weekday":2,"hour":20,"model":"claude-opus-5-5","tokens":164612247,"calls":953},{"weekday":2,"hour":20,"model":"claude-sonnet-5-5","tokens":302996033,"calls":1638},{"weekday":2,"hour":21,"model":"claude-fable-5-2","tokens":15976364,"calls":109},{"weekday":2,"hour":21,"model":"claude-opus-5-5","tokens":255372190,"calls":939},{"weekday":2,"hour":21,"model":"claude-sonnet-5-5","tokens":70194554,"calls":453},{"weekday":2,"hour":22,"model":"claude-fable-5-2","tokens":22809112,"calls":39},{"weekday":2,"hour":22,"model":"claude-opus-5-5","tokens":243953064,"calls":1616},{"weekday":2,"hour":22,"model":"claude-sonnet-5-5","tokens":18964768,"calls":118},{"weekday":2,"hour":23,"model":"claude-opus-5-5","tokens":196879341,"calls":1304},{"weekday":2,"hour":23,"model":"claude-sonnet-5-5","tokens":8254389,"calls":46},{"weekday":3,"hour":0,"model":"claude-opus-5-5","tokens":263252587,"calls":1345},{"weekday":3,"hour":0,"model":"claude-sonnet-5-5","tokens":4478152,"calls":21},{"weekday":3,"hour":1,"model":"claude-fable-5-1","tokens":2115265,"calls":5},{"weekday":3,"hour":1,"model":"claude-opus-5-5","tokens":209113867,"calls":1140},{"weekday":3,"hour":2,"model":"claude-opus-5-5","tokens":152312402,"calls":698},{"weekday":3,"hour":3,"model":"claude-opus-5-5","tokens":245006948,"calls":885},{"weekday":3,"hour":4,"model":"claude-opus-5-5","tokens":230218115,"calls":685},{"weekday":3,"hour":5,"model":"claude-opus-5-5","tokens":145826764,"calls":850},{"weekday":3,"hour":6,"model":"claude-opus-5-5","tokens":144224222,"calls":770},{"weekday":3,"hour":7,"model":"claude-opus-5-5","tokens":136051145,"calls":677},{"weekday":3,"hour":8,"model":"claude-opus-5-5","tokens":151247322,"calls":959},{"weekday":3,"hour":9,"model":"claude-opus-5-5","tokens":173840136,"calls":817},{"weekday":3,"hour":10,"model":"claude-opus-5-5","tokens":109654042,"calls":530},{"weekday":3,"hour":11,"model":"claude-opus-5-5","tokens":74595908,"calls":342},{"weekday":3,"hour":12,"model":"claude-opus-5-5","tokens":25572125,"calls":79},{"weekday":3,"hour":13,"model":"claude-opus-5-5","tokens":6011781,"calls":13},{"weekday":3,"hour":14,"model":"claude-opus-5-5","tokens":84856019,"calls":302},{"weekday":3,"hour":15,"model":"claude-opus-5-5","tokens":255186986,"calls":1428},{"weekday":3,"hour":16,"model":"claude-opus-5-5","tokens":249184750,"calls":1666},{"weekday":3,"hour":17,"model":"claude-opus-5-5","tokens":375663466,"calls":2081},{"weekday":3,"hour":18,"model":"claude-opus-5-5","tokens":155642575,"calls":621},{"weekday":3,"hour":19,"model":"claude-opus-5-5","tokens":9456630,"calls":18},{"weekday":3,"hour":20,"model":"claude-opus-5-5","tokens":8433958,"calls":12},{"weekday":3,"hour":21,"model":"claude-fable-5-2","tokens":4865793,"calls":40},{"weekday":3,"hour":21,"model":"claude-opus-5-5","tokens":17413666,"calls":24},{"weekday":3,"hour":22,"model":"claude-fable-5-2","tokens":7254916,"calls":63},{"weekday":3,"hour":22,"model":"claude-opus-5-5","tokens":111940724,"calls":275},{"weekday":3,"hour":23,"model":"claude-fable-5-2","tokens":40485163,"calls":280},{"weekday":3,"hour":23,"model":"claude-opus-5-5","tokens":216527611,"calls":1006},{"weekday":3,"hour":23,"model":"claude-sonnet-5-5","tokens":31528524,"calls":207},{"weekday":4,"hour":0,"model":"claude-fable-5-2","tokens":22268290,"calls":102},{"weekday":4,"hour":0,"model":"claude-opus-5-5","tokens":118473628,"calls":552},{"weekday":4,"hour":0,"model":"claude-sonnet-5-5","tokens":183834174,"calls":1082},{"weekday":4,"hour":1,"model":"claude-fable-5-2","tokens":38163793,"calls":168},{"weekday":4,"hour":1,"model":"claude-opus-5-5","tokens":79281535,"calls":291},{"weekday":4,"hour":1,"model":"claude-sonnet-5-5","tokens":117571391,"calls":801},{"weekday":4,"hour":2,"model":"claude-fable-5-2","tokens":32045859,"calls":180},{"weekday":4,"hour":2,"model":"claude-opus-5-5","tokens":86454189,"calls":289},{"weekday":4,"hour":2,"model":"claude-sonnet-5-5","tokens":52440296,"calls":292},{"weekday":4,"hour":3,"model":"claude-fable-5-2","tokens":39176136,"calls":223},{"weekday":4,"hour":3,"model":"claude-opus-5-5","tokens":65722622,"calls":282},{"weekday":4,"hour":3,"model":"claude-sonnet-5-5","tokens":18203359,"calls":58},{"weekday":4,"hour":4,"model":"claude-fable-5-2","tokens":36319356,"calls":141},{"weekday":4,"hour":4,"model":"claude-opus-5-5","tokens":46907490,"calls":198},{"weekday":4,"hour":4,"model":"claude-sonnet-5-5","tokens":7772559,"calls":62},{"weekday":4,"hour":5,"model":"claude-fable-5-2","tokens":27404066,"calls":146},{"weekday":4,"hour":5,"model":"claude-opus-5-5","tokens":36907431,"calls":189},{"weekday":4,"hour":6,"model":"claude-fable-5-2","tokens":25524000,"calls":162},{"weekday":4,"hour":6,"model":"claude-opus-5-5","tokens":39681060,"calls":231},{"weekday":4,"hour":7,"model":"claude-fable-5-2","tokens":47199533,"calls":222},{"weekday":4,"hour":7,"model":"claude-opus-5-5","tokens":8978660,"calls":11},{"weekday":4,"hour":8,"model":"claude-fable-5-2","tokens":43826733,"calls":246},{"weekday":4,"hour":8,"model":"claude-opus-5-5","tokens":12179463,"calls":80},{"weekday":4,"hour":9,"model":"claude-fable-5-2","tokens":24795987,"calls":94},{"weekday":4,"hour":9,"model":"claude-opus-5-5","tokens":19194241,"calls":113},{"weekday":4,"hour":10,"model":"claude-opus-5-5","tokens":21526567,"calls":87},{"weekday":4,"hour":10,"model":"claude-sonnet-5-5","tokens":62461382,"calls":401},{"weekday":4,"hour":11,"model":"claude-opus-5-5","tokens":4503429,"calls":30},{"weekday":4,"hour":11,"model":"claude-sonnet-5-5","tokens":109465113,"calls":588},{"weekday":4,"hour":12,"model":"claude-fable-5-2","tokens":743843,"calls":3},{"weekday":4,"hour":12,"model":"claude-opus-5-5","tokens":4719780,"calls":25},{"weekday":4,"hour":12,"model":"claude-sonnet-5-5","tokens":63844348,"calls":402},{"weekday":4,"hour":13,"model":"claude-fable-5-2","tokens":3372534,"calls":13},{"weekday":4,"hour":13,"model":"claude-opus-5-5","tokens":8728930,"calls":23},{"weekday":4,"hour":13,"model":"claude-sonnet-5-5","tokens":15818559,"calls":152},{"weekday":4,"hour":14,"model":"claude-fable-5-2","tokens":4116195,"calls":15},{"weekday":4,"hour":14,"model":"claude-opus-5-5","tokens":7546332,"calls":19},{"weekday":4,"hour":14,"model":"claude-sonnet-5-5","tokens":531381,"calls":4},{"weekday":4,"hour":15,"model":"claude-opus-5-5","tokens":12441910,"calls":127},{"weekday":4,"hour":15,"model":"claude-sonnet-5-5","tokens":6210030,"calls":47},{"weekday":4,"hour":16,"model":"claude-fable-5-1","tokens":21684934,"calls":28},{"weekday":4,"hour":16,"model":"claude-fable-5-2","tokens":34737614,"calls":195},{"weekday":4,"hour":16,"model":"claude-opus-5-5","tokens":32607373,"calls":158},{"weekday":4,"hour":16,"model":"claude-sonnet-5-5","tokens":24729950,"calls":197},{"weekday":4,"hour":17,"model":"claude-fable-5-1","tokens":23003215,"calls":28},{"weekday":4,"hour":17,"model":"claude-opus-5","tokens":1009074,"calls":12},{"weekday":4,"hour":17,"model":"claude-opus-5-5","tokens":102155666,"calls":417},{"weekday":4,"hour":17,"model":"claude-sonnet-5-5","tokens":3132063,"calls":35},{"weekday":4,"hour":18,"model":"claude-opus-5-5","tokens":80981675,"calls":574},{"weekday":4,"hour":19,"model":"claude-opus-5-5","tokens":149033990,"calls":1269},{"weekday":4,"hour":20,"model":"claude-fable-5-1","tokens":703714,"calls":8},{"weekday":4,"hour":20,"model":"claude-opus-5-5","tokens":115281000,"calls":996},{"weekday":4,"hour":20,"model":"claude-sonnet-5-5","tokens":342522,"calls":2},{"weekday":4,"hour":21,"model":"claude-opus-5-5","tokens":59882409,"calls":571},{"weekday":4,"hour":22,"model":"claude-opus-5-5","tokens":81229611,"calls":372},{"weekday":4,"hour":22,"model":"claude-sonnet-5-5","tokens":84364347,"calls":388},{"weekday":4,"hour":23,"model":"claude-opus-5-5","tokens":91866768,"calls":597},{"weekday":4,"hour":23,"model":"claude-sonnet-5-5","tokens":149009524,"calls":677},{"weekday":5,"hour":0,"model":"claude-opus-5-5","tokens":71104243,"calls":548},{"weekday":5,"hour":0,"model":"claude-sonnet-5-5","tokens":154585933,"calls":669},{"weekday":5,"hour":1,"model":"claude-fable-5-1","tokens":20200671,"calls":25},{"weekday":5,"hour":1,"model":"claude-fable-5-2","tokens":21837160,"calls":25},{"weekday":5,"hour":1,"model":"claude-opus-5-5","tokens":100160104,"calls":941},{"weekday":5,"hour":1,"model":"claude-sonnet-5-5","tokens":145007636,"calls":665},{"weekday":5,"hour":2,"model":"claude-fable-5-1","tokens":12280346,"calls":28},{"weekday":5,"hour":2,"model":"claude-fable-5-2","tokens":22950000,"calls":35},{"weekday":5,"hour":2,"model":"claude-opus-5","tokens":17381907,"calls":95},{"weekday":5,"hour":2,"model":"claude-opus-5-5","tokens":134390381,"calls":486},{"weekday":5,"hour":2,"model":"claude-sonnet-5-5","tokens":122318342,"calls":697},{"weekday":5,"hour":3,"model":"claude-fable-5-1","tokens":31205308,"calls":70},{"weekday":5,"hour":3,"model":"claude-opus-5","tokens":480039,"calls":2},{"weekday":5,"hour":3,"model":"claude-opus-5-5","tokens":234462962,"calls":1247},{"weekday":5,"hour":3,"model":"claude-sonnet-5-5","tokens":78764625,"calls":417},{"weekday":5,"hour":4,"model":"claude-fable-5-1","tokens":15324511,"calls":53},{"weekday":5,"hour":4,"model":"claude-opus-5-5","tokens":253675001,"calls":904},{"weekday":5,"hour":4,"model":"claude-sonnet-5-5","tokens":44107968,"calls":264},{"weekday":5,"hour":5,"model":"claude-opus-5-5","tokens":317814973,"calls":1369},{"weekday":5,"hour":5,"model":"claude-sonnet-5-5","tokens":20456261,"calls":181},{"weekday":5,"hour":6,"model":"claude-opus-5-5","tokens":194745080,"calls":867},{"weekday":5,"hour":6,"model":"claude-sonnet-5-5","tokens":96540892,"calls":709},{"weekday":5,"hour":7,"model":"claude-opus-5-5","tokens":141946639,"calls":645},{"weekday":5,"hour":7,"model":"claude-sonnet-5-5","tokens":41701019,"calls":269},{"weekday":5,"hour":8,"model":"claude-opus-5-5","tokens":36154008,"calls":94},{"weekday":5,"hour":8,"model":"claude-sonnet-5-5","tokens":41002598,"calls":254},{"weekday":5,"hour":9,"model":"claude-opus-5-5","tokens":30335264,"calls":135},{"weekday":5,"hour":9,"model":"claude-sonnet-5-5","tokens":102277271,"calls":665},{"weekday":5,"hour":10,"model":"claude-opus-5-5","tokens":5025710,"calls":30},{"weekday":5,"hour":10,"model":"claude-sonnet-5-5","tokens":24174393,"calls":201},{"weekday":5,"hour":11,"model":"claude-fable-5-1","tokens":9526800,"calls":27},{"weekday":5,"hour":11,"model":"claude-opus-5-5","tokens":11318602,"calls":64},{"weekday":5,"hour":11,"model":"claude-sonnet-5-5","tokens":123038831,"calls":600},{"weekday":5,"hour":12,"model":"claude-fable-5-1","tokens":13064460,"calls":33},{"weekday":5,"hour":12,"model":"claude-fable-5-2","tokens":14336422,"calls":118},{"weekday":5,"hour":12,"model":"claude-opus-5-5","tokens":43253202,"calls":327},{"weekday":5,"hour":12,"model":"claude-sonnet-5-5","tokens":321298662,"calls":2090},{"weekday":5,"hour":13,"model":"claude-fable-5-1","tokens":426279,"calls":1},{"weekday":5,"hour":13,"model":"claude-opus-5-5","tokens":75170745,"calls":512},{"weekday":5,"hour":13,"model":"claude-sonnet-5-5","tokens":543754864,"calls":2509},{"weekday":5,"hour":14,"model":"claude-fable-5-2","tokens":15899595,"calls":110},{"weekday":5,"hour":14,"model":"claude-opus-5","tokens":2381097,"calls":15},{"weekday":5,"hour":14,"model":"claude-opus-5-5","tokens":57318355,"calls":389},{"weekday":5,"hour":14,"model":"claude-sonnet-5-5","tokens":866941909,"calls":4039},{"weekday":5,"hour":15,"model":"claude-fable-5-1","tokens":1290271,"calls":3},{"weekday":5,"hour":15,"model":"claude-opus-5","tokens":5146773,"calls":27},{"weekday":5,"hour":15,"model":"claude-opus-5-5","tokens":50865190,"calls":362},{"weekday":5,"hour":15,"model":"claude-sonnet-5-5","tokens":417502985,"calls":1876},{"weekday":5,"hour":16,"model":"claude-opus-5","tokens":632269,"calls":3},{"weekday":5,"hour":16,"model":"claude-opus-5-5","tokens":54843766,"calls":340},{"weekday":5,"hour":16,"model":"claude-sonnet-5-5","tokens":332277395,"calls":1712},{"weekday":5,"hour":17,"model":"claude-opus-5","tokens":7354392,"calls":27},{"weekday":5,"hour":17,"model":"claude-opus-5-5","tokens":38872569,"calls":196},{"weekday":5,"hour":17,"model":"claude-sonnet-5-5","tokens":350650787,"calls":1897},{"weekday":5,"hour":18,"model":"claude-haiku-4-5-20251001","tokens":9677190,"calls":201},{"weekday":5,"hour":18,"model":"claude-opus-5","tokens":46260661,"calls":89},{"weekday":5,"hour":18,"model":"claude-opus-5-5","tokens":44087818,"calls":203},{"weekday":5,"hour":18,"model":"claude-sonnet-5","tokens":7186215,"calls":106},{"weekday":5,"hour":18,"model":"claude-sonnet-5-5","tokens":124078847,"calls":747},{"weekday":5,"hour":19,"model":"claude-haiku-4-5-20251001","tokens":514504,"calls":15},{"weekday":5,"hour":19,"model":"claude-opus-5","tokens":51520062,"calls":140},{"weekday":5,"hour":19,"model":"claude-opus-5-5","tokens":20784574,"calls":87},{"weekday":5,"hour":19,"model":"claude-sonnet-5","tokens":12807764,"calls":168},{"weekday":5,"hour":19,"model":"claude-sonnet-5-5","tokens":217030268,"calls":1308},{"weekday":5,"hour":20,"model":"claude-fable-5-2","tokens":2927343,"calls":19},{"weekday":5,"hour":20,"model":"claude-opus-5","tokens":18410286,"calls":25},{"weekday":5,"hour":20,"model":"claude-opus-5-5","tokens":2940307,"calls":15},{"weekday":5,"hour":20,"model":"claude-sonnet-5","tokens":7926382,"calls":54},{"weekday":5,"hour":20,"model":"claude-sonnet-5-5","tokens":341882732,"calls":1569},{"weekday":5,"hour":21,"model":"claude-fable-5-2","tokens":7033614,"calls":66},{"weekday":5,"hour":21,"model":"claude-opus-5-5","tokens":13632514,"calls":110},{"weekday":5,"hour":21,"model":"claude-sonnet-5-5","tokens":65373373,"calls":578},{"weekday":5,"hour":22,"model":"claude-fable-5-2","tokens":40158969,"calls":256},{"weekday":5,"hour":22,"model":"claude-opus-5-5","tokens":62735028,"calls":268},{"weekday":5,"hour":22,"model":"claude-sonnet-5-5","tokens":9330504,"calls":81},{"weekday":5,"hour":23,"model":"claude-fable-5-2","tokens":70252418,"calls":599},{"weekday":5,"hour":23,"model":"claude-opus-5-5","tokens":45708880,"calls":254},{"weekday":5,"hour":23,"model":"claude-sonnet-5-5","tokens":10328275,"calls":78},{"weekday":6,"hour":0,"model":"claude-fable-5-2","tokens":26156642,"calls":211},{"weekday":6,"hour":0,"model":"claude-opus-5-5","tokens":129729000,"calls":431},{"weekday":6,"hour":0,"model":"claude-sonnet-5-5","tokens":38817831,"calls":280},{"weekday":6,"hour":1,"model":"claude-fable-5-2","tokens":8259937,"calls":24},{"weekday":6,"hour":1,"model":"claude-opus-5-5","tokens":82177292,"calls":216},{"weekday":6,"hour":1,"model":"claude-sonnet-5-5","tokens":61500200,"calls":361},{"weekday":6,"hour":2,"model":"claude-fable-5-1","tokens":36202909,"calls":70},{"weekday":6,"hour":2,"model":"claude-fable-5-2","tokens":20370481,"calls":205},{"weekday":6,"hour":2,"model":"claude-opus-5-5","tokens":315694758,"calls":2024},{"weekday":6,"hour":2,"model":"claude-sonnet-5-5","tokens":255847123,"calls":1477},{"weekday":6,"hour":3,"model":"claude-fable-5-1","tokens":20641032,"calls":40},{"weekday":6,"hour":3,"model":"claude-opus-5-5","tokens":542566052,"calls":6432},{"weekday":6,"hour":3,"model":"claude-sonnet-5-5","tokens":68458072,"calls":501},{"weekday":6,"hour":4,"model":"claude-fable-5-1","tokens":14518625,"calls":32},{"weekday":6,"hour":4,"model":"claude-opus-5-5","tokens":526641361,"calls":2962},{"weekday":6,"hour":4,"model":"claude-sonnet-5-5","tokens":122578370,"calls":722},{"weekday":6,"hour":5,"model":"claude-fable-5-1","tokens":3474545,"calls":5},{"weekday":6,"hour":5,"model":"claude-opus-5-5","tokens":544101393,"calls":6228},{"weekday":6,"hour":5,"model":"claude-sonnet-5-5","tokens":5656414,"calls":30},{"weekday":6,"hour":6,"model":"claude-fable-5-1","tokens":1392813,"calls":2},{"weekday":6,"hour":6,"model":"claude-opus-5-5","tokens":132392359,"calls":1519},{"weekday":6,"hour":6,"model":"claude-sonnet-5-5","tokens":114290281,"calls":825},{"weekday":6,"hour":7,"model":"claude-opus-5-5","tokens":35779689,"calls":162},{"weekday":6,"hour":7,"model":"claude-sonnet-5-5","tokens":17275654,"calls":135},{"weekday":6,"hour":8,"model":"claude-fable-5-2","tokens":417621,"calls":4},{"weekday":6,"hour":8,"model":"claude-opus-5-5","tokens":17668406,"calls":89},{"weekday":6,"hour":8,"model":"claude-sonnet-5-5","tokens":143190678,"calls":798},{"weekday":6,"hour":9,"model":"claude-fable-5-1","tokens":8444345,"calls":12},{"weekday":6,"hour":9,"model":"claude-opus-5-5","tokens":783173838,"calls":8063},{"weekday":6,"hour":9,"model":"claude-sonnet-5-5","tokens":49648635,"calls":388},{"weekday":6,"hour":10,"model":"claude-fable-5-1","tokens":2835141,"calls":4},{"weekday":6,"hour":10,"model":"claude-opus-5-5","tokens":450792639,"calls":4294},{"weekday":6,"hour":10,"model":"claude-sonnet-5-5","tokens":26395540,"calls":196},{"weekday":6,"hour":11,"model":"claude-fable-5-1","tokens":18740262,"calls":27},{"weekday":6,"hour":11,"model":"claude-fable-5-2","tokens":213535,"calls":2},{"weekday":6,"hour":11,"model":"claude-opus-5-5","tokens":51676884,"calls":200},{"weekday":6,"hour":11,"model":"claude-sonnet-5-5","tokens":118515834,"calls":766},{"weekday":6,"hour":12,"model":"claude-fable-5-2","tokens":23646246,"calls":214},{"weekday":6,"hour":12,"model":"claude-opus-5-5","tokens":201801193,"calls":1342},{"weekday":6,"hour":12,"model":"claude-sonnet-5-5","tokens":19370891,"calls":125},{"weekday":6,"hour":13,"model":"claude-fable-5-2","tokens":6761775,"calls":47},{"weekday":6,"hour":13,"model":"claude-opus-5-5","tokens":40379556,"calls":173},{"weekday":6,"hour":13,"model":"claude-sonnet-5-5","tokens":36084150,"calls":266},{"weekday":6,"hour":14,"model":"claude-fable-5-1","tokens":1243281,"calls":15},{"weekday":6,"hour":14,"model":"claude-fable-5-2","tokens":11310225,"calls":73},{"weekday":6,"hour":14,"model":"claude-opus-5-5","tokens":146401686,"calls":851},{"weekday":6,"hour":14,"model":"claude-sonnet-5-5","tokens":190492953,"calls":1114},{"weekday":6,"hour":15,"model":"claude-fable-5-1","tokens":3120780,"calls":17},{"weekday":6,"hour":15,"model":"claude-fable-5-2","tokens":12681290,"calls":77},{"weekday":6,"hour":15,"model":"claude-haiku-5-5","tokens":301701,"calls":5},{"weekday":6,"hour":15,"model":"claude-opus-5-5","tokens":41402357,"calls":59},{"weekday":6,"hour":15,"model":"claude-sonnet-5","tokens":358439,"calls":5},{"weekday":6,"hour":15,"model":"claude-sonnet-5-5","tokens":27071511,"calls":147},{"weekday":6,"hour":16,"model":"claude-fable-5-1","tokens":5289325,"calls":19},{"weekday":6,"hour":16,"model":"claude-opus-5-5","tokens":1355481,"calls":4},{"weekday":6,"hour":16,"model":"claude-sonnet-5","tokens":16054074,"calls":154},{"weekday":6,"hour":16,"model":"claude-sonnet-5-5","tokens":90035760,"calls":417},{"weekday":6,"hour":17,"model":"claude-fable-5-1","tokens":43762102,"calls":196},{"weekday":6,"hour":17,"model":"claude-opus-5-5","tokens":1477455,"calls":15},{"weekday":6,"hour":17,"model":"claude-sonnet-5","tokens":25450408,"calls":207},{"weekday":6,"hour":17,"model":"claude-sonnet-5-5","tokens":38271806,"calls":163},{"weekday":6,"hour":18,"model":"claude-fable-5-1","tokens":31425023,"calls":49},{"weekday":6,"hour":18,"model":"claude-opus-5-5","tokens":7746752,"calls":68},{"weekday":6,"hour":18,"model":"claude-sonnet-5","tokens":269119,"calls":4},{"weekday":6,"hour":18,"model":"claude-sonnet-5-5","tokens":18303269,"calls":88},{"weekday":6,"hour":19,"model":"claude-fable-5-1","tokens":1946069,"calls":5},{"weekday":6,"hour":19,"model":"claude-fable-5-2","tokens":45379982,"calls":259},{"weekday":6,"hour":19,"model":"claude-opus-5-5","tokens":4413247,"calls":16},{"weekday":6,"hour":19,"model":"claude-sonnet-5-5","tokens":35325941,"calls":179},{"weekday":6,"hour":20,"model":"claude-fable-5-1","tokens":19441935,"calls":22},{"weekday":6,"hour":20,"model":"claude-fable-5-2","tokens":22615825,"calls":124},{"weekday":6,"hour":20,"model":"claude-opus-5","tokens":65202287,"calls":172},{"weekday":6,"hour":20,"model":"claude-opus-5-5","tokens":2875744,"calls":8},{"weekday":6,"hour":20,"model":"claude-sonnet-5-5","tokens":38765064,"calls":191},{"weekday":6,"hour":21,"model":"claude-fable-5-1","tokens":3709548,"calls":8},{"weekday":6,"hour":21,"model":"claude-fable-5-2","tokens":16774848,"calls":82},{"weekday":6,"hour":21,"model":"claude-opus-5-5","tokens":35459438,"calls":206},{"weekday":6,"hour":21,"model":"claude-sonnet-5-5","tokens":8324593,"calls":84},{"weekday":6,"hour":22,"model":"claude-fable-5-1","tokens":33419382,"calls":59},{"weekday":6,"hour":22,"model":"claude-opus-5-5","tokens":52211659,"calls":283},{"weekday":6,"hour":22,"model":"claude-sonnet-5","tokens":22795560,"calls":270},{"weekday":6,"hour":22,"model":"claude-sonnet-5-5","tokens":1644787,"calls":20},{"weekday":6,"hour":23,"model":"claude-fable-5-1","tokens":3770852,"calls":9},{"weekday":6,"hour":23,"model":"claude-fable-5-2","tokens":11776742,"calls":90},{"weekday":6,"hour":23,"model":"claude-opus-5-5","tokens":39576572,"calls":264},{"weekday":6,"hour":23,"model":"claude-sonnet-5","tokens":248984,"calls":2}],"projects":[{"name":"aidan-lab","visibility":"public","commits":81,"allCommits":81,"addedLines":90054,"removedLines":31466,"languages":{"Markdown":10236,"JavaScript":79419,"HTML":439,"CSS":1841,"TypeScript":29552},"pullRequests":[],"remoteRepository":"Aidan79225/aidan-lab"},{"name":"aidan79225.github.io","visibility":"public","commits":138,"allCommits":138,"addedLines":35558,"removedLines":2427,"languages":{"Markdown":32238,"JavaScript":3065,"TypeScript":66,"CSS":314,"YAML":28,"HTML":336},"pullRequests":["https://github.com/Aidan79225/aidan79225.github.io/pull/142","https://github.com/Aidan79225/aidan79225.github.io/pull/143","https://github.com/Aidan79225/aidan79225.github.io/pull/144","https://github.com/Aidan79225/aidan79225.github.io/pull/145"],"remoteRepository":"Aidan79225/aidan79225.github.io"},{"name":"block6","visibility":"public","commits":46,"allCommits":46,"addedLines":8084,"removedLines":4828,"languages":{"Markdown":438,"TypeScript":12241,"SQL":207,"CSS":6,"JavaScript":20},"pullRequests":["https://github.com/Aidan79225/block6/pull/37"],"remoteRepository":"Aidan79225/block6"},{"name":"GitCrisp","visibility":"public","commits":692,"allCommits":692,"addedLines":43251,"removedLines":11400,"languages":{"Markdown":639,"Python":53359,"YAML":2,"HTML":188,"CSS":447},"pullRequests":["https://github.com/Aidan79225/GitCrisp/pull/301","https://github.com/Aidan79225/GitCrisp/pull/339","https://github.com/Aidan79225/GitCrisp/pull/377","https://github.com/Aidan79225/GitCrisp/pull/378","https://github.com/Aidan79225/GitCrisp/pull/381","https://github.com/Aidan79225/GitCrisp/pull/405","https://github.com/Aidan79225/GitCrisp/pull/422","https://github.com/Aidan79225/GitCrisp/pull/423","https://github.com/Aidan79225/GitCrisp/pull/426","https://github.com/Aidan79225/GitCrisp/pull/427","https://github.com/Aidan79225/GitCrisp/pull/431","https://github.com/Aidan79225/GitCrisp/pull/433"],"remoteRepository":"Aidan79225/GitCrisp"},{"name":"SportRecorder","visibility":"public","commits":251,"allCommits":251,"addedLines":39250,"removedLines":5541,"languages":{"Markdown":10837,"Kotlin":32823,"TOML":10,"YAML":6},"pullRequests":["https://github.com/Aidan79225/SportRecorder/pull/100","https://github.com/Aidan79225/SportRecorder/pull/101","https://github.com/Aidan79225/SportRecorder/pull/102","https://github.com/Aidan79225/SportRecorder/pull/67","https://github.com/Aidan79225/SportRecorder/pull/68","https://github.com/Aidan79225/SportRecorder/pull/69","https://github.com/Aidan79225/SportRecorder/pull/70","https://github.com/Aidan79225/SportRecorder/pull/73","https://github.com/Aidan79225/SportRecorder/pull/79","https://github.com/Aidan79225/SportRecorder/pull/80","https://github.com/Aidan79225/SportRecorder/pull/81","https://github.com/Aidan79225/SportRecorder/pull/82","https://github.com/Aidan79225/SportRecorder/pull/86","https://github.com/Aidan79225/SportRecorder/pull/88","https://github.com/Aidan79225/SportRecorder/pull/90","https://github.com/Aidan79225/SportRecorder/pull/91","https://github.com/Aidan79225/SportRecorder/pull/92","https://github.com/Aidan79225/SportRecorder/pull/93","https://github.com/Aidan79225/SportRecorder/pull/94","https://github.com/Aidan79225/SportRecorder/pull/95","https://github.com/Aidan79225/SportRecorder/pull/96","https://github.com/Aidan79225/SportRecorder/pull/97","https://github.com/Aidan79225/SportRecorder/pull/98","https://github.com/Aidan79225/SportRecorder/pull/99"],"remoteRepository":"Aidan79225/SportRecorder"},{"name":"video-summary-maker","visibility":"public","commits":307,"allCommits":307,"addedLines":113670,"removedLines":6475,"languages":{"Markdown":9696,"Python":90451,"TOML":43,"JavaScript":14,"TypeScript":5740,"CSS":354,"YAML":228,"HTML":7288},"pullRequests":["https://github.com/Aidan79225/video-summary-maker/pull/1","https://github.com/Aidan79225/video-summary-maker/pull/10","https://github.com/Aidan79225/video-summary-maker/pull/11","https://github.com/Aidan79225/video-summary-maker/pull/12","https://github.com/Aidan79225/video-summary-maker/pull/13","https://github.com/Aidan79225/video-summary-maker/pull/14","https://github.com/Aidan79225/video-summary-maker/pull/15","https://github.com/Aidan79225/video-summary-maker/pull/16","https://github.com/Aidan79225/video-summary-maker/pull/17","https://github.com/Aidan79225/video-summary-maker/pull/18","https://github.com/Aidan79225/video-summary-maker/pull/19","https://github.com/Aidan79225/video-summary-maker/pull/2","https://github.com/Aidan79225/video-summary-maker/pull/20","https://github.com/Aidan79225/video-summary-maker/pull/21","https://github.com/Aidan79225/video-summary-maker/pull/23","https://github.com/Aidan79225/video-summary-maker/pull/25","https://github.com/Aidan79225/video-summary-maker/pull/26","https://github.com/Aidan79225/video-summary-maker/pull/28","https://github.com/Aidan79225/video-summary-maker/pull/29","https://github.com/Aidan79225/video-summary-maker/pull/3","https://github.com/Aidan79225/video-summary-maker/pull/30","https://github.com/Aidan79225/video-summary-maker/pull/31","https://github.com/Aidan79225/video-summary-maker/pull/32","https://github.com/Aidan79225/video-summary-maker/pull/33","https://github.com/Aidan79225/video-summary-maker/pull/34","https://github.com/Aidan79225/video-summary-maker/pull/35","https://github.com/Aidan79225/video-summary-maker/pull/36","https://github.com/Aidan79225/video-summary-maker/pull/37","https://github.com/Aidan79225/video-summary-maker/pull/38","https://github.com/Aidan79225/video-summary-maker/pull/39","https://github.com/Aidan79225/video-summary-maker/pull/4","https://github.com/Aidan79225/video-summary-maker/pull/40","https://github.com/Aidan79225/video-summary-maker/pull/41","https://github.com/Aidan79225/video-summary-maker/pull/42","https://github.com/Aidan79225/video-summary-maker/pull/43","https://github.com/Aidan79225/video-summary-maker/pull/44","https://github.com/Aidan79225/video-summary-maker/pull/45","https://github.com/Aidan79225/video-summary-maker/pull/47","https://github.com/Aidan79225/video-summary-maker/pull/5","https://github.com/Aidan79225/video-summary-maker/pull/6","https://github.com/Aidan79225/video-summary-maker/pull/7"],"remoteRepository":"Aidan79225/video-summary-maker"},{"name":"私人專案","visibility":"private","commits":1846,"allCommits":1846,"addedLines":484849,"removedLines":124175,"languages":{"Markdown":34212,"Shell":1609,"Python":141576,"Batch":102,"YAML":371,"TOML":241,"TypeScript":13808,"HTML":3584,"CSS":2832,"Kotlin":28121,"JavaScript":15317,"PowerShell":38},"pullRequests":[],"remoteRepository":null}],"dailyCommits":[{"day":"2026-09-06","commits":2},{"day":"2026-09-07","commits":27},{"day":"2026-09-08","commits":6},{"day":"2026-09-09","commits":3},{"day":"2026-09-10","commits":7},{"day":"2026-09-11","commits":3},{"day":"2026-09-12","commits":52},{"day":"2026-09-14","commits":3},{"day":"2026-09-15","commits":11},{"day":"2026-09-16","commits":3},{"day":"2026-09-19","commits":6},{"day":"2026-09-20","commits":3},{"day":"2026-09-21","commits":14},{"day":"2026-09-22","commits":1},{"day":"2026-09-23","commits":1},{"day":"2026-09-24","commits":5},{"day":"2026-09-25","commits":8},{"day":"2026-09-26","commits":121},{"day":"2026-09-27","commits":37},{"day":"2026-09-28","commits":63},{"day":"2026-09-29","commits":38},{"day":"2026-09-30","commits":2},{"day":"2026-10-01","commits":178},{"day":"2026-10-02","commits":44},{"day":"2026-10-03","commits":95},{"day":"2026-10-04","commits":29},{"day":"2026-10-05","commits":40},{"day":"2026-10-06","commits":4},{"day":"2026-10-07","commits":16},{"day":"2026-10-08","commits":11},{"day":"2026-10-09","commits":9},{"day":"2026-10-10","commits":2},{"day":"2026-10-12","commits":10},{"day":"2026-10-13","commits":1},{"day":"2026-10-14","commits":3},{"day":"2026-10-15","commits":5},{"day":"2026-10-16","commits":13},{"day":"2026-10-17","commits":15},{"day":"2026-10-18","commits":417},{"day":"2026-10-19","commits":8},{"day":"2026-10-20","commits":5},{"day":"2026-10-21","commits":180},{"day":"2026-10-22","commits":408},{"day":"2026-10-23","commits":4},{"day":"2026-10-24","commits":2},{"day":"2026-10-26","commits":44},{"day":"2026-10-27","commits":311},{"day":"2026-10-28","commits":157},{"day":"2026-10-29","commits":12},{"day":"2026-10-30","commits":19},{"day":"2026-10-31","commits":24},{"day":"2026-11-07","commits":113},{"day":"2026-11-10","commits":38},{"day":"2026-11-11","commits":12},{"day":"2026-11-12","commits":2},{"day":"2026-11-13","commits":20},{"day":"2026-11-14","commits":43},{"day":"2026-11-15","commits":6},{"day":"2026-11-16","commits":6},{"day":"2026-11-17","commits":15},{"day":"2026-11-18","commits":18},{"day":"2026-11-24","commits":2},{"day":"2026-11-25","commits":3},{"day":"2026-11-26","commits":21},{"day":"2026-11-27","commits":36},{"day":"2026-11-28","commits":43},{"day":"2026-11-29","commits":34},{"day":"2026-11-30","commits":7},{"day":"2026-12-05","commits":104},{"day":"2026-12-06","commits":130},{"day":"2026-12-07","commits":57},{"day":"2026-12-08","commits":18},{"day":"2026-12-09","commits":12},{"day":"2026-12-10","commits":1},{"day":"2026-12-11","commits":10},{"day":"2026-12-12","commits":25},{"day":"2026-12-13","commits":20},{"day":"2026-12-15","commits":5},{"day":"2026-12-16","commits":24},{"day":"2026-12-18","commits":43},{"day":"2026-12-19","commits":11}],"dailySwarm":[{"day":"2026-09-19","peakParallel":2,"subagents":33},{"day":"2026-09-27","peakParallel":4,"subagents":34},{"day":"2026-09-28","peakParallel":3,"subagents":39},{"day":"2026-09-29","peakParallel":26,"subagents":154},{"day":"2026-10-01","peakParallel":7,"subagents":57},{"day":"2026-10-02","peakParallel":8,"subagents":32},{"day":"2026-10-03","peakParallel":6,"subagents":72},{"day":"2026-10-04","peakParallel":1,"subagents":7},{"day":"2026-10-05","peakParallel":2,"subagents":33},{"day":"2026-10-17","peakParallel":2,"subagents":18},{"day":"2026-10-18","peakParallel":30,"subagents":2700},{"day":"2026-10-19","peakParallel":3,"subagents":11},{"day":"2026-10-20","peakParallel":14,"subagents":164},{"day":"2026-10-21","peakParallel":6,"subagents":184},{"day":"2026-10-22","peakParallel":14,"subagents":299},{"day":"2026-10-23","peakParallel":1,"subagents":2},{"day":"2026-10-26","peakParallel":3,"subagents":31},{"day":"2026-10-27","peakParallel":43,"subagents":658},{"day":"2026-10-28","peakParallel":31,"subagents":544},{"day":"2026-10-29","peakParallel":10,"subagents":23},{"day":"2026-10-30","peakParallel":2,"subagents":11},{"day":"2026-10-31","peakParallel":14,"subagents":81},{"day":"2026-11-07","peakParallel":19,"subagents":197},{"day":"2026-11-10","peakParallel":40,"subagents":664},{"day":"2026-11-11","peakParallel":14,"subagents":211},{"day":"2026-11-13","peakParallel":2,"subagents":3},{"day":"2026-11-14","peakParallel":8,"subagents":47},{"day":"2026-11-15","peakParallel":3,"subagents":12},{"day":"2026-11-16","peakParallel":11,"subagents":60},{"day":"2026-11-17","peakParallel":14,"subagents":144},{"day":"2026-11-18","peakParallel":34,"subagents":279},{"day":"2026-11-24","peakParallel":10,"subagents":57},{"day":"2026-11-26","peakParallel":1,"subagents":3},{"day":"2026-11-27","peakParallel":17,"subagents":160},{"day":"2026-11-28","peakParallel":8,"subagents":65},{"day":"2026-11-29","peakParallel":6,"subagents":33},{"day":"2026-12-05","peakParallel":14,"subagents":240},{"day":"2026-12-06","peakParallel":15,"subagents":334},{"day":"2026-12-07","peakParallel":10,"subagents":164},{"day":"2026-12-08","peakParallel":14,"subagents":139},{"day":"2026-12-09","peakParallel":7,"subagents":38},{"day":"2026-12-10","peakParallel":7,"subagents":20},{"day":"2026-12-11","peakParallel":7,"subagents":74},{"day":"2026-12-12","peakParallel":7,"subagents":141},{"day":"2026-12-13","peakParallel":6,"subagents":79},{"day":"2026-12-15","peakParallel":2,"subagents":17},{"day":"2026-12-16","peakParallel":3,"subagents":56},{"day":"2026-12-17","peakParallel":1,"subagents":1},{"day":"2026-12-18","peakParallel":10,"subagents":136},{"day":"2026-12-19","peakParallel":4,"subagents":32}],"achievements":[{"kind":"busiestDay","value":4918567862,"day":"2026-11-10"},{"kind":"longestStreak","value":12,"day":"2026-09-23"},{"kind":"longestUnattended","value":10.698737222222222,"day":"2026-12-13"},{"kind":"peakParallel","value":43,"day":"2026-10-27"}],"months":[],"estimatedModels":["claude-fable-5-2"],"containsAnonymousUsage":true}</script>
+<script>
+"use strict";
+
+class Measure {
+  static TOKEN = "token";
+  static COMMIT = "commit";
+  static {
+    Object.freeze(this);
+  }
+}
+
+class AgentRole {
+  static MAIN = "main";
+  static SUBAGENT = "subagent";
+  static {
+    Object.freeze(this);
+  }
+}
+
+class Visibility {
+  static PUBLIC = "public";
+  static PRIVATE = "private";
+  static EXCLUDED = "excluded";
+  static {
+    Object.freeze(this);
+  }
+}
+
+class Variant {
+  static LOCAL = "local";
+  static {
+    Object.freeze(this);
+  }
+}
+
+class AchievementKind {
+  static BUSIEST_DAY = "busiestDay";
+  static LONGEST_STREAK = "longestStreak";
+  static LONGEST_UNATTENDED = "longestUnattended";
+  static PEAK_PARALLEL = "peakParallel";
+  static {
+    Object.freeze(this);
+  }
+}
+
+class Theme {
+  static DARK = "dark";
+  static LIGHT = "light";
+  static KEY = "theme";
+
+  static readColor(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim();
+  }
+
+  static resolveColor(value) {
+    const found = /^var\(--([a-z0-9-]+)\)$/.exec(value);
+    return found ? Theme.readColor(found[1]) : value;
+  }
+
+  static loadSkin() {
+    try {
+      return localStorage.getItem(Theme.KEY) === Theme.LIGHT ? Theme.LIGHT : Theme.DARK;
+    } catch {
+      return Theme.DARK;
+    }
+  }
+
+  static saveSkin(skin) {
+    try {
+      localStorage.setItem(Theme.KEY, skin);
+    } catch {
+      return;
+    }
+  }
+
+  static applySkin(skin) {
+    document.documentElement.dataset.theme = skin;
+    const toggle = Dom.locate("theme-toggle");
+    toggle.textContent = skin === Theme.LIGHT ? "☀" : "☾";
+  }
+}
+
+class Formatter {
+  constructor() {
+    this.compact = new Intl.NumberFormat("zh-TW", { notation: "compact", maximumFractionDigits: 1 });
+    this.plain = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 0 });
+    this.decimal = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 1 });
+  }
+
+  formatTokens(value) {
+    return this.compact.format(value);
+  }
+
+  formatCount(value) {
+    return this.plain.format(value);
+  }
+
+  formatDecimal(value) {
+    return this.decimal.format(value);
+  }
+
+  formatMoney(value) {
+    return "$" + this.plain.format(value);
+  }
+
+  formatMultiple(value, fee) {
+    return fee > 0 ? this.decimal.format(value / fee) : "—";
+  }
+
+  formatModel(model) {
+    const found = /^claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?:-\d{8})?$/.exec(model);
+    if (!found) {
+      return model;
+    }
+    const family = found[1].charAt(0).toUpperCase() + found[1].slice(1);
+    return family + " " + found[2] + (found[3] ? "." + found[3] : "");
+  }
+}
+
+class Calendar {
+  static parseDay(text) {
+    return new Date(text + "T00:00:00Z");
+  }
+
+  static formatDay(date) {
+    return date.toISOString().slice(0, 10);
+  }
+
+  static addDays(text, amount) {
+    const date = Calendar.parseDay(text);
+    date.setUTCDate(date.getUTCDate() + amount);
+    return Calendar.formatDay(date);
+  }
+
+  static getWeekday(text) {
+    return (Calendar.parseDay(text).getUTCDay() + 6) % 7;
+  }
+
+  static getWeekStart(text) {
+    return Calendar.addDays(text, -Calendar.getWeekday(text));
+  }
+
+  static listDays(first, last) {
+    const days = [];
+    for (let day = first; day <= last; day = Calendar.addDays(day, 1)) {
+      days.push(day);
+    }
+    return days;
+  }
+}
+
+class Palette {
+  static colors = ["blue", "orange", "teal", "amber", "pink", "green", "purple", "red"].map(
+    (hue) => "var(--hue-" + hue + ")",
+  );
+  static other = "var(--hue-grey)";
+
+  constructor(models) {
+    this.models = models;
+  }
+
+  getColor(model) {
+    const index = this.models.indexOf(model);
+    return index >= 0 && index < Palette.colors.length ? Palette.colors[index] : Palette.other;
+  }
+}
+
+class ReportModel {
+  constructor(report) {
+    this.report = report;
+    const ordered = [...report.dailyUsage].sort((a, b) => a.day.localeCompare(b.day) || a.model.localeCompare(b.model));
+    const seen = [...ordered.map((row) => row.model), ...report.hourlyUsage.map((row) => row.model)];
+    this.models = [...new Set(seen)];
+    const active = report.dailyUsage.length + report.dailyCommits.length;
+    this.days = active ? Calendar.listDays(report.firstDay, report.lastDay) : [];
+    this.commitsByDay = new Map(report.dailyCommits.map((row) => [row.day, row.commits]));
+  }
+
+  sumTokens(tokens) {
+    return (
+      tokens.inputTokens +
+      tokens.cacheWriteShortTokens +
+      tokens.cacheWriteLongTokens +
+      tokens.cacheReadTokens +
+      tokens.outputTokens
+    );
+  }
+
+  listUsage(filter) {
+    return this.report.dailyUsage.filter((row) => !filter || row.model === filter);
+  }
+
+  sumValue(filter) {
+    return this.listUsage(filter).reduce((total, row) => total + row.value, 0);
+  }
+
+  sumAllTokens(filter) {
+    return this.listUsage(filter).reduce((total, row) => total + this.sumTokens(row.tokens), 0);
+  }
+
+  sumProjects(key) {
+    return this.report.projects.reduce((total, project) => total + project[key], 0);
+  }
+
+  countPullRequests() {
+    return new Set(this.report.projects.flatMap((project) => project.pullRequests)).size;
+  }
+
+  groupTokens(filter, pickKey) {
+    const groups = new Map();
+    for (const row of this.listUsage(filter)) {
+      const key = pickKey(row);
+      const models = groups.get(key) || new Map();
+      models.set(row.model, (models.get(row.model) || 0) + this.sumTokens(row.tokens));
+      groups.set(key, models);
+    }
+    return groups;
+  }
+
+  sumGroup(models) {
+    return models ? [...models.values()].reduce((total, value) => total + value, 0) : 0;
+  }
+
+  summarizeModels() {
+    return this.models.map((model) => this.summarizeModel(model));
+  }
+
+  summarizeModel(model) {
+    const summary = { model, input: 0, cacheWrite: 0, cacheRead: 0, output: 0, value: 0, calls: 0, first: "", last: "" };
+    for (const row of this.listUsage(model)) {
+      summary.input += row.tokens.inputTokens;
+      summary.cacheWrite += row.tokens.cacheWriteShortTokens + row.tokens.cacheWriteLongTokens;
+      summary.cacheRead += row.tokens.cacheReadTokens;
+      summary.output += row.tokens.outputTokens;
+      summary.value += row.value;
+      summary.calls += row.calls;
+      summary.first = !summary.first || row.day < summary.first ? row.day : summary.first;
+      summary.last = row.day > summary.last ? row.day : summary.last;
+    }
+    return summary;
+  }
+}
+
+class Dom {
+  static locate(id) {
+    return document.getElementById(id);
+  }
+
+  static createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) {
+      element.className = className;
+    }
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+    return element;
+  }
+
+  static renderColumns(container, columns) {
+    container.classList.toggle("dense", columns.length > 150);
+    container.replaceChildren(...columns);
+  }
+
+  static renderAxis(axis, keys) {
+    const limit = window.innerWidth < 600 ? 4 : 8;
+    const step = Math.max(1, Math.ceil(keys.length / limit));
+    const last = keys.length - Math.ceil(step / 2);
+    axis.classList.toggle("dense", keys.length > 150);
+    axis.replaceChildren(
+      ...keys.map((key, index) =>
+        Dom.createElement("span", "tick", index % step === 0 && index <= last ? key.slice(5) : ""),
+      ),
+    );
+  }
+
+  static renderScale(container) {
+    const steps = Array.from({ length: 6 }, (unused, level) =>
+      Dom.createElement("i", level ? "cell level-" + level : "cell"),
+    );
+    container.replaceChildren(Dom.createElement("span", "", "少"), ...steps, Dom.createElement("span", "", "多"));
+  }
+
+  static createSwatch(color) {
+    const swatch = Dom.createElement("i", "swatch");
+    swatch.style.background = color;
+    return swatch;
+  }
+
+  static createRow(cells, tag = "td") {
+    const row = document.createElement("tr");
+    for (const cell of cells) {
+      row.append(Dom.createElement(tag, "", cell));
+    }
+    return row;
+  }
+
+  static renderTable(table, headings, rows) {
+    table.replaceChildren(Dom.createRow(headings, "th"), ...rows.map((cells) => Dom.createRow(cells)));
+  }
+}
+
+class Tooltip {
+  constructor(element) {
+    this.element = element;
+    window.addEventListener("scroll", () => this.hideTooltip(), { passive: true });
+  }
+
+  showText(text, x, y) {
+    this.element.textContent = text;
+    this.element.style.left = "0px";
+    this.element.style.top = "0px";
+    this.element.hidden = false;
+    const box = this.element.getBoundingClientRect();
+    const view = document.documentElement;
+    const left = Math.min(x + 14, view.clientWidth - box.width - 8);
+    const top = y + 14 + box.height > view.clientHeight ? y - box.height - 10 : y + 14;
+    this.element.style.left = Math.max(8, left) + "px";
+    this.element.style.top = Math.max(8, top) + "px";
+  }
+
+  hideTooltip() {
+    this.element.hidden = true;
+  }
+
+  bindTarget(target, text) {
+    target.tabIndex = 0;
+    target.setAttribute("aria-label", text);
+    target.addEventListener("pointermove", (event) => this.showText(text, event.clientX, event.clientY));
+    target.addEventListener("pointerleave", () => this.hideTooltip());
+    target.addEventListener("focus", () => {
+      const box = target.getBoundingClientRect();
+      this.showText(text, box.left, box.bottom);
+    });
+    target.addEventListener("blur", () => this.hideTooltip());
+  }
+}
+
+class HeroView {
+  constructor(model, formatter) {
+    this.model = model;
+    this.formatter = formatter;
+    this.shown = 0;
+    this.frame = 0;
+    this.timer = 0;
+  }
+
+  renderView(filter) {
+    const report = this.model.report;
+    const value = this.model.sumValue(filter);
+    Dom.locate("hero-fee").textContent = this.formatter.formatMoney(report.monthlyFee) + "/月";
+    this.startCounting(value);
+    const scope = filter ? "（僅 " + this.formatter.formatModel(filter) + "）" : "";
+    Dom.locate("hero-note").textContent = this.model.days.length
+      ? this.model.days.length +
+        " 天：訂閱費 " +
+        this.formatter.formatMoney(report.periodFee) +
+        " vs 用量價值 " +
+        this.formatter.formatMoney(value) +
+        scope
+      : "目前還沒有任何用量或 commit 資料";
+    this.renderStats(filter);
+  }
+
+  startCounting(target) {
+    cancelAnimationFrame(this.frame);
+    clearTimeout(this.timer);
+    const origin = this.shown;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden;
+    if (still) {
+      this.showValue(target);
+      return;
+    }
+    const duration = 1400;
+    let began = null;
+    const updateFrame = (now) => {
+      began = began === null ? now : began;
+      const progress = Math.min(1, Math.max(0, (now - began) / duration));
+      this.showValue(origin + (target - origin) * (1 - Math.pow(1 - progress, 3)));
+      if (progress < 1) {
+        this.frame = requestAnimationFrame(updateFrame);
+      }
+    };
+    this.showValue(origin);
+    this.frame = requestAnimationFrame(updateFrame);
+    this.timer = setTimeout(() => {
+      cancelAnimationFrame(this.frame);
+      this.showValue(target);
+    }, duration + 100);
+  }
+
+  showValue(value) {
+    this.shown = value;
+    Dom.locate("hero-value").textContent = this.formatter.formatMoney(value);
+    Dom.locate("hero-multiple").textContent = this.formatter.formatMultiple(value, this.model.report.periodFee);
+  }
+
+  renderStats(filter) {
+    const figures = [
+      ["token", this.formatter.formatTokens(this.model.sumAllTokens(filter))],
+      ["commit", this.formatter.formatCount(this.model.sumProjects("commits"))],
+      ["新增行數", this.formatter.formatTokens(this.model.sumProjects("addedLines"))],
+      ["列出的 PR", this.formatter.formatCount(this.model.countPullRequests())],
+    ];
+    Dom.locate("hero-stats").replaceChildren(
+      ...figures.map(([label, value]) => {
+        const item = document.createElement("div");
+        item.append(Dom.createElement("dt", "", label), Dom.createElement("dd", "", value));
+        return item;
+      }),
+    );
+  }
+}
+
+class SkylineView {
+  constructor(model, palette, formatter, tooltip) {
+    this.model = model;
+    this.palette = palette;
+    this.formatter = formatter;
+    this.tooltip = tooltip;
+    this.canvas = Dom.locate("skyline");
+    this.filter = "";
+    this.width = 0;
+    this.shapes = [];
+    this.canvas.addEventListener("pointermove", (event) => this.handlePointer(event));
+    this.canvas.addEventListener("pointerdown", (event) => this.handlePointer(event));
+    this.canvas.addEventListener("pointerleave", () => this.tooltip.hideTooltip());
+    window.addEventListener("resize", () => this.handleResize());
+  }
+
+  handleResize() {
+    if (this.canvas.clientWidth !== this.width) {
+      this.renderView(this.filter);
+    }
+  }
+
+  renderView(filter) {
+    this.filter = filter;
+    this.shapes = [];
+    this.width = this.canvas.clientWidth;
+    const days = this.model.days;
+    const width = this.width;
+    this.canvas.hidden = !days.length;
+    if (!days.length || !width) {
+      return;
+    }
+    const groups = this.model.groupTokens(filter, (row) => row.day);
+    const peak = Math.max(1, ...days.map((day) => this.model.sumGroup(groups.get(day))));
+    const offset = Calendar.getWeekday(days[0]);
+    const columns = Math.ceil((days.length + offset) / 7);
+    const tile = Math.min(90, (width - 8) / ((columns + 9) / 2));
+    const tall = Math.min(220, Math.max(90, width * 0.22));
+    const height = ((columns + 7) * tile) / 4 + tall + 40;
+    const ratio = window.devicePixelRatio || 1;
+    this.canvas.width = width * ratio;
+    this.canvas.height = height * ratio;
+    this.canvas.style.height = height + "px";
+    const context = this.canvas.getContext("2d");
+    context.scale(ratio, ratio);
+    const originX = width / 2 - ((columns - 7) * tile) / 4;
+    const cells = days.map((day, index) => ({
+      day,
+      column: Math.floor((index + offset) / 7),
+      row: (index + offset) % 7,
+    }));
+    cells.sort((a, b) => a.column + a.row - (b.column + b.row));
+    for (const cell of cells) {
+      const x = originX + ((cell.column - cell.row) * tile) / 2;
+      const y = tall + ((cell.column + cell.row) * tile) / 4 + 8;
+      this.renderColumn(context, { x, y, tile, scale: tall / peak }, cell.day, groups.get(cell.day));
+    }
+    this.renderMonths(context, { originX, tall, tile }, cells);
+  }
+
+  renderMonths(context, place, cells) {
+    context.fillStyle = Theme.readColor("muted");
+    context.font = "13px system-ui, sans-serif";
+    context.textAlign = "center";
+    let month = "";
+    let free = 0;
+    for (const cell of [...cells].sort((a, b) => a.day.localeCompare(b.day))) {
+      const name = cell.day.slice(0, 7);
+      if (name !== month && cell.column >= free) {
+        const x = place.originX + ((cell.column - 7) * place.tile) / 2;
+        const y = place.tall + ((cell.column + 7) * place.tile) / 4 + 24;
+        context.fillText(Number(cell.day.slice(5, 7)) + "月", x, y);
+        month = name;
+        free = cell.column + 2;
+      }
+    }
+  }
+
+  renderColumn(context, place, day, models) {
+    const outline = new Path2D();
+    const parts = this.model.models.filter((name) => models && models.get(name) > 0);
+    let base = place.y;
+    if (!parts.length) {
+      this.renderPrism(context, outline, { x: place.x, y: base, tile: place.tile, size: 2 }, Theme.readColor("empty"));
+    }
+    for (const name of parts) {
+      const size = Math.max(1, models.get(name) * place.scale);
+      this.renderPrism(context, outline, { x: place.x, y: base, tile: place.tile, size }, this.palette.getColor(name));
+      base -= size;
+    }
+    this.shapes.push({ outline, day, models });
+  }
+
+  renderPrism(context, outline, prism, color) {
+    const { x, y, size } = prism;
+    const half = prism.tile * 0.45;
+    const quarter = half / 2;
+    const top = y - size;
+    const faces = [
+      { shade: 0.35, points: [[x - half, y + quarter], [x, y + half], [x, top + half], [x - half, top + quarter]] },
+      { shade: 0.55, points: [[x, y + half], [x + half, y + quarter], [x + half, top + quarter], [x, top + half]] },
+      { shade: 0, points: [[x, top], [x + half, top + quarter], [x, top + half], [x - half, top + quarter]] },
+    ];
+    for (const face of faces) {
+      const path = new Path2D();
+      face.points.forEach(([px, py], index) => (index ? path.lineTo(px, py) : path.moveTo(px, py)));
+      path.closePath();
+      context.fillStyle = Theme.resolveColor(color);
+      context.fill(path);
+      context.fillStyle = "rgba(0, 0, 0, " + face.shade + ")";
+      context.fill(path);
+      outline.addPath(path);
+    }
+  }
+
+  handlePointer(event) {
+    const box = this.canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    const context = this.canvas.getContext("2d");
+    const x = (event.clientX - box.left) * ratio;
+    const y = (event.clientY - box.top) * ratio;
+    const found = [...this.shapes].reverse().find((shape) => context.isPointInPath(shape.outline, x, y));
+    if (!found) {
+      this.tooltip.hideTooltip();
+      return;
+    }
+    const lines = [found.day + "　" + this.formatter.formatTokens(this.model.sumGroup(found.models)) + " token"];
+    for (const [name, value] of found.models || []) {
+      lines.push(this.formatter.formatModel(name) + "　" + this.formatter.formatTokens(value));
+    }
+    lines.push("commit　" + this.formatter.formatCount(this.model.commitsByDay.get(found.day) || 0));
+    this.tooltip.showText(lines.join("\n"), event.clientX, event.clientY);
+  }
+}
+
+class HeatScale {
+  static pickClass(value, peak) {
+    return value > 0 ? "cell level-" + Math.min(5, Math.ceil(Math.sqrt(value / peak) * 5)) : "cell";
+  }
+}
+
+class ChipGroup {
+  constructor(container, options, handleChoice) {
+    this.entries = options.map((option) => {
+      const button = Dom.createElement("button");
+      button.type = "button";
+      if (option.color) {
+        button.append(Dom.createSwatch(option.color));
+      }
+      button.append(option.label);
+      button.addEventListener("click", () => {
+        this.showSelection(option.value);
+        handleChoice(option.value);
+      });
+      return { button, value: option.value };
+    });
+    container.replaceChildren(...this.entries.map((entry) => entry.button));
+  }
+
+  showSelection(value) {
+    for (const entry of this.entries) {
+      entry.button.setAttribute("aria-pressed", String(entry.value === value));
+    }
+  }
+}
+
+class DailyHeatmapView {
+  static weekdays = ["一", "", "三", "", "五", "", "日"];
+
+  constructor(model, formatter, tooltip) {
+    this.model = model;
+    this.formatter = formatter;
+    this.tooltip = tooltip;
+    this.filter = "";
+    this.measure = Measure.TOKEN;
+    const options = [
+      { label: "token", value: Measure.TOKEN },
+      { label: "commit", value: Measure.COMMIT },
+    ];
+    this.chips = new ChipGroup(Dom.locate("heatmap-toggle"), options, (value) => {
+      this.measure = value;
+      this.renderView(this.filter);
+    });
+    this.chips.showSelection(this.measure);
+  }
+
+  renderView(filter) {
+    this.filter = filter;
+    const groups = this.model.groupTokens(filter, (row) => row.day);
+    const counting = this.measure === Measure.COMMIT;
+    const days = this.model.days;
+    const values = days.map((day) =>
+      counting ? this.model.commitsByDay.get(day) || 0 : this.model.sumGroup(groups.get(day)),
+    );
+    const peak = Math.max(1, ...values);
+    const padding = days.length ? Calendar.getWeekday(days[0]) : 0;
+    const weeks = Math.ceil((days.length + padding) / 7);
+    const nodes = days.length ? this.createLabels() : [];
+    let month = "";
+    let free = 0;
+    for (let week = 0; week < weeks; week += 1) {
+      const indexes = Array.from({ length: 7 }, (unused, weekday) => week * 7 + weekday - padding);
+      const first = days[Math.max(0, indexes[0])];
+      const starting = first.slice(0, 7) !== month && week >= free;
+      nodes.push(Dom.createElement("span", "label", starting ? Number(first.slice(5, 7)) + "月" : ""));
+      if (starting) {
+        month = first.slice(0, 7);
+        free = week + 2;
+      }
+      for (const index of indexes) {
+        nodes.push(this.createCell(days[index], values[index], peak));
+      }
+    }
+    const calendar = Dom.locate("daily-heatmap");
+    const space = calendar.parentElement.clientWidth - 28;
+    const size = Math.min(44, Math.max(14, Math.floor(space / Math.max(1, weeks)) - 3));
+    calendar.style.setProperty("--cell", size + "px");
+    calendar.replaceChildren(...nodes);
+    Dom.renderScale(Dom.locate("heatmap-scale"));
+    Dom.locate("heatmap-note").textContent = counting
+      ? "顏色越接近圖例的「多」，當天 commit 越多（不受模型篩選影響）。"
+      : "顏色越接近圖例的「多」，當天 token 越多。";
+  }
+
+  createLabels() {
+    return ["", ...DailyHeatmapView.weekdays].map((name) => Dom.createElement("span", "label", name));
+  }
+
+  createCell(day, value, peak) {
+    if (!day) {
+      return document.createElement("span");
+    }
+    const cell = Dom.createElement("span", HeatScale.pickClass(value, peak));
+    const amount =
+      this.measure === Measure.COMMIT ? this.formatter.formatCount(value) : this.formatter.formatTokens(value);
+    this.tooltip.bindTarget(cell, day + "　" + amount + " " + this.measure);
+    return cell;
+  }
+}
+
+class HourlyHeatmapView {
+  static weekdays = ["一", "二", "三", "四", "五", "六", "日"];
+
+  constructor(model, formatter, tooltip) {
+    this.model = model;
+    this.formatter = formatter;
+    this.tooltip = tooltip;
+  }
+
+  renderView(filter) {
+    const totals = new Map();
+    for (const row of this.model.report.hourlyUsage) {
+      if (!filter || row.model === filter) {
+        const key = row.weekday * 24 + row.hour;
+        const entry = totals.get(key) || { tokens: 0, calls: 0 };
+        totals.set(key, { tokens: entry.tokens + row.tokens, calls: entry.calls + row.calls });
+      }
+    }
+    const peak = Math.max(1, ...[...totals.values()].map((entry) => entry.tokens));
+    const nodes = [document.createElement("span")];
+    for (let hour = 0; hour < 24; hour += 1) {
+      nodes.push(Dom.createElement("span", "", hour % 6 ? "" : String(hour)));
+    }
+    HourlyHeatmapView.weekdays.forEach((name, weekday) => {
+      nodes.push(Dom.createElement("span", "", "週" + name));
+      for (let hour = 0; hour < 24; hour += 1) {
+        const entry = totals.get(weekday * 24 + hour) || { tokens: 0, calls: 0 };
+        const cell = Dom.createElement("span", HeatScale.pickClass(entry.tokens, peak));
+        const amount =
+          this.formatter.formatTokens(entry.tokens) +
+          " token・" +
+          this.formatter.formatCount(entry.calls) +
+          " 次呼叫";
+        this.tooltip.bindTarget(cell, "週" + name + " " + hour + " 時　" + amount);
+        nodes.push(cell);
+      }
+    });
+    Dom.locate("hourly-heatmap").replaceChildren(...nodes);
+    Dom.renderScale(Dom.locate("hourly-scale"));
+  }
+}
+
+class StackedColumns {
+  constructor(model, palette, formatter, tooltip) {
+    this.model = model;
+    this.palette = palette;
+    this.formatter = formatter;
+    this.tooltip = tooltip;
+  }
+
+  renderLegend(container) {
+    const entries = this.model.models.map((name) => {
+      const entry = Dom.createElement("span");
+      entry.append(Dom.createSwatch(this.palette.getColor(name)), this.formatter.formatModel(name));
+      return entry;
+    });
+    container.replaceChildren(...entries);
+  }
+
+  createColumn(label, models, ceiling, highlighted) {
+    const column = Dom.createElement("div", "column");
+    const total = this.model.sumGroup(models);
+    const lines = [label + "　" + this.formatter.formatTokens(total) + " token"];
+    for (const name of this.model.models) {
+      const value = (models && models.get(name)) || 0;
+      if (value > 0) {
+        const dimmed = highlighted && highlighted !== name;
+        const segment = Dom.createElement("span", dimmed ? "segment dimmed" : "segment");
+        segment.style.height = (value / ceiling) * 92 + "%";
+        segment.style.background = this.palette.getColor(name);
+        column.append(segment);
+        lines.push(
+          this.formatter.formatModel(name) +
+            "　" +
+            this.formatter.formatTokens(value) +
+            "（" +
+            this.formatter.formatDecimal((value / total) * 100) +
+            "%）",
+        );
+      }
+    }
+    this.tooltip.bindTarget(column, lines.join("\n"));
+    return column;
+  }
+
+  renderTable(table, heading, keys, groups) {
+    const headings = [heading, ...this.model.models.map((name) => this.formatter.formatModel(name))];
+    const rows = keys.map((key) => [
+      key,
+      ...this.model.models.map((name) =>
+        this.formatter.formatTokens((groups.get(key) && groups.get(key).get(name)) || 0),
+      ),
+    ]);
+    Dom.renderTable(table, headings, rows);
+  }
+}
+
+class TrendView {
+  constructor(model, columns) {
+    this.model = model;
+    this.columns = columns;
+  }
+
+  renderView(filter) {
+    const groups = this.model.groupTokens(filter, (row) => row.day);
+    const peak = Math.max(1, ...this.model.days.map((day) => this.model.sumGroup(groups.get(day))));
+    this.columns.renderLegend(Dom.locate("trend-legend"));
+    const columns = this.model.days.map((day) => this.columns.createColumn(day, groups.get(day), peak, ""));
+    Dom.renderColumns(Dom.locate("trend"), columns);
+    Dom.renderAxis(Dom.locate("trend-axis"), this.model.days);
+    Dom.locate("trend-peak").textContent = this.model.days.length
+      ? "縱軸：token 數，最高 " + this.columns.formatter.formatTokens(peak)
+      : "";
+    this.columns.renderTable(Dom.locate("trend-table"), "日期", this.model.days, groups);
+  }
+}
+
+class ModelView {
+  constructor(model, palette, formatter, tooltip, columns) {
+    this.model = model;
+    this.palette = palette;
+    this.formatter = formatter;
+    this.tooltip = tooltip;
+    this.columns = columns;
+  }
+
+  renderView(filter) {
+    this.renderSummary(filter);
+    this.renderWeekly(filter);
+    this.renderRoles(filter);
+  }
+
+  renderSummary(filter) {
+    const estimated = new Set(this.model.report.estimatedModels);
+    const headings = ["模型", "輸入", "快取寫入", "快取讀取", "輸出", "API 等值", "呼叫", "使用期間"];
+    const rows = this.model.summarizeModels().map((summary) => {
+      const row = Dom.createRow([
+        this.formatter.formatModel(summary.model) + (estimated.has(summary.model) ? " *" : ""),
+        this.formatter.formatTokens(summary.input),
+        this.formatter.formatTokens(summary.cacheWrite),
+        this.formatter.formatTokens(summary.cacheRead),
+        this.formatter.formatTokens(summary.output),
+        this.formatter.formatMoney(summary.value),
+        this.formatter.formatCount(summary.calls),
+        summary.first ? summary.first + " ～ " + summary.last : "—",
+      ]);
+      row.firstChild.prepend(Dom.createSwatch(this.palette.getColor(summary.model)));
+      row.className = summary.model === filter ? "selected" : "";
+      return row;
+    });
+    Dom.locate("model-table").replaceChildren(Dom.createRow(headings, "th"), ...rows);
+    Dom.locate("estimated-note").textContent = estimated.size
+      ? "* 查不到牌價，以替代價估算：" + [...estimated].map((name) => this.formatter.formatModel(name)).join("、")
+      : "";
+  }
+
+  renderWeekly(filter) {
+    const groups = this.model.groupTokens("", (row) => Calendar.getWeekStart(row.day));
+    const weeks = [...groups.keys()].sort();
+    this.columns.renderLegend(Dom.locate("weekly-legend"));
+    Dom.locate("weekly").replaceChildren(
+      ...weeks.map((week) => {
+        const models = groups.get(week);
+        const ceiling = Math.max(1, this.model.sumGroup(models));
+        return this.columns.createColumn(week + " 起的一週", models, ceiling, filter);
+      }),
+    );
+    Dom.renderAxis(Dom.locate("weekly-axis"), weeks);
+    this.columns.renderTable(Dom.locate("weekly-table"), "週", weeks, groups);
+  }
+
+  renderRoles(filter) {
+    const roles = [
+      [AgentRole.MAIN, "主代理"],
+      [AgentRole.SUBAGENT, "子代理"],
+    ];
+    const groups = this.model.groupTokens(filter, (row) => row.role);
+    Dom.locate("roles").replaceChildren(...roles.map(([role, label]) => this.createRole(label, groups.get(role))));
+  }
+
+  createRole(label, models) {
+    const total = this.model.sumGroup(models);
+    const block = document.createElement("div");
+    const bar = Dom.createElement("div", "bar");
+    const shares = [];
+    for (const name of this.model.models) {
+      const value = (models && models.get(name)) || 0;
+      if (value > 0) {
+        const percent = this.formatter.formatDecimal((value / total) * 100) + "%";
+        const share = this.formatter.formatModel(name) + " " + percent;
+        const segment = document.createElement("span");
+        segment.style.flex = value / total + " 0 2px";
+        segment.style.background = this.palette.getColor(name);
+        this.tooltip.bindTarget(segment, label + "　" + share);
+        bar.append(segment);
+        shares.push(share);
+      }
+    }
+    const summary = shares.length
+      ? this.formatter.formatTokens(total) + " token：" + shares.join("、")
+      : "沒有資料";
+    block.append(Dom.createElement("strong", "", label), bar, Dom.createElement("p", "note", summary));
+    return block;
+  }
+}
+
+class ProjectView {
+  constructor(model, formatter) {
+    this.model = model;
+    this.formatter = formatter;
+  }
+
+  renderView() {
+    const projects = this.model.report.projects
+      .filter((project) => project.visibility !== Visibility.EXCLUDED)
+      .sort(
+        (a, b) =>
+          Number(a.visibility === Visibility.PRIVATE) - Number(b.visibility === Visibility.PRIVATE) ||
+          b.commits - a.commits,
+      );
+    Dom.locate("projects").replaceChildren(...projects.map((project) => this.createCard(project)));
+  }
+
+  createCard(project) {
+    const card = Dom.createElement("article", "card");
+    const title = Dom.createElement("h3");
+    title.append(this.createName(project));
+    const figures = Dom.createElement("div", "figures");
+    const entries = [
+      ["commit", this.formatter.formatCount(project.commits)],
+      ["新增行", "+" + this.formatter.formatTokens(project.addedLines)],
+      ["刪除行", "−" + this.formatter.formatTokens(project.removedLines)],
+    ];
+    if (project.visibility !== Visibility.PRIVATE || project.pullRequests.length) {
+      entries.push(["PR", this.formatter.formatCount(project.pullRequests.length)]);
+    }
+    for (const [label, value] of entries) {
+      const figure = document.createElement("div");
+      figure.append(Dom.createElement("strong", "", value), Dom.createElement("span", "", label));
+      figures.append(figure);
+    }
+    card.append(title, figures, this.createLanguages(project.languages));
+    if (project.pullRequests.length) {
+      card.append(this.createPullRequests(project.pullRequests));
+    }
+    return card;
+  }
+
+  createName(project) {
+    if (!project.remoteRepository) {
+      return document.createTextNode(project.name);
+    }
+    const address = project.remoteRepository.startsWith("https:")
+      ? project.remoteRepository
+      : "https://github.com/" + project.remoteRepository;
+    return this.createLink(address, project.name);
+  }
+
+  createLink(address, text) {
+    const link = Dom.createElement("a", "", text);
+    if (address.startsWith("https:")) {
+      link.href = address;
+      link.rel = "noopener noreferrer";
+      link.target = "_blank";
+    }
+    return link;
+  }
+
+  createLanguages(languages) {
+    const ranked = Object.entries(languages).sort((a, b) => b[1] - a[1]);
+    const total = ranked.reduce((sum, entry) => sum + entry[1], 0);
+    const shares = ranked
+      .slice(0, 4)
+      .map(([name, lines]) => name + " " + this.formatter.formatDecimal((lines / total) * 100) + "%");
+    return Dom.createElement("p", "note", total ? shares.join("・") : "");
+  }
+
+  createPullRequests(addresses) {
+    const details = document.createElement("details");
+    const list = document.createElement("ul");
+    for (const address of addresses) {
+      const item = document.createElement("li");
+      item.append(this.createLink(address, address.replace("https://github.com/", "")));
+      list.append(item);
+    }
+    details.append(Dom.createElement("summary", "", "PR 清單"), list);
+    return details;
+  }
+}
+
+class SwarmView {
+  constructor(model, formatter, tooltip) {
+    this.model = model;
+    this.formatter = formatter;
+    this.tooltip = tooltip;
+  }
+
+  renderView() {
+    const rows = new Map(this.model.report.dailySwarm.map((row) => [row.day, row]));
+    const peak = Math.max(1, ...this.model.report.dailySwarm.map((row) => row.peakParallel));
+    const columns = this.model.days.map((day) => {
+      const row = rows.get(day) || { peakParallel: 0, subagents: 0 };
+      const column = Dom.createElement("div", "column");
+      if (row.peakParallel > 0) {
+        const segment = Dom.createElement("span", "segment");
+        segment.style.height = (row.peakParallel / peak) * 100 + "%";
+        segment.style.background = "var(--accent)";
+        column.append(segment);
+      }
+      const text = [
+        day,
+        "同時最多 " + this.formatter.formatCount(row.peakParallel) + " 個",
+        "子代理 " + this.formatter.formatCount(row.subagents) + " 個",
+      ].join("\n");
+      this.tooltip.bindTarget(column, text);
+      return column;
+    });
+    Dom.renderColumns(Dom.locate("swarm"), columns);
+    Dom.renderAxis(Dom.locate("swarm-axis"), this.model.days);
+    Dom.locate("swarm-peak").textContent = this.model.days.length
+      ? "縱軸：同時執行的子代理數，最高 " + this.formatter.formatCount(peak)
+      : "";
+  }
+}
+
+class AchievementView {
+  constructor(model, formatter) {
+    this.model = model;
+    this.formatter = formatter;
+    this.kinds = {
+      [AchievementKind.BUSIEST_DAY]: ["最瘋的一天", (value) => this.formatter.formatTokens(value) + " token"],
+      [AchievementKind.LONGEST_STREAK]: ["最長連續天數", (value) => this.formatter.formatCount(value) + " 天"],
+      [AchievementKind.LONGEST_UNATTENDED]: [
+        "最長無人值守",
+        (value) => this.formatter.formatDecimal(value) + " 小時",
+      ],
+      [AchievementKind.PEAK_PARALLEL]: ["最多同時代理", (value) => this.formatter.formatCount(value) + " 個"],
+    };
+  }
+
+  describeAchievement(achievement) {
+    const [label, formatAmount] = this.kinds[achievement.kind];
+    return { label, amount: formatAmount(achievement.value), day: achievement.day };
+  }
+
+  renderView() {
+    const cards = this.model.report.achievements.map((achievement) => {
+      const described = this.describeAchievement(achievement);
+      const card = Dom.createElement("article", "card");
+      card.append(
+        Dom.createElement("span", "note", described.label),
+        Dom.createElement("strong", "big", described.amount),
+        Dom.createElement("span", "note", described.day || ""),
+      );
+      return card;
+    });
+    Dom.locate("achievements").replaceChildren(...cards);
+  }
+}
+
+class ShareCard {
+  constructor(model, formatter, achievements) {
+    this.model = model;
+    this.formatter = formatter;
+    this.achievements = achievements;
+  }
+
+  renderCanvas(filter) {
+    const report = this.model.report;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    const context = canvas.getContext("2d");
+    context.fillStyle = Theme.readColor("page");
+    context.fillRect(0, 0, 1200, 630);
+    const value = this.model.sumValue(filter);
+    const scope = filter ? this.formatter.formatModel(filter) : "全部模型";
+    this.renderText(context, "我拿 Claude 做了什麼・" + scope, { x: 60, y: 80, size: 30, color: Theme.readColor("muted") });
+    const headline =
+      this.formatter.formatMoney(report.monthlyFee) +
+      "/月 → 約 " +
+      this.formatter.formatMoney(value) +
+      " 的 API 用量";
+    this.renderText(context, headline, { x: 60, y: 160, size: 50, color: Theme.readColor("ink") });
+    const multiple = this.formatter.formatMultiple(value, report.periodFee) + " 倍（估算）";
+    this.renderText(context, multiple, { x: 60, y: 270, size: 90, color: Theme.readColor("highlight") });
+    this.renderFigures(context, filter);
+    this.renderBars(context, filter);
+    const period = this.model.days.length ? report.firstDay + " ～ " + report.lastDay : "尚無資料";
+    const caveat = filter ? "・commit、行數、PR 與成就不分模型" : "";
+    this.renderText(context, period + caveat, { x: 60, y: 600, size: 24, color: Theme.readColor("muted") });
+    return canvas;
+  }
+
+  renderText(context, text, style) {
+    context.font = "600 " + style.size + "px system-ui, 'Microsoft JhengHei', sans-serif";
+    context.fillStyle = style.color;
+    context.fillText(text, style.x, style.y, style.width || 1080);
+  }
+
+  renderFigures(context, filter) {
+    const figures = [
+      ["token", this.formatter.formatTokens(this.model.sumAllTokens(filter))],
+      ["commit", this.formatter.formatCount(this.model.sumProjects("commits"))],
+      ["新增行數", this.formatter.formatTokens(this.model.sumProjects("addedLines"))],
+      ["PR", this.formatter.formatCount(this.model.countPullRequests())],
+      ...this.model.report.achievements
+        .filter((achievement) => achievement.kind !== AchievementKind.BUSIEST_DAY)
+        .map((achievement) => this.achievements.describeAchievement(achievement))
+        .map((described) => [described.label, described.amount]),
+    ];
+    figures.forEach(([label, amount], index) => {
+      const x = 60 + (index % 4) * 275;
+      const y = 340 + Math.floor(index / 4) * 90;
+      this.renderText(context, amount, { x, y, size: 38, color: Theme.readColor("ink"), width: 250 });
+      this.renderText(context, label, { x, y: y + 30, size: 20, color: Theme.readColor("muted"), width: 250 });
+    });
+  }
+
+  renderBars(context, filter) {
+    const groups = this.model.groupTokens(filter, (row) => row.day);
+    const totals = this.model.days.map((day) => this.model.sumGroup(groups.get(day)));
+    const peak = Math.max(1, ...totals);
+    const step = 1080 / Math.max(1, totals.length);
+    context.fillStyle = Theme.readColor("accent");
+    totals.forEach((total, index) => {
+      const height = (total / peak) * 70;
+      context.fillRect(60 + index * step, 560 - height, Math.max(1, step - 2), height);
+    });
+  }
+
+  startDownload(filter) {
+    const link = document.createElement("a");
+    link.href = this.renderCanvas(filter).toDataURL("image/png");
+    link.download = "claude-usage.png";
+    link.click();
+  }
+}
+
+class LocalView {
+  constructor(model, formatter) {
+    this.model = model;
+    this.formatter = formatter;
+  }
+
+  renderView() {
+    if (this.model.report.variant !== Variant.LOCAL) {
+      return;
+    }
+    Dom.locate("local-section").hidden = false;
+    const visibility = {
+      [Visibility.PUBLIC]: "公開",
+      [Visibility.PRIVATE]: "私人",
+      [Visibility.EXCLUDED]: "排除",
+    };
+    Dom.renderTable(
+      Dom.locate("local-projects"),
+      ["專案", "分類", "Claude commit", "全部 commit", "新增行", "刪除行", "PR"],
+      this.model.report.projects.map((project) => [
+        project.name,
+        visibility[project.visibility],
+        this.formatter.formatCount(project.commits),
+        this.formatter.formatCount(project.allCommits),
+        this.formatter.formatCount(project.addedLines),
+        this.formatter.formatCount(project.removedLines),
+        this.formatter.formatCount(project.pullRequests.length),
+      ]),
+    );
+    Dom.renderTable(
+      Dom.locate("local-months"),
+      ["月份", "涵蓋天數", "訂閱費", "用量價值", "倍數"],
+      this.model.report.months.map((month) => [
+        month.month.slice(0, 7),
+        this.formatter.formatCount(month.days),
+        this.formatter.formatMoney(month.fee),
+        this.formatter.formatMoney(month.value),
+        this.formatter.formatMultiple(month.value, month.fee),
+      ]),
+    );
+  }
+}
+
+class Dashboard {
+  constructor(report) {
+    this.model = new ReportModel(report);
+    this.formatter = new Formatter();
+    this.palette = new Palette(this.model.models);
+    this.tooltip = new Tooltip(Dom.locate("tooltip"));
+    const shared = [this.model, this.palette, this.formatter, this.tooltip];
+    const columns = new StackedColumns(...shared);
+    this.achievements = new AchievementView(this.model, this.formatter);
+    this.filtered = [
+      new HeroView(this.model, this.formatter),
+      new SkylineView(...shared),
+      new DailyHeatmapView(this.model, this.formatter, this.tooltip),
+      new TrendView(this.model, columns),
+      new HourlyHeatmapView(this.model, this.formatter, this.tooltip),
+      new ModelView(...shared, columns),
+    ];
+    this.filter = "";
+  }
+
+  toggleSkin() {
+    const skin = document.documentElement.dataset.theme === Theme.LIGHT ? Theme.DARK : Theme.LIGHT;
+    Theme.saveSkin(skin);
+    Theme.applySkin(skin);
+    this.applyFilter(this.filter);
+  }
+
+  startDashboard() {
+    Theme.applySkin(Theme.loadSkin());
+    Dom.locate("theme-toggle").addEventListener("click", () => this.toggleSkin());
+    const options = [
+      { label: "全部", value: "" },
+      ...this.model.models.map((name) => ({
+        label: this.formatter.formatModel(name),
+        value: name,
+        color: this.palette.getColor(name),
+      })),
+    ];
+    const chips = new ChipGroup(Dom.locate("model-filter"), options, (value) => this.applyFilter(value));
+    chips.showSelection(this.filter);
+    this.applyFilter(this.filter);
+    new ProjectView(this.model, this.formatter).renderView();
+    new SwarmView(this.model, this.formatter, this.tooltip).renderView();
+    this.achievements.renderView();
+    new LocalView(this.model, this.formatter).renderView();
+    this.renderNotes();
+    const card = new ShareCard(this.model, this.formatter, this.achievements);
+    Dom.locate("download-card").addEventListener("click", () => card.startDownload(this.filter));
+  }
+
+  applyFilter(filter) {
+    this.filter = filter;
+    this.tooltip.hideTooltip();
+    for (const view of this.filtered) {
+      view.renderView(filter);
+    }
+  }
+
+  renderNotes() {
+    const report = this.model.report;
+    Dom.locate("empty-notice").hidden = this.model.days.length > 0;
+    const period = this.model.days.length ? report.firstDay + " ～ " + report.lastDay : "尚無資料";
+    Dom.locate("footer-period").textContent = "資料期間 " + period + "・更新於 " + report.generatedOn;
+    Dom.locate("footer-anonymous").textContent = report.containsAnonymousUsage
+      ? "價值數字、天際線、每日熱圖、趨勢、模型區、最瘋的一天與連續天數含匿名用量；星期×小時熱圖、子代理時間軸、無人值守與同時代理成就、commit、行數、PR 不含公司或客戶專案。"
+      : "";
+  }
+}
+
+new Dashboard(JSON.parse(Dom.locate("report-data").textContent)).startDashboard();
+
+</script>
+</body>
+</html>

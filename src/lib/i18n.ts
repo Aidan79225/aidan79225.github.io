@@ -21,8 +21,9 @@ export function currentLocale(astroLocale: string | undefined): Locale {
 
 // Prefix an internal path with the locale segment, so links rendered under
 // /en/ stay inside /en/ (every route exists there via the i18n fallback).
+// Absolute URLs point outside the route tree and are returned untouched.
 export function withLocale(locale: Locale, path: string): string {
-  return locale === 'en' ? `/en${path}` : path;
+  return locale === 'en' && path.startsWith('/') ? `/en${path}` : path;
 }
 
 // Prefix internal links inside rendered markdown HTML with /en. Post bodies
