@@ -84,6 +84,7 @@ Three-layer taxonomy:
 - `/rummikub-timer/` — board-game turn timer (with fullscreen)
 - `/lottery/` — reproducible parking-space lottery (seeded RNG + Excel export)
 - `/mbti96/` — 96-question MBTI quiz (standalone editorial design)
+- `/claude/` — Claude Code usage showcase (self-contained page in `public/claude/`, generated outside this repo)
 
 ## Writing posts
 
