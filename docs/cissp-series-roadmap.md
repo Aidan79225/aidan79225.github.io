@@ -96,10 +96,25 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 - **拆開的**:Ch 1 的威脅建模獨立成 #3,供應鏈風險獨立成 #18,因為對工程師的用處比原書篇幅大。Ch 2 的風險管理(#2)與人員安全(#19)是兩個讀者場景。
 - **合併的**:Ch 3 與 Ch 18(BCP / DRP)是同一條推理鏈的前後兩半(#15)。Ch 17 的事故應變與 Ch 19 的調查合成 #14,衝突點就在兩者之間。Ch 11 與 Ch 12 合成 #10,OSI 各層與協定名詞不逐一介紹。Ch 8 的安全模型(Bell-LaPadula、Biba)併進 #6,當成強制存取控制的例子。
-- **不單獨寫的**:Ch 10 實體安全(2027 大綱 3.8、3.9、7.14、7.15),對主要在雲上工作的軟體工程師用處較小;在 #11 的共同責任裡用一段交代。作者準備考試時仍要自己讀這一章(p.443–490)。
+- **不單獨寫的**:Ch 10 實體安全(3.8、3.9、7.14),對主要在雲上工作的軟體工程師用處較小;在 #11 的共同責任裡用一段交代。作者準備考試時仍要自己讀這一章(p.443–490)。
 - **往後排的**:法規(#20)容易過時,也最容易寫成條文摘要。
 
-`seriesOrder` = 寫作順序,不是書的章序。「2027 大綱」欄是照大綱文字與章名對的,**不是書上的官方對照表**;拿到書之後用書前的 objective map 核對。
+`seriesOrder` = 寫作順序,不是書的章序。「2027 大綱」欄的編號以 ISC2 的 2027 大綱 PDF 為準;「第 10 版」欄已用書前的 Objective Map(p.xlv–lix)核對。兩版大綱到小數第一位(例 3.5)的編號都一一對得上,差別在標題用字與底下的細項,所以書的對照可以直接沿用。
+
+**書上的對照(第 10 版 Objective Map,編號 → 章)**。動筆時查這裡,就知道要翻哪幾章:
+
+- **Domain 1**:1.1 → 19、1.2 → 1、1.3 → 1、1.4 → 4、1.5 → 19、1.6 → 1、1.7 → 3、1.8 → 2、1.9 → 2、1.10 → 1、1.11 → 1、1.12 → 2
+- **Domain 2**:2.1 → 5、2.2 → 5、2.3 → 16、2.4 → 5、2.5 → 5、2.6 → 5
+- **Domain 3**:3.1 → 1/8/9/16、3.2 → 8、3.3 → 8、3.4 → 8、3.5 → 6/7/9/16/20、3.6 → 6/7、3.7 → 7/14/21、3.8 → 10、3.9 → 10、3.10 → 8
+- **Domain 4**:4.1 → 11/12、4.2 → 11、4.3 → 12
+- **Domain 5**:5.1 → 13、5.2 → 13、5.3 → 13、5.4 → 14、5.5 → 13/14、5.6 → 14
+- **Domain 6**:6.1 → 15、6.2 → 15、6.3 → 15/18、6.4 → 15、6.5 → 15
+- **Domain 7**:7.1 → 19、7.2 → 17/21、7.3 → 16、7.4 → 16、7.5 → 16、7.6 → 17、7.7 → 11/17/21、7.8 → 16、7.9 → 16、7.10 → 18、7.11 → 18、7.12 → 18、7.13 → 3、7.14 → 10、7.15 → 16
+- **Domain 8**:8.1 → 20、8.2 → 15/20/21、8.3 → 20/21、8.4 → 16/20、8.5 → 20/21
+
+章節表只列該篇主要會用到的章,跨篇的細項不重複列(例如 3.5 的密碼系統歸 #7,3.7 的 pass the hash 與 Kerberos 在 Ch 14,用到時再翻)。
+
+容易找錯地方的四個:雲端與 serverless 在 Ch 16,不在 Ch 9;最小權限與職責分離在 Ch 16;SAST / DAST 在 Ch 15;人員安全(7.15,出差、脅迫)在 Ch 16,不在實體安全的 Ch 10。
 
 ★ = 投報率最高(2、3、6、8、14、15、16)。
 
@@ -110,31 +125,31 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 | 1 | `cissp-intro` | Ch 1 | 1.2、1.3、1.6 | 資安不是控制項清單:八個 domain 在回答什麼 | 機密性、完整性、可用性,加上真實性與不可否認性;三者會互相拉扯(加密弄丟金鑰就是可用性事故);八個 domain 畫成一張圖,並標出站內哪些文章已經站在上面;政策、標準、基線、指引、程序五層各管什麼;說清楚讀的是哪一版、為什麼不是考試攻略——接 [[fode-10]]、[[sre-intro]] | ⬜ |
 | 2 | `cissp-risk` | Ch 2 | 1.9 | 風險不是「會不會出事」,是「誰決定接受它」 | 資產、威脅、弱點、風險四個詞怎麼連起來;定性與定量(SLE × ARO = ALE),以及 ARO 估不準時定量還剩什麼用;四種處置:降低、轉移、避免、接受;**要破的迷思**:沒處理不等於接受,接受要有人簽名;剩餘風險;對照錯誤預算:可靠度的失敗是隨機的,攻擊者會挑弱的地方打——接 [[sre-slo]]、[[ai-responsibility-premium]]、[[pain-before-power]] | ⬜ ★ |
 | 3 | `cissp-threat-modeling` | Ch 1 | 1.10 | 威脅建模:在寫程式之前先當一次壞人 | 四步:畫資料流、標信任邊界、逐段問 STRIDE、排序;拿「留言下單」這條已公開的流程當案例從頭做一次(冒名、重放、惡意下單);**要破的迷思**:威脅建模是資安團隊的文件;產物:一頁可照抄的範本——接 [[rezero-comment-order]]、[[rezero-risk]]、[[rezero-payment]]、[[ooad-use-case]](extensions 是善意的例外,misuse case 是惡意的) | ⬜ ★ |
-| 4 | `cissp-asset-data` | Ch 5 | 2.1–2.6 | 先知道手上有什麼:資料分級與它的一生 | 沒有清冊就沒有保護;分級要少到有人會用;owner、controller、custodian、processor 各負什麼責任;三種狀態(靜態、傳輸中、使用中);保留與銷毀,資料殘留在備份與日誌裡怎麼辦;2027 新增資產保留與退役——接 [[fode-10]]、[[fode-6]]、[[medallion-architecture]] | ⬜ |
+| 4 | `cissp-asset-data` | Ch 5、Ch 16(2.3) | 2.1–2.6 | 先知道手上有什麼:資料分級與它的一生 | 沒有清冊就沒有保護;分級要少到有人會用;owner、controller、custodian、processor 各負什麼責任;三種狀態(靜態、傳輸中、使用中);保留與銷毀,資料殘留在備份與日誌裡怎麼辦;2027 新增資產保留與退役——接 [[fode-10]]、[[fode-6]]、[[medallion-architecture]] | ⬜ |
 
 ## 第二批 — 身分與密碼學:工程師每天碰的那一半
 
 | # | slug | 第 10 版 | 2027 大綱 | 標題(暫定) | 主題 | 狀態 |
 |---|---|---|---|---|---|---|
-| 5 | `cissp-authentication` | Ch 13 | 5.2、5.3、5.6 | 你怎麼證明你是你:身分驗證與聯合身分 | 識別、驗證、授權、歸責四步分開看;三種因素,以及兩個密碼不算雙因素;passkey 為什麼擋得住釣魚;SSO 與聯合身分把信任搬去哪裡、單點風險變成什麼;session 是驗證之後最常被忽略的一段——接 [[rezero-identity]]、[[k8s-rbac]] | ⬜ |
+| 5 | `cissp-authentication` | Ch 13、Ch 14(5.6) | 5.2、5.3、5.6 | 你怎麼證明你是你:身分驗證與聯合身分 | 識別、驗證、授權、歸責四步分開看;三種因素,以及兩個密碼不算雙因素;passkey 為什麼擋得住釣魚;SSO 與聯合身分把信任搬去哪裡、單點風險變成什麼;session 是驗證之後最常被忽略的一段——接 [[rezero-identity]]、[[k8s-rbac]] | ⬜ |
 | 6 | `cissp-access-control` | Ch 14、Ch 8(安全模型) | 5.4、3.2 | 誰有權決定誰能進:DAC、MAC、RBAC、ABAC | 用「決定權在誰手上」分類:擁有者、系統規則、角色、屬性;Bell-LaPadula 與 Biba 的規則方向剛好相反,因為一個護機密、一個護完整;RBAC 的角色爆炸與 ABAC 的難以稽核是同一筆帳的兩邊;決策點與執行點分開——接 [[k8s-rbac]]、[[rezero-permission]] | ⬜ ★ |
 | 7 | `cissp-crypto` | Ch 6、Ch 7 | 3.6、3.7 | 密碼學保證了什麼,又沒保證什麼 | 對稱、非對稱、雜湊、簽章各自給哪一種保證,做成一張對照圖;為什麼實務上都是混合使用;編碼、雜湊、加密三件事常被混用;密碼學安全的亂數;不要自己發明,大多數事故出在用法;後量子密碼只講「現在先收、以後再解」這個理由——接 [[k8s-config-secret]]、[[lottery]] | ⬜ |
-| 8 | `cissp-keys-pki` | Ch 7 | 3.6 | 難的不是加密,是管鑰匙 | 憑證鏈在解「這把公鑰是誰的」;金鑰的一生:產生、分發、保管、輪替、撤銷、銷毀;憑證過期是可用性事故;KMS 與 HSM 把問題換成什麼;檢查題:能不能在十分鐘內換掉任何一把金鑰——接 [[jenkins-credentials]](那題就是從這篇來的)、[[k8s-cluster-admin]] | ⬜ ★ |
+| 8 | `cissp-keys-pki` | Ch 6、Ch 7 | 3.6 | 難的不是加密,是管鑰匙 | 憑證鏈在解「這把公鑰是誰的」;金鑰的一生:產生、分發、保管、輪替、撤銷、銷毀;憑證過期是可用性事故;KMS 與 HSM 把問題換成什麼;檢查題:能不能在十分鐘內換掉任何一把金鑰——接 [[jenkins-credentials]](那題就是從這篇來的)、[[k8s-cluster-admin]] | ⬜ ★ |
 
 ## 第三批 — 架構與網路:把設計做成預設安全
 
 | # | slug | 第 10 版 | 2027 大綱 | 標題(暫定) | 主題 | 狀態 |
 |---|---|---|---|---|---|---|
-| 9 | `cissp-secure-design` | Ch 8、Ch 1 | 3.1、3.3、3.4 | 安全設計原則:壞掉的時候倒向哪一邊 | 最小權限、縱深防禦、職責分離、安全預設、保持簡單;重點放在 fail secure 與 fail open 的取捨(授權服務掛了,放行還是全擋);縱深防禦的檢查法:兩層會不會因為同一個原因一起失效——接 [[sre-cascading-failures]]、[[ooad-contracts]]、[[sre-automation-release]] | ⬜ |
+| 9 | `cissp-secure-design` | Ch 8、Ch 1、Ch 16(最小權限、職責分離) | 3.1、3.3、3.4 | 安全設計原則:壞掉的時候倒向哪一邊 | 最小權限、縱深防禦、職責分離、安全預設、保持簡單;重點放在 fail secure 與 fail open 的取捨(授權服務掛了,放行還是全擋);縱深防禦的檢查法:兩層會不會因為同一個原因一起失效——接 [[sre-cascading-failures]]、[[ooad-contracts]]、[[sre-automation-release]] | ⬜ |
 | 10 | `cissp-network` | Ch 11、Ch 12 | 4.1–4.3 | 內網不等於安全:分段與零信任 | 邊界模型預設裡面的人可信,所以一台淪陷就全開;南北向與東西向;分段、微分段;零信任反對的是「用位置換信任」;傳輸加密保護哪一段、不保護哪一段——接 [[k8s-networkpolicy-cni]]、[[k8s-ingress-dns]]、[[k8s-service]] | ⬜ |
-| 11 | `cissp-cloud-shared` | Ch 9 | 3.5 | 雲端的共同責任:哪一段是你的 | IaaS、PaaS、SaaS、FaaS 的責任線怎麼移動;線移動了,資料與身分永遠是你的;容器與 VM 的隔離強度不同;設定錯誤為什麼比零日漏洞常見(數據待查,查不到就拿掉這句);實體安全一段帶過——接 [[iac-platforms]]、[[infra-k8s]]、[[rezero-ops]] | ⬜ |
+| 11 | `cissp-cloud-shared` | Ch 9、Ch 16(雲端與 serverless) | 3.5 | 雲端的共同責任:哪一段是你的 | IaaS、PaaS、SaaS、FaaS 的責任線怎麼移動;線移動了,資料與身分永遠是你的;容器與 VM 的隔離強度不同;設定錯誤為什麼比零日漏洞常見(數據待查,查不到就拿掉這句);實體安全一段帶過——接 [[iac-platforms]]、[[infra-k8s]]、[[rezero-ops]] | ⬜ |
 
 ## 第四批 — 維運:假設它會失效
 
 | # | slug | 第 10 版 | 2027 大綱 | 標題(暫定) | 主題 | 狀態 |
 |---|---|---|---|---|---|---|
 | 12 | `cissp-assessment` | Ch 15 | 6.1–6.5 | 掃描、滲透測試、稽核:三種問法 | 弱點掃描問「有沒有已知的洞」,滲透測試問「串起來進不進得去」,稽核問「有沒有照自己說的做」;結果太多時怎麼排序(CVSS 是嚴重度,不是風險);例外要有期限與負責人——接 [[iac-test-deliver]]、[[sre-testing]]、[[ai-guardrails]] | ⬜ |
-| 13 | `cissp-secops` | Ch 16、Ch 17(日誌與監控) | 7.2–7.5、7.7–7.9 | 日常維運就是防線:修補、基線、日誌 | 修補的真正成本是不敢更新;設定飄移是安全問題;特權帳號的管理;安全日誌要記什麼、誰能刪、誰在看;SIEM、SOAR、EDR、XDR 用一張圖說明各站在哪;告警疲勞——接 [[iac-servers]]、[[obs-logs-loki]]、[[obs-alerting]]、[[sre-toil]]、[[sre-automation-release]] | ⬜ |
+| 13 | `cissp-secops` | Ch 16、Ch 17(日誌與監控)、Ch 11(防火牆)、Ch 21(UEBA、惡意程式防護) | 7.2–7.5、7.7–7.9 | 日常維運就是防線:修補、基線、日誌 | 修補的真正成本是不敢更新;設定飄移是安全問題;特權帳號的管理;安全日誌要記什麼、誰能刪、誰在看;SIEM、SOAR、EDR、XDR 用一張圖說明各站在哪;告警疲勞——接 [[iac-servers]]、[[obs-logs-loki]]、[[obs-alerting]]、[[sre-toil]]、[[sre-automation-release]] | ⬜ |
 | 14 | `cissp-incident` | Ch 17、Ch 19(調查) | 7.1、7.6 | 資安事故不是當機:對手還在裡面 | 與 SRE 事故的三個差別:對手會反應、證據不能毀、通報可能有法定義務;偵測、應變、減緩、通報、復原、矯正、檢討七步;**核心衝突**:重啟與重建是 SRE 的本能,卻會毀掉記憶體裡的證據;先隔離再決定;證據保管鏈;外洩時先換金鑰——接 [[sre-incident-response]]、[[sre-postmortem]]、[[jenkins-credentials]]、[[ai-incident-clock]] | ⬜ ★ |
 | 15 | `cissp-bcp-dr` | Ch 3、Ch 18 | 1.7、7.10–7.13 | 備援要做到哪裡:從營運衝擊往回推 | BCP 顧的是業務、DRP 顧的是系統;先做營運衝擊分析,得出 MTD,再定 RTO 與 RPO,最後才選冷、暖、熱備援;順序反過來就會買錯;五種演練由輕到重;勒索軟體讓備份本身變成目標,所以要不可變備份——接 [[sre-data-pipelines]]、[[k8s-cluster-admin]]、[[redis-persistence]]、[[iac-principles]] | ⬜ ★ |
 
@@ -142,10 +157,10 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 | # | slug | 第 10 版 | 2027 大綱 | 標題(暫定) | 主題 | 狀態 |
 |---|---|---|---|---|---|---|
-| 16 | `cissp-sdlc` | Ch 20 | 8.1–8.3、3.10 | 把安全放進開發流程,而不是上線前那一關 | 每個階段該問的一題(需求、設計、實作、測試、部署、退役);SAST、DAST、SCA 各看得到什麼、看不到什麼;shift left 的反效果:把一堆警告丟給開發者;誤報率決定關卡活不活得下去;SSDF 只當檢查表——接 [[jenkins-multibranch]]、[[sre-production-readiness]]、[[ai-review-craft]]、[[pain-before-power]] | ⬜ ★ |
-| 17 | `cissp-app-attacks` | Ch 21 | 8.5、3.7 | 注入類攻擊只有一個根:資料被當成指令 | SQL injection、XSS、command injection、prompt injection 用同一張圖講;解法是把資料與指令分開,不是過濾字元;競態條件(TOCTOU)接回已寫過的 check-then-act;惡意程式的分類只留一段——接 [[ooad-contracts]]、[[rezero-inventory]]、[[redis-distributed-lock]] | ⬜ |
-| 18 | `cissp-supply-chain` | Ch 1、Ch 20(外購軟體) | 1.11、8.4 | 你信任的比你寫的多:軟體供應鏈 | 一個專案裡自己寫的程式碼佔多少(**動筆時拿本站的 `package-lock.json` 實際數一次**);鎖版本、驗來源、SBOM 各擋哪一種攻擊;建置環境也是攻擊面;AI 產生的程式碼與 AI 推薦的套件算哪一種供應商——接 [[jenkins-shared-library]]、[[jenkins-workspace-artifact]]、[[k8s-packaging]]、[[responsibility-funnel]] | ⬜ |
-| 19 | `cissp-people` | Ch 2(人員)、Ch 13(佈建) | 1.8、1.12、5.1、5.5 | 離職那天,帳號呢:人員安全與權限的生命週期 | 到職、轉調、離職三個時點,轉調最容易漏(權限只加不減);定期權限覆核怎麼做才不是蓋章;職責分離在四個人的團隊做不到時的替代控制;外包邊界;意識訓練怎麼量——接 [[rezero-permission]]、[[rezero-team]]、[[btl-9]] | ⬜ |
+| 16 | `cissp-sdlc` | Ch 20、Ch 15(SAST / DAST)、Ch 21(8.3)、Ch 8(3.10) | 8.1–8.3、3.10 | 把安全放進開發流程,而不是上線前那一關 | 每個階段該問的一題(需求、設計、實作、測試、部署、退役);SAST、DAST、SCA 各看得到什麼、看不到什麼;shift left 的反效果:把一堆警告丟給開發者;誤報率決定關卡活不活得下去;SSDF 只當檢查表——接 [[jenkins-multibranch]]、[[sre-production-readiness]]、[[ai-review-craft]]、[[pain-before-power]] | ⬜ ★ |
+| 17 | `cissp-app-attacks` | Ch 21、Ch 20(安全程式碼、API) | 8.5、3.7 | 注入類攻擊只有一個根:資料被當成指令 | SQL injection、XSS、command injection、prompt injection 用同一張圖講;解法是把資料與指令分開,不是過濾字元;競態條件(TOCTOU)接回已寫過的 check-then-act;惡意程式的分類只留一段——接 [[ooad-contracts]]、[[rezero-inventory]]、[[redis-distributed-lock]] | ⬜ |
+| 18 | `cissp-supply-chain` | Ch 1、Ch 20(外購軟體)、Ch 16(代管與雲端服務) | 1.11、8.4 | 你信任的比你寫的多:軟體供應鏈 | 一個專案裡自己寫的程式碼佔多少(**動筆時拿本站的 `package-lock.json` 實際數一次**);鎖版本、驗來源、SBOM 各擋哪一種攻擊;建置環境也是攻擊面;AI 產生的程式碼與 AI 推薦的套件算哪一種供應商——接 [[jenkins-shared-library]]、[[jenkins-workspace-artifact]]、[[k8s-packaging]]、[[responsibility-funnel]] | ⬜ |
+| 19 | `cissp-people` | Ch 2(人員)、Ch 13(佈建)、Ch 14(提權)、Ch 16(7.15) | 1.8、1.12、5.1、5.5、7.15 | 離職那天,帳號呢:人員安全與權限的生命週期 | 到職、轉調、離職三個時點,轉調最容易漏(權限只加不減);定期權限覆核怎麼做才不是蓋章;職責分離在四個人的團隊做不到時的替代控制;外包邊界;意識訓練怎麼量;出差與脅迫情境一段帶過——接 [[rezero-permission]]、[[rezero-team]]、[[btl-9]] | ⬜ |
 | 20 | `cissp-law-ethics` | Ch 4、Ch 19(倫理) | 1.1、1.4、1.5 | 法規與倫理:工程師該知道到哪裡 | 合規是底線,不是安全;due care 與 due diligence;書裡的美國法只講分類方式;台灣《個人資料保護法》另查條文;授權條款也是合規;ISC2 倫理守則與 AI 倫理;**系列收尾**:回到 #1 那張圖,標出作者真的改了哪些做法——接 [[fode-10]]、[[ai-responsibility-premium]] | ⬜ |
 
 **供給紀律**:第一批四篇加上 #6、#8、#14、#15、#16 是骨幹,先寫完這九篇再評估後面。寫作跟不上就優先併篇:#7 併入 #8、#12 併入 #16、#20 併入 #1。
@@ -235,7 +250,7 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 | 政策決策點 / 政策執行點 | policy decision point / policy enforcement point | 大綱 5.4 |
 | 最小權限 | least privilege | 大綱 3.1 |
 | 縱深防禦 | defense in depth | 大綱 3.1;[[fode-10]] 已用;SRE 系列寫「深度防禦」,**待統一** |
-| 職責分離 | separation of duties (SoD) | 大綱 3.1;ooad 系列的「責任」是 responsibility,不是同一個詞 |
+| 職責分離 | segregation of duties / separation of duties (SoD) | 第 10 版(3.1.6)用 segregation,2027 大綱改用 separation;英文版文章用 separation;ooad 系列的「責任」是 responsibility,不是同一個詞 |
 | 安全預設 | secure defaults | 大綱 3.1 |
 | 失效時關閉 / 失效時放行 | fail securely / fail open | fail securely 見大綱 3.1;fail open 待核對 |
 | 零信任 | Zero Trust | 大綱 3.1 |
@@ -248,7 +263,7 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 | 微分段 | micro-segmentation | 大綱 4.1 |
 | 南北向 / 東西向流量 | north-south / east-west traffic | 大綱 4.1 |
 | 弱點評估 / 滲透測試 | vulnerability assessment / penetration testing | 大綱 6.2 |
-| 負責任揭露 | responsible disclosure | 大綱 6.4 |
+| 負責任揭露 | responsible disclosure | 2027 大綱 6.4;第 10 版(6.4.3)用 ethical disclosure |
 | 證據保管鏈 | chain of custody | 待核對 |
 | 數位鑑識 | digital forensics | 大綱 7.1;不寫「取證」 |
 | 營運衝擊分析 | business impact analysis (BIA) | 大綱 1.7 |
@@ -267,6 +282,7 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 **已核對(2027-01-02)**:
 
+- 第 10 版 Objective Map,p.xlv–lix,作者拍的 15 頁照片,完整無缺頁。
 - ISC2,*CISSP Certification Exam Outline* 頁面:現行大綱 2024-04-15 生效、八個 domain 與權重、新大綱 2027-04-15 生效的公告。<https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline>
 - ISC2,2027 版大綱 PDF(英文,15 頁,檔尾標 09/26),從上面那頁連過去:新權重、全部 objective 編號、考試形式(CAT、3 小時、100–150 題、700/1000)。**本檔的「2027 大綱」欄以這份為準。**
 - ISC2 Insights,*2027 CISSP Exam Outline Update*(2026-11-24):兩版差異。<https://www.isc2.org/insights/2026/11/cissp-exam-outline-update>
@@ -277,7 +293,7 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 - 第 10 版的作者與年份,以手上那本的版權頁為準。
 - 第 11 版目次還沒公開。這個系列不讀第 11 版,只在 #1 提一句有新版;零售通路 Target 寫 2027-03-09 上市,Wiley 只寫 3 月。
-- 書上的 objective map,用來核對章節表的對應欄。
+- 2027 大綱新增的細項(OT、HSM、CNAPP、AI 威脅、SOAR、EDR / XDR、SSDF、FaaS 等)沒有列在第 10 版的 Objective Map 裡。**沒列不等於書裡沒寫**,動筆時查索引再下結論。
 - 有沒有繁體中文考試:大綱頁的語言只寫 Chinese,PDF 的 CAT 說明寫 Simplified Chinese,沒有提到繁體。
 
 **動筆時再查的一手資料(還沒讀,不能當已引用)**:NIST SP 800-30(風險評估)、800-61(事故應變)、800-207(零信任)、800-218(SSDF)、OWASP Top 10、Shostack *Threat Modeling*、全國法規資料庫的《個人資料保護法》。引用前確認最新修訂版次。
@@ -317,6 +333,7 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 ## 修訂紀錄
 
+- **2027-01-02(Objective Map 核對)**:用作者拍的書前對照表核對章節表。**先前記的有誤,已更正**:7.15 不屬於實體安全(Ch 10),書放在 Ch 16,改歸 #19;#11 的雲端內容主要在 Ch 16。另外補上 #4、#5、#8、#9、#13、#16–#19 漏列的章。篇目與順序沒有動。
 - **2027-01-02(考試時間)**:作者打算在 2027-04-15 之前考,準備用 2024 大綱。文章的對照欄、篇目與順序沒有動。
 - **2027-01-02(目次核對與動機)**:作者提供第 10 版目次照片,21 章章名全部核對一致。作者說明讀這本書是想考 CISSP,記進〈作者口述〉;系列定位與篇目沒有動。objective map 還沒核對,考試日期待問。
 - **2027-01-02(顏色與層級定案)**:作者確認關聯圖與 SRE 共用 `rose`、/start/ 放「橫切」層。規劃階段的五題都定案,實際登記仍等第一篇發布。
