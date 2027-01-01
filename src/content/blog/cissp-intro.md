@@ -10,11 +10,13 @@ tags:
 series: "CISSP 讀書筆記"
 seriesOrder: 1
 comments: true
-draft: true
+draft: false
 ---
-我想去考 CISSP。AI 時代,我覺得資安證照更重要了。
+我想去考 CISSP。AI 時代,我覺得資安證照更重要了,理由有三個:
 
-**〔待作者補:為什麼更重要?一兩句,發布前拿掉這行〕**
+- **寫程式變便宜了**,值錢的變成判斷「該不該這樣做」。
+- **攻擊也變便宜了**,懂防守的人更缺。
+- **AI 給得出答案,但出事要有人負責**,證照是在證明你擔得起。
 
 這個系列是準備過程的讀書筆記,讀的是*ISC2 CISSP Certified Information Systems Security Professional Official Study Guide* 第 10 版。它不是考試攻略,不整理考點,也不放題目。要留下來的是另一種東西:一個寫後端的人讀完之後,對手上的系統會多問哪幾個問題。
 

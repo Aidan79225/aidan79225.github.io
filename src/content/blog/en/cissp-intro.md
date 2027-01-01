@@ -10,12 +10,14 @@ tags:
 series: "CISSP — Reading Notes"
 seriesOrder: 1
 comments: true
-draft: true
+draft: false
 translationOf: cissp-intro
 ---
-I want to sit the CISSP. In the AI era, I think security certifications matter more than they used to.
+I want to sit the CISSP. In the AI era, I think security certifications matter more than they used to, for three reasons:
 
-**[Author to fill in: why do they matter more? One or two sentences; remove this line before publishing]**
+- **Writing code got cheap.** What's worth money now is judging whether it should be done that way at all.
+- **Attacking got cheap too**, so people who understand defence are in even shorter supply.
+- **AI can give you the answer, but someone has to answer for it when things go wrong.** A certification is how you show you can carry that.
 
 This series is the reading notes from that preparation. The book is the *ISC2 CISSP Certified Information Systems Security Professional Official Study Guide*, 10th edition. This isn't an exam guide: no lists of what's likely to come up, no practice questions. What it's meant to keep is something else — once a backend engineer has read this book, which extra questions do they ask about the systems they already run?
 

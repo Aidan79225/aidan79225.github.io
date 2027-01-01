@@ -135,6 +135,14 @@ export const seriesList: SeriesInfo[] = [
     color: 'var(--hue-pink)',
   },
   {
+    slug: 'cissp',
+    name: 'CISSP 讀書筆記',
+    enName: 'CISSP — Reading Notes',
+    blurb: '讀 CISSP 官方指南第 10 版:資安不是控制項清單,是一連串決定。每一道控制都問三件事——保護什麼、擋的是誰、失效的時候誰會知道。',
+    enBlurb: "Reading the CISSP official study guide, 10th edition: security isn't a list of controls, it's a chain of decisions. Three questions for every control — what does it protect, who does it stop, and who finds out when it fails?",
+    color: 'var(--hue-pink)',
+  },
+  {
     slug: 'obs',
     name: 'Grafana LGTM 可觀測性',
     enName: 'Observability with the Grafana LGTM Stack',

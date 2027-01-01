@@ -65,12 +65,13 @@ const layers = [
   {
     tag: '橫切 · Cross-cutting',
     color: 'var(--hue-pink)',
-    title: '可靠度與可觀測性:貫穿每一層',
+    title: '可靠度、可觀測性與資安:貫穿每一層',
     blurb:
-      '這一層橫切全部——資料要正確、服務要不掛、變更要安全,而這一切的前提是「看得見」。SRE 講的是可靠度的觀念與文化(為什麼);Grafana LGTM 這套可觀測性工具講的是怎麼把它變成真的儀表板、告警與 SLO(怎麼做)。這也是我現在身兼 DE team EM 與 SRE、最花心力的一塊。',
+      '這一層橫切全部——資料要正確、服務要不掛、變更要安全,而這一切的前提是「看得見」。SRE 講的是可靠度的觀念與文化(為什麼);Grafana LGTM 這套可觀測性工具講的是怎麼把它變成真的儀表板、告警與 SLO(怎麼做)。這也是我現在身兼 DE team EM 與 SRE、最花心力的一塊。資安也站在這一層:CISSP 讀書筆記對每一道控制問同樣三件事——保護什麼、擋的是誰、失效的時候誰會知道。',
     groups: [
       sGroup('sre', '可靠度的觀念與文化 · '),
       sGroup('obs', '可觀測性工具:LGTM 全家桶 · '),
+      sGroup('cissp', '資安的決定與取捨 · '),
     ],
   },
   {
@@ -101,7 +102,7 @@ const layers = [
 ---
 <BaseLayout
   title="Start Here"
-  description="從這裡開始 —— 借用 Clean Architecture 的分層來組織這個部落格:核心觀念(SQL、資料工程、DDIA)在內、最穩定;基礎設施工具(Redis、Kafka、Spark、Airflow、Kubernetes,以及從 infra 角度看它們)在外、最具體;SRE 可靠度與 Grafana LGTM 可觀測性橫切每一層,技術領導在技術之外。"
+  description="從這裡開始 —— 借用 Clean Architecture 的分層來組織這個部落格:核心觀念(SQL、資料工程、DDIA)在內、最穩定;基礎設施工具(Redis、Kafka、Spark、Airflow、Kubernetes,以及從 infra 角度看它們)在外、最具體;SRE 可靠度與 Grafana LGTM 可觀測性、CISSP 資安橫切每一層,技術領導在技術之外。"
 >
   <h1 class="text-3xl font-bold mb-2">從這裡開始</h1>
   <p class="text-muted mb-6">

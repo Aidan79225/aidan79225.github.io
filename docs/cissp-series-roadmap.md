@@ -122,7 +122,7 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 | # | slug | 第 10 版 | 2027 大綱 | 標題(暫定) | 主題 | 狀態 |
 |---|---|---|---|---|---|---|
-| 1 | `cissp-intro` | Ch 1 | 1.2、1.3、1.6 | 資安不是控制項清單:八個 domain 在回答什麼 | 機密性、完整性、可用性,加上真實性與不可否認性;三者會互相拉扯(加密弄丟金鑰就是可用性事故);八個 domain 畫成一張圖,並標出站內哪些文章已經站在上面;政策、標準、基線、指引、程序五層各管什麼;說清楚讀的是哪一版、為什麼不是考試攻略——接 [[fode-10]]、[[sre-intro]] | 🚧 |
+| 1 | `cissp-intro` | Ch 1 | 1.2、1.3、1.6 | 資安不是控制項清單:八個 domain 在回答什麼 | 機密性、完整性、可用性,加上真實性與不可否認性;三者會互相拉扯(加密弄丟金鑰就是可用性事故);八個 domain 畫成一張圖,並標出站內哪些文章已經站在上面;政策、標準、基線、指引、程序五層各管什麼;說清楚讀的是哪一版、為什麼不是考試攻略——接 [[fode-10]]、[[sre-intro]] | ✅ 已發布 |
 | 2 | `cissp-risk` | Ch 2 | 1.9 | 風險不是「會不會出事」,是「誰決定接受它」 | 資產、威脅、弱點、風險四個詞怎麼連起來;定性與定量(SLE × ARO = ALE),以及 ARO 估不準時定量還剩什麼用;四種處置:降低、轉移、避免、接受;**要破的迷思**:沒處理不等於接受,接受要有人簽名;剩餘風險;對照錯誤預算:可靠度的失敗是隨機的,攻擊者會挑弱的地方打——接 [[sre-slo]]、[[ai-responsibility-premium]]、[[pain-before-power]] | ⬜ ★ |
 | 3 | `cissp-threat-modeling` | Ch 1 | 1.10 | 威脅建模:在寫程式之前先當一次壞人 | 四步:畫資料流、標信任邊界、逐段問 STRIDE、排序;拿「留言下單」這條已公開的流程當案例從頭做一次(冒名、重放、惡意下單);**要破的迷思**:威脅建模是資安團隊的文件;產物:一頁可照抄的範本——接 [[rezero-comment-order]]、[[rezero-risk]]、[[rezero-payment]]、[[ooad-use-case]](extensions 是善意的例外,misuse case 是惡意的) | ⬜ ★ |
 | 4 | `cissp-asset-data` | Ch 5、Ch 16(2.3) | 2.1–2.6 | 先知道手上有什麼:資料分級與它的一生 | 沒有清冊就沒有保護;分級要少到有人會用;owner、controller、custodian、processor 各負什麼責任;三種狀態(靜態、傳輸中、使用中);保留與銷毀,資料殘留在備份與日誌裡怎麼辦;2027 新增資產保留與退役——接 [[fode-10]]、[[fode-6]]、[[medallion-architecture]] | ⬜ |
@@ -200,6 +200,8 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 - **2027-01-02,為什麼讀 CISSP**(原話):「我想去考 ai era感覺資安證照更加重要了」。這是 #1 開場的事實依據。系列仍然是工程師讀書筆記(同日稍早確認),考試是作者讀這本書的動機,不是文章的內容。
 - **2027-01-02,什麼時候考**:「4/15 之前」。所以作者準備考試用的是**現行的 2024 大綱**,與第 10 版一致。章節表仍對照 2027 大綱,因為文章在 4/15 之後還會被讀;兩者用途不同,別混用。日期先不寫進文章。
+- **2027-01-02,為什麼 AI 時代證照更重要**:AI 擬了三個方向(寫程式變便宜、攻擊變便宜、出事要有人負責),作者回「三點都對」,三點都寫進 #1 開場。
+- **2027-01-02,先發布再校稿**:作者要在站上讀並校稿。#1 發布時**還沒有跟第 10 版 Ch 1 的內文對過**,作者讀完 Ch 1 後要回頭核對五種文件的定義。
 - **2027-01-02,直播電商當年有沒有「誰看過成本」的存取紀錄**:「當年沒有」。#1 示範段第三格「失效時誰會知道」是空的,以此為據;#6、#13 談存取紀錄時也可以用。
 
 ## 待補的訪談題(動筆前一次問完)
@@ -310,16 +312,16 @@ ISC2 自己點名的新增內容:AI 倫理、對抗式 AI 與模型下毒、後�
 
 ## 開新系列的落地檢查清單
 
-**第一篇發布時同一批做,這次都還沒做。** `series.ts` 一登記,/start/ 的系列 chip 就會出現,所以不能提早。
+**第一篇發布時同一批做(2027-01-02 完成)。** `series.ts` 一登記,/start/ 的系列 chip 就會出現,所以不能提早。
 
 1. ✅ 作者確認版本、目標、系列名、顏色與層級(2027-01-02)。
-2. ⬜ `src/data/series.ts`:`{ slug: 'cissp', name, enName, blurb, enBlurb, color: 'var(--hue-pink)' }`(橫切層的顏色)。
-3. ⬜ `src/components/Graph.jsx`:`SERIES` 加一列,標籤 `CISSP`,顏色 `rose`,並寫註解說明與 SRE 共用的理由。
-4. ⬜ `src/pages/start.astro` 與 `src/pages/en/start.astro`:兩個檔都加 `sGroup('cissp', …)`,該層的標題與 blurb 一起改。
-5. ⬜ `docs/en-translation-glossary.md` A 區補一列,與 `enName` 一致。
-6. ⬜ 分享圖只產這篇的:`node scripts/gen-og.mjs cissp-intro en/cissp-intro`(英文版還沒有就只產中文)。
-7. ⬜ 本檔 #1 的狀態改 `✅ 已發布`。
-8. ⬜ `npm test`、`npm run build`,並在 dev server 看 /start/、關聯圖與文章頁。
+2. ✅ `src/data/series.ts`:`{ slug: 'cissp', name, enName, blurb, enBlurb, color: 'var(--hue-pink)' }`(橫切層的顏色)。
+3. ✅ `src/components/Graph.jsx`:`SERIES` 加一列,標籤 `CISSP`,顏色 `rose`,並寫註解說明與 SRE 共用的理由。
+4. ✅ `src/pages/start.astro` 與 `src/pages/en/start.astro`:兩個檔都加 `sGroup('cissp', …)`,該層的標題與 blurb 一起改。
+5. ✅ `docs/en-translation-glossary.md` A 區補一列,與 `enName` 一致。
+6. ✅ 分享圖只產這篇的:`node scripts/gen-og.mjs cissp-intro en/cissp-intro`(英文版還沒有就只產中文)。
+7. ✅ 本檔 #1 的狀態改 `✅ 已發布`。
+8. ✅ `npm test`、`npm run build`,並在 dev server 看 /start/、關聯圖與文章頁。
 
 ## 寫每篇時的慣例
 
