@@ -72,12 +72,13 @@ const layers = [
   {
     tag: 'Cross-cutting',
     color: 'var(--hue-pink)',
-    title: 'Reliability and observability: across every layer',
+    title: 'Reliability, observability and security: across every layer',
     blurb:
-      "This layer cuts across everything — data has to be correct, services have to stay up, changes have to be safe, and all of that presupposes being able to see. SRE covers the concepts and culture of reliability (the why); the Grafana LGTM stack covers turning it into real dashboards, alerts and SLOs (the how). It's also where I spend the most effort now, as the DE team's EM and its SRE at once.",
+      "This layer cuts across everything — data has to be correct, services have to stay up, changes have to be safe, and all of that presupposes being able to see. SRE covers the concepts and culture of reliability (the why); the Grafana LGTM stack covers turning it into real dashboards, alerts and SLOs (the how). It's also where I spend the most effort now, as the DE team's EM and its SRE at once. Security sits in this layer too: the CISSP reading notes ask every control the same three questions — what does it protect, who does it stop, and who finds out when it fails?",
     groups: [
       sGroup('sre', 'Concepts and culture of reliability · '),
       sGroup('obs', 'Observability tooling: the LGTM stack · '),
+      sGroup('cissp', 'Security decisions and trade-offs · '),
     ],
   },
   {
@@ -115,7 +116,7 @@ const alternates = [
 ---
 <BaseLayout
   title="Start Here"
-  description="Start here — this blog organised by Clean Architecture's layers: core concepts (SQL, data engineering, DDIA) inside and most stable; infrastructure tools (Redis, Kafka, Spark, Airflow, Kubernetes, and an infra view of them) outside and most concrete; SRE reliability and Grafana LGTM observability cutting across every layer; tech leadership beyond the technology."
+  description="Start here — this blog organised by Clean Architecture's layers: core concepts (SQL, data engineering, DDIA) inside and most stable; infrastructure tools (Redis, Kafka, Spark, Airflow, Kubernetes, and an infra view of them) outside and most concrete; SRE reliability, Grafana LGTM observability and CISSP security cutting across every layer; tech leadership beyond the technology."
   locale="en"
   alternates={alternates}
 >

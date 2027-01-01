@@ -20,6 +20,8 @@ const SERIES = [
   ['Redis 學習筆記', 'red', 'Redis'],
   ['從 Infra 角度看資料工具', 'teal', 'Infra'],
   ['Google SRE 讀書筆記', 'rose', 'SRE'],
+  // 與 Google SRE 共用 rose:同一層(橫切)的兩本書,靠標籤區分
+  ['CISSP 讀書筆記', 'rose', 'CISSP'],
   ['Grafana LGTM 可觀測性', 'magenta', 'LGTM'],
   ['Re:從零開始做直播代購電商平台', 'lime', 'Re:0'],
   ['成為 Tech Leader 讀書筆記', 'pink', 'Tech Leader'],
