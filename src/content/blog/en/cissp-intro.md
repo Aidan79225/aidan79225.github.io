@@ -122,7 +122,7 @@ Try it on a control that really existed. In [[rezero-permission|the permission s
 
 - **What does it protect?** The confidentiality of supplier cost. This box had a clear answer back then: it was the most expensive information in the whole system.
 - **Who does it stop?** Internal staff whose work doesn't need cost, plus contractors. Contractors could see the code, but couldn't touch Production or the data.
-- **Who finds out when it fails?** The part of that post about what we did at the time doesn't say. It's the rebuild section that adds the item: keep an audit trail on sensitive data, so you can look up who viewed cost and when.
+- **Who finds out when it fails?** Back then we had no answer. We kept no record of who had viewed cost. It took that post's rebuild section to add the item: keep an audit trail on sensitive data, so you can look up who viewed cost and when.
 
 The first two boxes have answers; the third only got one in the rebuild. Permissions stop the people who shouldn't look from looking. They don't stop the people who can look from carrying it out — and if that ever happened, without a record nobody would know.
 
